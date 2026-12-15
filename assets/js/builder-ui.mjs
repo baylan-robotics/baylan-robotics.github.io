@@ -106,6 +106,8 @@ function init() {
   form.addEventListener('change', onChange);
   form.addEventListener('submit', (e) => e.preventDefault());
   root.addEventListener('click', (e) => {
+    const zoom = e.target.closest('[data-zoom]');
+    if (zoom && root.contains(zoom)) { openPhoto(zoom.getAttribute('data-zoom')); return; }
     const el = e.target.closest('[data-preset], [data-go], [data-jump]');
     if (!el || !root.contains(el)) return;
     if (el.hasAttribute('data-preset')) loadPreset(el.getAttribute('data-preset'));
@@ -295,8 +297,11 @@ function optionEl(name, type, o, info) {
   if (o.desc) details.push(h('p', { class: 'b-opt__desc' }, txt(o.desc)));
   if (info.facts.length) details.push(factsEl(info.facts));
   for (const note of info.notes || []) details.push(h('p', { class: 'b-opt__note' }, note));
+  if (o.img) zoomable.set(id, o);
   return h('div', { class: 'b-opt' + (o.img ? ' b-opt--img' : '') },
-    o.img ? h('img', { class: 'b-opt__img', src: '../assets/img/' + o.img, alt: '', loading: 'lazy', decoding: 'async' }) : null,
+    o.img ? h('button', { class: 'b-opt__zoom', type: 'button', 'data-zoom': id, 'aria-label': tr('viewPhoto', { name: txt(o.name) }) },
+      h('img', { class: 'b-opt__img', src: '../assets/img/' + o.img, alt: '', loading: 'lazy', decoding: 'async' }),
+      h('span', { class: 'b-opt__zoom-icon', 'aria-hidden': 'true' })) : null,
     h('input', {
       class: 'b-opt__input', type, name, id, value: String(o.id),
       'aria-describedby': details.length ? id + '-d' : null
@@ -305,6 +310,40 @@ function optionEl(name, type, o, info) {
     details.length ? h('div', { class: 'b-opt__body', id: id + '-d' }, details) : null,
     sourcesEl(info.src),
     o.credit ? creditEl(o.credit) : null);
+}
+
+/* Larger view of a part photo. The thumbnail is a button above the card's label, so a click on the
+   photo opens this view and does not tick the option. The 800x600 copy in parts/large has the same
+   framing as the card. A native dialog gives Esc, focus inside and focus back to the photo on close;
+   a click outside the photo closes it too. */
+const zoomable = new Map();   /* option element id -> catalog item, filled as cards are drawn */
+let photoView = null;
+
+function photoDialog() {
+  if (photoView) return photoView;
+  const img = h('img', { class: 'b-photo__img', alt: '', width: '800', height: '600' });
+  const title = h('p', { class: 'b-photo__title', id: 'b-photo-title' });
+  const credit = h('div', { class: 'b-photo__credit' });
+  const close = h('button', { class: 'b-photo__close', type: 'button', 'aria-label': tr('close'), autofocus: true });
+  const d = h('dialog', { class: 'b-photo', 'aria-labelledby': 'b-photo-title' },
+    h('figure', { class: 'b-photo__fig' }, img, h('figcaption', { class: 'b-photo__cap' }, title, credit)), close);
+  close.addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { img.removeAttribute('src'); });
+  doc.body.append(d);
+  photoView = { d, img, title, credit };
+  return photoView;
+}
+
+function openPhoto(key) {
+  const o = zoomable.get(key);
+  if (!o) return;
+  const v = photoDialog();
+  v.img.src = '../assets/img/' + o.img.replace(/^parts\//, 'parts/large/');
+  v.img.alt = txt(o.name);
+  v.title.textContent = txt(o.name);
+  v.credit.replaceChildren(o.credit ? creditEl(o.credit) : '');
+  v.d.showModal();
 }
 
 /* Credit for a part photo. A maker image links to the maker's page. A Wikimedia Commons photo names

@@ -284,16 +284,82 @@
    with and without a photo keep one shape. Photos are cut to 4:3 on white offline, and multiply blends
    the white into the card colour. */
 .b-opt--img { grid-template-columns: 1.25rem minmax(0, 1fr) 5rem; }
-.b-opt--img > .b-opt__img {
+/* The thumbnail is a button that opens the larger view. It sits above the label's click area, and a
+   small magnifier badge shows on touch screens too that the photo opens. */
+.b-opt--img > .b-opt__zoom {
   grid-column: 3;
   grid-row: 1 / span 2;
   align-self: start;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: zoom-in;
+}
+.b-opt__zoom .b-opt__img {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+.b-opt__zoom-icon {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061a35' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 14px no-repeat;
+  box-shadow: 0 0 0 1px var(--rule), 0 1px 3px rgb(6 26 53 / 0.18);
+}
+.b-opt__zoom:hover .b-opt__zoom-icon { box-shadow: 0 0 0 1.5px var(--ink), 0 1px 3px rgb(6 26 53 / 0.18); }
+.b-opt__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Larger photo view, a native dialog */
+.b-photo {
+  width: min(92vw, 820px);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--b-r);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  box-shadow: 0 24px 60px rgb(6 26 53 / 0.35);
+}
+.b-photo::backdrop { background: rgb(6 26 53 / 0.62); }
+.b-photo__fig { margin: 0; }
+.b-photo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(92vh - 6rem);
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #fff;
+}
+.b-photo__cap { display: grid; gap: 0.3rem; padding: 0.9rem 1.15rem 1.05rem; border-top: 1px solid var(--rule); }
+.b-photo__title { font-weight: 700; line-height: 1.35; }
+.b-photo__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061a35' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 0 0 1px var(--rule), 0 2px 6px rgb(6 26 53 / 0.2);
+  cursor: pointer;
+}
+.b-photo__close:hover { box-shadow: 0 0 0 1.5px var(--ink), 0 2px 6px rgb(6 26 53 / 0.2); }
+.b-photo__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .b-opt--img > .b-opt__body, .b-opt--img > .b-src, .b-opt--img > .b-credit { grid-column: 2 / -1; }
 .b-credit { font-size: var(--fs-xs); line-height: 1.45; color: var(--slate); }
 .b-credit a { position: relative; z-index: 1; color: var(--slate); }

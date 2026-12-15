@@ -441,6 +441,8 @@ test('every option a visitor can pick shows a real photo with a credit', () => {
   for (const o of opts) {
     assert.ok(o.img, o.id + ' has a photo');
     assert.ok(existsSync(new URL('../assets/img/' + o.img, import.meta.url)), o.id + ' photo file exists');
+    assert.ok(existsSync(new URL('../assets/img/' + o.img.replace(/^parts\//, 'parts/large/'), import.meta.url)),
+      o.id + ' larger photo for the click-to-enlarge view exists');
     assert.ok(o.credit && o.credit.by && /^https:\/\//.test(o.credit.src), o.id + ' credit names the source');
     if (o.credit.license) {
       assert.match(o.credit.license, /^(CC0|Public domain|PD|CC BY(-SA)? \d)/i, o.id + ' free licence');
