@@ -5,7 +5,7 @@
  *   node tools/check-site.mjs [--final] [--json] [--root <dir>]
  *
  * Rules (each finding carries a file and a line)
- *   a links         relative href, src, srcset, og:image and CSS url() targets exist
+ *   a links         relative href, src, srcset, og:image and CSS url() targets exist, also full links under SITE_URL
  *   b twins         every en/X.html has vi/X.html and the reverse
  *   c hreflang      rel="alternate" hreflang en and vi, and the EN/VI switch links, point to the twin pair
  *   d h1            exactly one <h1> per page (root index.html and 404.html without one is a warning)
@@ -39,6 +39,9 @@ const RULES = {
 };
 const RULE_ID = Object.fromEntries(Object.entries(RULES).map(([id, name]) => [name, id]));
 const RULE_ORDER = Object.values(RULES);
+
+// The published address. Full links under it, such as hreflang and og:image, are checked as files of this site.
+const SITE_URL = "https://baylan-robotics.github.io/";
 
 // Folders never walked. Dot folders (.git, .github, .preview) are skipped too.
 const SKIP_DIRS = new Set(["docs", "node_modules", ".git"]);
@@ -295,6 +298,10 @@ function srcsetUrls(value) {
 function resolveLocal(fromRel, rawUrl) {
   let u = String(rawUrl).trim();
   if (!u || u.startsWith("#")) return null;
+  // A full link to the published site is checked like a root-relative one, without the /<repo>/ warning.
+  const lower = u.toLowerCase();
+  const onSite = lower.startsWith(SITE_URL.toLowerCase()) || lower === SITE_URL.slice(0, -1).toLowerCase();
+  if (onSite) u = "/" + u.slice(SITE_URL.length);
   if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//")) return null;
   u = u.replace(/[?#][\s\S]*$/, "");
   if (!u) return null;
@@ -307,7 +314,7 @@ function resolveLocal(fromRel, rawUrl) {
   if (rel === ".") rel = "";
   rel = rel.replace(/\/+$/, "");
   const outside = rel === ".." || rel.startsWith("../");
-  return { rel, dirHint, rootRelative, outside };
+  return { rel, dirHint, rootRelative: rootRelative && !onSite, outside };
 }
 
 // ---------- page analysis ----------

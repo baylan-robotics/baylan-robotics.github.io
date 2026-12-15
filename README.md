@@ -8,7 +8,7 @@
 
 Website and robot builder of Baylan, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
 
-[English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
+[Live site](https://baylan-robotics.github.io/) &nbsp;|&nbsp; [English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
 
 <img src=".github/teaser.png" width="100%" alt="Baylan home page with a cross-section of a drone, a ground robot and an underwater robot">
 
@@ -54,16 +54,18 @@ Then open `http://localhost:8000` in a browser. Any static file server works.
 
 ## Deploy for free
 
+This repository is the organization site of [baylan-robotics](https://github.com/baylan-robotics), so GitHub Pages serves it at https://baylan-robotics.github.io/.
+
 **GitHub Pages**
 
-1. Create a public repository and push this folder to its `main` branch.
+1. Keep the repository public. On the free plan Pages publishes only public repositories.
 2. Open Settings, then Pages.
 3. Under Build and deployment, pick Deploy from a branch, then `main` and `/ (root)`, and save.
-4. The site goes live at `https://<user>.github.io/<repo>/` within a few minutes.
+4. Each push to `main` updates the site within a few minutes.
 
 **Cloudflare Pages.** Connect the repository, leave the build command empty and set the output directory to `/`.
 
-**Custom domain (optional, paid).** Point a domain such as `baylan.vn` at the host, then change the relative `hreflang` and `og:image` links in each page head to absolute URLs.
+**Custom domain (optional).** Point a domain such as `baylan.biz.vn` at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://baylan-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
 
 ## Robot builder
 
@@ -92,7 +94,7 @@ node tools/check-site.mjs                 # links, language pairs, headings, alt
 node tools/check-site.mjs --final         # also fails on placeholders, run before launch
 ```
 
-GitHub Actions runs the first two on every push to `main` (`.github/workflows/site-check.yml`).
+GitHub Actions runs the first two on every push to `main` (`.github/workflows/site-check.yml`). Full links to `https://baylan-robotics.github.io/` in the page heads are checked as local files.
 
 ## Repository structure
 
