@@ -20,11 +20,13 @@ export const S = {
   jetsonBoardMass: 'https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-jetson-baseboard/dimension-and-weight',
   orinNx: 'https://developer.nvidia.com/downloads/jetson-orin-nx-module-series-data-sheet',
   tb4Features: 'https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html',
+  rplidarA1: 'https://www.slamtec.com/en/lidar/a1',
   tb4Power: 'https://turtlebot.github.io/turtlebot4-user-manual/electrical/power_budget.html',
   jackal: 'https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/',
   bluerov2: 'https://bluerobotics.com/store/rov/bluerov2/',
   tubes: 'https://bluerobotics.com/store/watertight-enclosures/locking-series/wte-locking-tube-r1-vp/',
   d435i: 'https://www.realsenseai.com/products/depth-camera-d435i/',
+  d455: 'https://store.realsenseai.com/buy-realsense-depth-camera-d455.html',
   d400: 'https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf',
   oakD: 'https://docs.luxonis.com/hardware/products/OAK-D',
   oakDSheet: 'https://github.com/luxonis/oak-hardware/blob/master/BW1098OAK_USB3C/Datasheet/OAK-D_Datasheet.pdf',
@@ -171,14 +173,19 @@ export const PLATFORMS = [
              src: S.bluerov2 } }
 ];
 
+/* A part photo is the maker's own product image, cut to 4:3 in assets/img/parts, credited with a link
+   to the page it came from, for parts that are one exact maker product. Every other option takes a
+   free-licence photo from Wikimedia Commons (builder-photos.mjs, merged at the end of this file). */
+const photo = (id, by, src) => ({ img: 'parts/' + id + '.webp', credit: { by, src } });
+
 /* Underwater pressure housing (hash key h). Ratings are for the tube alone. */
 export const HOUSINGS = [
-  { id: 'acrylic', depth_m: 100, src: [S.tubes],
+  { id: 'acrylic', depth_m: 100, src: [S.tubes], ...photo('acrylic', 'Blue Robotics', S.tubes),
     name: { en: 'Acrylic housing', vi: 'Vỏ chịu áp acrylic' },
     short: { en: 'acrylic housing', vi: 'vỏ acrylic' },
     desc: { en: 'Clear tube rated 100 m, for dives shorter than two weeks.',
             vi: 'Ống trong suốt, định mức 100 m, cho các lần lặn ngắn hơn hai tuần.' } },
-  { id: 'aluminium', depth_m: 1000, src: [S.tubes],
+  { id: 'aluminium', depth_m: 1000, src: [S.tubes], ...photo('aluminium', 'Blue Robotics', S.tubes),
     name: { en: 'Aluminium housing', vi: 'Vỏ chịu áp nhôm' },
     short: { en: 'aluminium housing', vi: 'vỏ nhôm' },
     desc: { en: 'Tube rated 1,000 m. The other wetted parts then set the depth limit.',
@@ -188,12 +195,12 @@ export const HOUSINGS = [
 /* Tether (hash key t) and length in metres (hash key tl). range_m = Fathom-X data link range.
    Mass is per metre in air; the tether is neutral in fresh water, so it adds no in-water weight. */
 export const TETHERS = [
-  { id: 'std', range_m: 300, depth_m: 1000, g_per_m: 43, src: [S.fathom, S.bluerov2],
+  { id: 'std', range_m: 300, depth_m: 1000, g_per_m: 43, src: [S.fathom, S.bluerov2], ...photo('std', 'Blue Robotics', S.fathom),
     name: { en: 'Standard tether, 7.6 mm', vi: 'Cáp tiêu chuẩn, 7,6 mm' },
     short: { en: 'standard tether', vi: 'Cáp tiêu chuẩn' },
     desc: { en: 'Neutral in fresh water. Data link up to 300 m.',
             vi: 'Nổi trung tính trong nước ngọt. Truyền dữ liệu tới 300 m.' } },
-  { id: 'slim', range_m: 200, depth_m: null, g_per_m: 12, src: [S.fathom],
+  { id: 'slim', range_m: 200, depth_m: null, g_per_m: 12, src: [S.fathom], ...photo('slim', 'Blue Robotics', S.fathom),
     name: { en: 'Slim tether, 4.0 mm', vi: 'Cáp mảnh, 4,0 mm' },
     short: { en: 'slim tether', vi: 'Cáp mảnh' },
     desc: { en: 'Neutral in fresh water. Data link up to 200 m. No published depth rating.',
@@ -238,20 +245,15 @@ const AG = ['aerial', 'ground'];
    vin       input voltage range of the computer carrier, volts (6S regulator rule)
    radio     licence check for this radio in Vietnam (rule R18)
    src       source of every number shown for the item */
-/* A part photo is the maker's own product image, cut to 4:3 in assets/img/parts, credited with a link
-   to the page it came from, for parts that are one exact maker product. Every other option takes a
-   free-licence photo from Wikimedia Commons (builder-photos.mjs, merged at the end of this file). */
-const photo = (id, by, src) => ({ img: 'parts/' + id + '.webp', credit: { by, src } });
-
 export const ITEMS = [
   /* 2 Onboard computer */
   { id: 'nx16', step: 'c', domains: ['aerial'], mass_g: 175, power_w: 25, power_q: Q.mode, vin: [7, 21],
-    src: [S.jetsonBoardMass, S.jetsonBoard, S.orinNx],
+    src: [S.jetsonBoardMass, S.jetsonBoard, S.orinNx], ...photo('nx16', 'Holybro', S.jetsonBoard),
     name: { en: 'NVIDIA Jetson Orin NX 16GB on the Pixhawk Jetson baseboard', vi: 'NVIDIA Jetson Orin NX 16GB trên bo mạch Pixhawk Jetson' },
     desc: { en: 'Mass includes the baseboard and heatsink. Power modes run from 10 to 40 W, and the totals use 25 W. Baseboard input is 7 to 21 V.',
             vi: 'Khối lượng gồm bo mạch và tản nhiệt. Chế độ công suất từ 10 đến 40 W, phần tổng dùng mức 25 W. Điện áp vào của bo mạch từ 7 đến 21 V.' } },
   { id: 'nx8', step: 'c', domains: ['aerial'], mass_g: 175, power_w: 20, power_q: Q.mode, vin: [7, 21],
-    src: [S.jetsonBoardMass, S.jetsonBoard, S.orinNx],
+    src: [S.jetsonBoardMass, S.jetsonBoard, S.orinNx], ...photo('nx8', 'Holybro', S.jetsonBoard),
     name: { en: 'NVIDIA Jetson Orin NX 8GB on the Pixhawk Jetson baseboard', vi: 'NVIDIA Jetson Orin NX 8GB trên bo mạch Pixhawk Jetson' },
     desc: { en: 'For a lighter compute load. Power modes run from 10 to 40 W, and the totals use 20 W.',
             vi: 'Cho tải tính toán nhẹ hơn. Chế độ công suất từ 10 đến 40 W, phần tổng dùng mức 20 W.' } },
@@ -279,7 +281,7 @@ export const ITEMS = [
     name: { en: 'RealSense D435i depth camera', vi: 'Camera chiều sâu RealSense D435i' },
     desc: { en: 'Stereo depth with a built-in IMU for visual-inertial odometry. Best from 0.3 to 3 m.',
             vi: 'Đo chiều sâu stereo, có IMU tích hợp cho định vị thị giác quán tính. Tốt nhất trong khoảng 0,3 đến 3 m.' } },
-  { id: 'd455', step: 's', domains: AG, nav: true, mass_g: 116, power_w: 3.46, power_q: Q.max, src: [S.d400],
+  { id: 'd455', step: 's', domains: AG, nav: true, mass_g: 116, power_w: 3.46, power_q: Q.max, src: [S.d400], ...photo('d455', 'RealSense', S.d455),
     name: { en: 'RealSense D455 depth camera', vi: 'Camera chiều sâu RealSense D455' },
     desc: { en: 'Larger stereo depth camera, 124 mm wide.', vi: 'Camera chiều sâu stereo cỡ lớn hơn, rộng 124 mm.' } },
   { id: 'oakd', step: 's', domains: AG, nav: true, mass_g: null, power_w: 6, power_q: Q.typ, src: [S.oakDSheet, S.oakD],
@@ -297,16 +299,16 @@ export const ITEMS = [
     name: { en: 'Livox Mid-360 3D LiDAR', vi: 'LiDAR 3D Livox Mid-360' },
     desc: { en: '360° 3D scans, 40 m range at 10% reflectivity. Rated IP67.',
             vi: 'Quét 3D 360°, tầm 40 m ở độ phản xạ 10%. Đạt chuẩn IP67.' } },
-  { id: 'rplidar', step: 's', domains: ['ground'], nav: true, mass_g: null, power_w: 2.3, power_q: Q.nom, src: [S.tb4Power, S.tb4Features],
+  { id: 'rplidar', step: 's', domains: ['ground'], nav: true, mass_g: null, power_w: 2.3, power_q: Q.nom, src: [S.tb4Power, S.tb4Features], ...photo('rplidar', 'Slamtec', S.rplidarA1),
     name: { en: 'RPLIDAR A1M8 2D LiDAR', vi: 'LiDAR 2D RPLIDAR A1M8' },
     desc: { en: '360° 2D scans up to 12 m, for indoor maps. Mass is not published.',
             vi: 'Quét 2D 360° tới 12 m, cho bản đồ trong nhà. Khối lượng chưa được công bố.' } },
-  { id: 'gnss', step: 's', domains: AG, mass_g: 36.8, power_w: 1.0, power_q: Q.max, src: [S.m10],
+  { id: 'gnss', step: 's', domains: AG, mass_g: 36.8, power_w: 1.0, power_q: Q.max, src: [S.m10], ...photo('gnss', 'Holybro', S.m10),
     name: { en: 'GNSS receiver, used when available (Holybro M10)', vi: 'Bộ thu GNSS, dùng khi có tín hiệu (Holybro M10)' },
     desc: { en: 'Adds satellite position where the sky is open. The robot does not depend on it.',
             vi: 'Bổ sung vị trí vệ tinh ở nơi trời thoáng. Robot không phụ thuộc vào tín hiệu này.' } },
   { id: 'dvl', step: 's', domains: ['underwater'], nav: true, wetted: true, mass_g: 170, mass_water_g: 105, power_w: 4, power_q: Q.avg,
-    surge_w: 35, depth_m: 300, src: [S.dvl, S.dvlPower],
+    surge_w: 35, depth_m: 300, src: [S.dvl, S.dvlPower], ...photo('dvl', 'Water Linked', S.dvl),
     name: { en: 'Water Linked DVL A50 (Doppler velocity log)', vi: 'DVL Water Linked A50 (đo vận tốc Doppler)' },
     desc: { en: 'Measures speed over the bottom from 0.05 to 50 m altitude, for dead reckoning and holding distance to a net.',
             vi: 'Đo vận tốc so với đáy ở độ cao từ 0,05 đến 50 m, dùng để tự định vị và giữ khoảng cách tới lưới.' } },
@@ -340,10 +342,10 @@ export const ITEMS = [
     name: { en: 'Spray system (tank, pump, nozzles)', vi: 'Hệ thống phun (bình, bơm, béc phun)' } },
   { id: 'cargo', step: 'm', domains: AG,
     name: { en: 'Cargo hold and release', vi: 'Khoang hàng và cơ cấu thả hàng' } },
-  { id: 'lowlight', step: 'm', domains: ['underwater'], image: true, inGuide: true, mass_g: 17, power_w: 1.1, power_q: Q.max, src: [S.lowLightCam],
+  { id: 'lowlight', step: 'm', domains: ['underwater'], image: true, inGuide: true, mass_g: 17, power_w: 1.1, power_q: Q.max, src: [S.lowLightCam], ...photo('lowlight', 'Blue Robotics', S.lowLightCam),
     name: { en: 'Low-light HD camera', vi: 'Camera HD ánh sáng yếu' },
     desc: { en: '1080p camera inside the housing, part of the reference vehicle.', vi: 'Camera 1080p đặt trong vỏ chịu áp, thuộc xe tham khảo.' } },
-  { id: 'gripper', step: 'm', domains: ['underwater'], wetted: true, mass_g: 524, mass_water_g: 267, power_w: null, depth_m: 300, src: [S.newton],
+  { id: 'gripper', step: 'm', domains: ['underwater'], wetted: true, mass_g: 524, mass_water_g: 267, power_w: null, depth_m: 300, src: [S.newton], ...photo('gripper', 'Blue Robotics', S.newton),
     name: { en: 'Newton gripper', vi: 'Tay gắp Newton' },
     desc: { en: 'Picks up dead fish and small objects, 62 mm opening. The maker gives only a 6 A peak, so power is not counted.',
             vi: 'Gắp cá chết và vật nhỏ, độ mở 62 mm. Nhà sản xuất chỉ công bố dòng đỉnh 6 A nên công suất chưa được tính.' } },
@@ -352,7 +354,7 @@ export const ITEMS = [
     desc: { en: 'Dissolved oxygen, pH, temperature and turbidity. Specified per project.', vi: 'Đo oxy hòa tan, pH, nhiệt độ và độ đục. Xác định theo từng dự án.' } },
 
   /* 5 Communication. Underwater builds talk over the tether only. */
-  { id: 'sik100', step: 'r', domains: AG, group: 'telemetry', mass_g: 23.5, power_w: 0.5, power_q: Q.tx, src: [S.sik],
+  { id: 'sik100', step: 'r', domains: AG, group: 'telemetry', mass_g: 23.5, power_w: 0.5, power_q: Q.tx, src: [S.sik], ...photo('sik100', 'Holybro', S.sik),
     name: { en: 'Telemetry radio, 100 mW (433 MHz)', vi: 'Radio telemetry 100 mW (433 MHz)' },
     desc: { en: 'Control and status link to the ground station. Mass includes the antenna.',
             vi: 'Kênh điều khiển và trạng thái tới trạm mặt đất. Khối lượng gồm cả ăng-ten.' },
@@ -383,11 +385,11 @@ export const ITEMS = [
     name: { en: '4G or 5G modem', vi: 'Modem 4G hoặc 5G' },
     desc: { en: 'Uses the mobile network where it exists, as an extra link. Specified per project.',
             vi: 'Dùng mạng di động ở nơi có sóng, làm kết nối bổ sung. Xác định theo từng dự án.' } },
-  { id: 'satmsg', step: 'r', domains: AG, src: [S.rockblock],
+  { id: 'satmsg', step: 'r', domains: AG, src: [S.rockblock], ...photo('satmsg', 'Ground Control', S.rockblock),
     name: { en: 'Satellite messaging for status and alerts', vi: 'Nhắn tin vệ tinh cho trạng thái và cảnh báo' },
     desc: { en: 'Short position and status messages from anywhere, at most 340 bytes each (Iridium SBD).',
             vi: 'Tin nhắn ngắn về vị trí và trạng thái từ bất cứ đâu, tối đa 340 byte mỗi tin (Iridium SBD).' } },
-  { id: 'fxti', step: 'r', domains: ['underwater'], onboard: false, mass_g: 462, src: [S.fxti],
+  { id: 'fxti', step: 'r', domains: ['underwater'], onboard: false, mass_g: 462, src: [S.fxti], ...photo('fxti', 'Blue Robotics', S.fxti),
     name: { en: 'Fathom-X tether interface (topside)', vi: 'Bộ giao tiếp cáp Fathom-X (trên bờ)' },
     desc: { en: 'Connects the tether to the topside laptop over USB or Ethernet, powered over USB.',
             vi: 'Nối cáp với máy tính trên bờ qua USB hoặc Ethernet, cấp nguồn qua USB.' } },
@@ -399,7 +401,7 @@ export const ITEMS = [
     name: { en: 'Larger battery on the robot', vi: 'Pin dung lượng lớn hơn trên robot' },
     desc: { en: 'Carried on the robot for longer patrols, so it counts in the totals. Specified per project.',
             vi: 'Lắp trên robot cho các ca tuần tra dài hơn, nên được tính vào tổng. Xác định theo từng dự án.' } },
-  { id: 'uwbatt', step: 'k', domains: ['underwater'], onboard: false, mass_g: 1152, energy_wh: 266.4, src: [S.rovBattery, S.bluerov2],
+  { id: 'uwbatt', step: 'k', domains: ['underwater'], onboard: false, mass_g: 1152, energy_wh: 266.4, src: [S.rovBattery, S.bluerov2], ...photo('uwbatt', 'Blue Robotics', S.rovBattery),
     name: { en: 'Spare vehicle battery, 14.8 V 18 Ah', vi: 'Pin dự phòng cho robot, 14,8 V 18 Ah' },
     desc: { en: 'Li-ion pack of 266.4 Wh, the pack the reference vehicle uses.', vi: 'Pin Li-ion 266,4 Wh, loại pin xe tham khảo sử dụng.' } },
   { id: 'charger', step: 'k', domains: ALL, onboard: false,
