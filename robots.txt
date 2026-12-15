@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baylan-robotics.github.io/sitemap.xml
+Sitemap: https://t-lyn-robotics.github.io/sitemap.xml

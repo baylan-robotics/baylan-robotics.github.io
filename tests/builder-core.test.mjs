@@ -418,7 +418,7 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
     const other = lang === 'en' ? 'vi' : 'en';
     assert.match(html, new RegExp('<html lang="' + lang + '">'));
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, lang + ' one h1');
-    assert.match(html, new RegExp('hreflang="' + other + '" href="https://baylan-robotics\\.github\\.io/' + other + '/builder\\.html"'));
+    assert.match(html, new RegExp('hreflang="' + other + '" href="https://t-lyn-robotics\\.github\\.io/' + other + '/builder\\.html"'));
     assert.match(html, new RegExp('<a lang="' + lang + '" hreflang="' + lang + '" data-lang="' + lang + '" href="\\.\\./' + lang + '/builder\\.html" aria-current="page"'));
     const navStart = html.indexOf('<nav class="site-nav"');
     assert.ok(navStart > 0, lang + ' main nav');

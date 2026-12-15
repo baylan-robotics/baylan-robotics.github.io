@@ -41,7 +41,7 @@ const RULE_ID = Object.fromEntries(Object.entries(RULES).map(([id, name]) => [na
 const RULE_ORDER = Object.values(RULES);
 
 // The published address. Full links under it, such as hreflang and og:image, are checked as files of this site.
-const SITE_URL = "https://baylan-robotics.github.io/";
+const SITE_URL = "https://t-lyn-robotics.github.io/";
 
 // Google Search Console verification files are served as they are, so the checks skip them.
 const VERIFY_FILE = /^google[0-9a-f]+\.html$/;

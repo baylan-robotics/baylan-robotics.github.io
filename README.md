@@ -8,7 +8,7 @@
 
 Website and robot builder of T-Lyn Robotics, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
 
-[Live site](https://baylan-robotics.github.io/) &nbsp;|&nbsp; [English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
+[Live site](https://t-lyn-robotics.github.io/) &nbsp;|&nbsp; [English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
 
 <img src=".github/teaser.jpg" width="100%" alt="T-Lyn Robotics home page with a drone, a rover and an underwater robot along a Vietnamese coast">
 
@@ -54,7 +54,7 @@ Then open `http://localhost:8000` in a browser. Any static file server works.
 
 ## Deploy for free
 
-This repository is the organization site of [baylan-robotics](https://github.com/baylan-robotics), so GitHub Pages serves it at https://baylan-robotics.github.io/.
+This repository is the organization site of [t-lyn-robotics](https://github.com/t-lyn-robotics), so GitHub Pages serves it at https://t-lyn-robotics.github.io/.
 
 **GitHub Pages**
 
@@ -67,7 +67,7 @@ This repository is the organization site of [baylan-robotics](https://github.com
 
 **Cloudflare Pages.** Connect the repository, leave the build command empty and set the output directory to `/`.
 
-**Custom domain (optional).** Point a domain you own at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://baylan-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
+**Custom domain (optional).** Point a domain you own at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://t-lyn-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
 
 ## Robot builder
 
@@ -96,7 +96,7 @@ node tools/check-site.mjs                 # links, language pairs, headings, alt
 node tools/check-site.mjs --final         # also fails on placeholders, run before launch
 ```
 
-GitHub Actions runs the first two on every push to `main` (`.github/workflows/site-check.yml`). Full links to `https://baylan-robotics.github.io/` in the page heads are checked as local files.
+GitHub Actions runs the first two on every push to `main` (`.github/workflows/site-check.yml`). Full links to `https://t-lyn-robotics.github.io/` in the page heads are checked as local files.
 
 ## Repository structure
 
