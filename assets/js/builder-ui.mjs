@@ -307,9 +307,13 @@ function optionEl(name, type, o, info) {
     o.credit ? creditEl(o.credit) : null);
 }
 
-/* Credit for a part photo: the maker's own product image, linked to the page it came from. */
+/* Credit for a part photo. A maker image links to the maker's page. A Wikimedia Commons photo names
+   its author and licence, and says "Example photo" unless it shows this very product. */
 function creditEl(c) {
-  return h('p', { class: 'b-credit' }, h('a', { href: c.src, rel: 'noopener' }, tr('imageFrom', { by: c.by })));
+  if (!c.license) return h('p', { class: 'b-credit' }, h('a', { href: c.src, rel: 'noopener' }, tr('imageFrom', { by: c.by })));
+  return h('p', { class: 'b-credit' }, tr(c.exact ? 'photoBy' : 'photoExample'), ' ',
+    h('a', { href: c.src, rel: 'noopener' }, c.by), ', ',
+    c.licenseUrl ? h('a', { href: c.licenseUrl, rel: 'license noopener' }, c.license) : c.license);
 }
 
 function factsEl(facts) {

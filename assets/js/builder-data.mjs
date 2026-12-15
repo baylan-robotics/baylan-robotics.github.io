@@ -9,6 +9,8 @@
      never as our products.
    - All visible text is an {en, vi} pair. No colons in visible prose (house rule). */
 
+import { PHOTOS } from './builder-photos.mjs';
+
 /* Source URLs, named once and reused below. */
 export const S = {
   x500: 'https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2',
@@ -237,7 +239,8 @@ const AG = ['aerial', 'ground'];
    radio     licence check for this radio in Vietnam (rule R18)
    src       source of every number shown for the item */
 /* A part photo is the maker's own product image, cut to 4:3 in assets/img/parts, credited with a link
-   to the page it came from. Only parts that are one exact maker product get a photo. */
+   to the page it came from, for parts that are one exact maker product. Every other option takes a
+   free-licence photo from Wikimedia Commons (builder-photos.mjs, merged at the end of this file). */
 const photo = (id, by, src) => ({ img: 'parts/' + id + '.webp', credit: { by, src } });
 
 export const ITEMS = [
@@ -551,6 +554,8 @@ export const UI = {
   sources: { en: 'Sources', vi: 'Nguồn' },
   sitePage: { en: 'our platforms page', vi: 'trang nền tảng của chúng tôi' },
   imageFrom: { en: 'Image from {by}', vi: 'Ảnh từ {by}' },
+  photoBy: { en: 'Photo by', vi: 'Ảnh của' },
+  photoExample: { en: 'Example photo by', vi: 'Ảnh minh họa của' },
   mass: { en: 'Mass', vi: 'Khối lượng' },
   inWater: { en: 'In water', vi: 'Trong nước' },
   power: { en: 'Power', vi: 'Công suất' },
@@ -715,3 +720,8 @@ export const RULES = {
     text: { en: 'Underwater navigation needs a DVL, an imaging sonar or acoustic positioning. Radio and GNSS do not reach below the surface.',
             vi: 'Định vị dưới nước cần DVL, sonar tạo ảnh hoặc định vị âm học. Sóng vô tuyến và GNSS không xuống được dưới mặt nước.' } }
 };
+
+/* Every option shows a real photo. Options without a maker photo take theirs from builder-photos.mjs. */
+for (const o of [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS]) {
+  if (!o.img && PHOTOS[o.id]) Object.assign(o, PHOTOS[o.id]);
+}

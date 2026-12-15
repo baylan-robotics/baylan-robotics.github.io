@@ -2,7 +2,7 @@
    cd /home/thanhnc19/spinoff && node --test tests/builder-core.test.mjs */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import * as core from '../assets/js/builder-core.mjs';
 import {
   DOMAINS, PRESETS, ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, DOMAIN_INFO
@@ -434,4 +434,18 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
     const text = body.replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(text, /:/, lang + ' colon in visible text');
   }
+});
+
+test('every option a visitor can pick shows a real photo with a credit', () => {
+  const opts = [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS.filter((x) => !x.hidden)];
+  for (const o of opts) {
+    assert.ok(o.img, o.id + ' has a photo');
+    assert.ok(existsSync(new URL('../assets/img/' + o.img, import.meta.url)), o.id + ' photo file exists');
+    assert.ok(o.credit && o.credit.by && /^https:\/\//.test(o.credit.src), o.id + ' credit names the source');
+    if (o.credit.license) {
+      assert.match(o.credit.license, /^(CC0|Public domain|PD|CC BY(-SA)? \d)/i, o.id + ' free licence');
+      if (/^CC BY/i.test(o.credit.license)) assert.match(o.credit.licenseUrl || '', /^https?:\/\//, o.id + ' licence link');
+    }
+  }
+  for (const p of PLATFORMS) assert.ok(!p.credit.exact, p.id + ' platform photo is an example, not our robot');
 });
