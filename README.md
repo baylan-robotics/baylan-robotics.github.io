@@ -117,7 +117,7 @@ tools/                site checker
 ## Credits
 
 - [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, for the navigation research behind the company.
-- Drones fly with the [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) by the Multi-robot Systems Group, Czech Technical University in Prague (BSD 3-Clause), together with [PX4](https://px4.io/) and [ROS 2](https://www.ros.org/).
+- Drones fly with the [PAIRS UAV System](https://github.com/pairs-lab/pairs_uav_system) (BSD 3-Clause), together with [PX4](https://px4.io/) and [ROS 2](https://www.ros.org/).
 - [Manrope](https://github.com/googlefonts/manrope) by The Manrope Project Authors, under the SIL Open Font License 1.1.
 - Part photos in the builder are the makers' own product images, credited and linked on each card. Maker figures are linked next to each value.
 
