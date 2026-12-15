@@ -248,6 +248,8 @@ dialog::backdrop { background:#061a3580; backdrop-filter:blur(5px); }
 }
 
 /* ---------- Added for the multi-page site (not in the preview) ---------- */
+/* Hero intro on two lines from tablet up (EN and VI); phones keep the preview's 26em */
+@media (min-width: 681px) { .hero-copy p { max-width: 38em; } }
 /* Safety section, three points with an icon each, split by rules like the job list */
 .pillars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .pillars li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
