@@ -67,7 +67,7 @@ export const S = {
 };
 
 export const BRAND = 'Baylan';
-export const CONTACT = { email: 'hello@example.com', zalo: 'https://zalo.me/0000000000' };
+export const CONTACT = { email: 'hello@example.com', zalo: 'https://zalo.me/0383737713' };
 
 export const DOMAINS = ['aerial', 'ground', 'underwater'];
 

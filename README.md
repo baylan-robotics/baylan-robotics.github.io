@@ -81,7 +81,7 @@ Each check is a must-fix, a warning or a note, and cites its source. The build i
 
 - Each page exists as `en/<page>.html` and `vi/<page>.html` with the same name. Change both, then run the checks.
 - Facts carry a source line with the outlet and month. Keep it when you edit a fact.
-- Replace the contact placeholders before launch (`hello@example.com`, `+84 000 000 000`, `zalo.me/0000000000` and the Facebook link). `node tools/check-site.mjs --final` lists every one.
+- Replace the contact placeholders before launch (`hello@example.com`, `+84 000 000 000` and the Facebook link). `node tools/check-site.mjs --final` lists every one.
 - Colours, type and spacing are tokens at the top of `assets/css/site.css`.
 
 ## Checks
