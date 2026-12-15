@@ -76,7 +76,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="how-title">Cách robot tự xác định vị trí khi không có GPS</h2>
-          <p class="lede">Phương pháp này gọi là SLAM, định vị và lập bản đồ đồng thời. Robot tự vẽ bản đồ và tự tìm vị trí của mình trên đó, cùng một lúc.</p>
+          <p class="lede">Phương pháp này gọi là SLAM, định vị và lập bản đồ đồng thời. Robot tự vẽ bản đồ, tự tìm vị trí của mình trên đó và di chuyển an toàn quanh con người.</p>
         </div>
         <ol class="steps">
           <li><h3>Cảm nhận</h3><p>Camera, LiDAR và bộ đo quán tính đo môi trường xung quanh nhiều lần mỗi giây.</p></li>
@@ -84,6 +84,7 @@
           <li><h3>Lập bản đồ</h3><p>Các điểm mốc được nhìn thấy từ nhiều vị trí sẽ có tọa độ trong bản đồ 3D.</p></li>
           <li><h3>Bám vị trí robot</h3><p>Mỗi khung hình mới được so khớp với bản đồ, cho biết vị trí và hướng của robot.</p></li>
           <li><h3>Đóng vòng lặp</h3><p>Khi quay lại một nơi đã biết, robot nhận ra nơi đó và hiệu chỉnh sai số trôi đã tích lũy.</p></li>
+          <li><h3>An toàn cho người</h3><p>Con người là vật cản di động, không phải điểm mốc. Robot giữ tốc độ đã đặt khi ở gần người, và con người luôn dừng được robot. <a href="#safety">Quy tắc an toàn</a></p></li>
         </ol>
         <div class="split tech__split">
           <div class="prose">

@@ -361,7 +361,7 @@ main .btn { text-decoration: none; }
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   counter-reset: step;
   border-top: 1px solid var(--ink);
 }
@@ -381,6 +381,10 @@ main .btn { text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 .steps p { font-size: var(--fs-sm); color: var(--slate); }
+.steps p a { display: block; width: fit-content; margin-top: 0.35rem; font-weight: 600; }
+@media (max-width: 84.99rem) {
+  .steps { grid-template-columns: repeat(3, 1fr); row-gap: 1.5rem; }
+}
 @media (max-width: 63.99rem) {
   .steps { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
 }

@@ -76,7 +76,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="how-title">How a robot knows where it is without GPS</h2>
-          <p class="lede">The method is called SLAM, simultaneous localization and mapping. The robot draws its own map and finds itself on it, at the same time.</p>
+          <p class="lede">The method is called SLAM, simultaneous localization and mapping. The robot draws its own map, finds itself on it and moves safely around people.</p>
         </div>
         <ol class="steps">
           <li><h3>Sense</h3><p>Cameras, LiDAR and an inertial unit measure the surroundings many times a second.</p></li>
@@ -84,6 +84,7 @@
           <li><h3>Build the map</h3><p>Landmarks seen from several places get a position in a 3D map.</p></li>
           <li><h3>Track the robot</h3><p>Each new view is matched to the map, which gives the robot its own position and heading.</p></li>
           <li><h3>Close the loop</h3><p>Back at a known place, the robot recognizes it and corrects the drift that has built up.</p></li>
+          <li><h3>Keep people safe</h3><p>People are moving obstacles, never landmarks. The robot keeps to set speeds near them and a person can always stop it. <a href="#safety">Our safety rules</a></p></li>
         </ol>
         <div class="split tech__split">
           <div class="prose">
