@@ -5,8 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import * as core from '../assets/js/builder-core.mjs';
 import {
-  DOMAINS, PRESETS, ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, DOMAIN_INFO, SENSOR_KINDS
+  DOMAINS, PRESETS, ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, DOMAIN_INFO, KINDS
 } from '../assets/js/builder-data.mjs';
+import { PARTS } from '../assets/js/builder-parts.mjs';
 
 const ids = (rules) => rules.map((r) => r.id);
 const rulesOf = (raw) => core.evaluateRules(core.normalize(raw));
@@ -78,7 +79,9 @@ test('each preset gives a valid state that keeps every listed part', () => {
     assert.equal(st.j, p.id);
     assert.equal(st.p, p.p);
     assert.equal(st.c, p.c);
-    for (const k of core.LIST_KEYS) assert.deepEqual([...st[k]].sort(), [...p[k]].sort(), p.id + ' ' + k);
+    /* a job lists no drone parts of its own, it takes the platform's kit */
+    const want = (k) => (k === 'f' && !p.f ? core.kitFor(p.d, p.p) : p[k]);
+    for (const k of core.LIST_KEYS) assert.deepEqual([...st[k]].sort(), [...want(k)].sort(), p.id + ' ' + k);
   }
 });
 
@@ -384,7 +387,7 @@ test('all visible catalog text comes in English and Vietnamese, with no colons',
     if (typeof o.en === 'string' && typeof o.vi === 'string') { pairs.push(o); return; }
     for (const v of Object.values(o)) walk(v);
   };
-  walk({ ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, PRESETS, DOMAIN_INFO, SENSOR_KINDS });
+  walk({ ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, PRESETS, DOMAIN_INFO, KINDS });
   assert.ok(pairs.length > 250);
   for (const p of pairs) {
     assert.ok(p.en.trim() && p.vi.trim(), JSON.stringify(p));
@@ -393,11 +396,39 @@ test('all visible catalog text comes in English and Vietnamese, with no colons',
   for (const it of ITEMS) if (!it.hidden) assert.ok(it.name.en && it.name.vi, it.id);
 });
 
-test('every navigation sensor sits in one sensor group and no group is empty', () => {
-  const keys = SENSOR_KINDS.map((k) => k.key);
-  assert.equal(new Set(keys).size, keys.length);
-  for (const it of ITEMS) if (it.step === 's') assert.ok(keys.includes(it.kind), it.id + ' has a known kind');
-  for (const k of keys) assert.ok(ITEMS.some((it) => it.step === 's' && it.kind === k), k + ' is used');
+test('every item of a grouped step sits in one known group, and every group is used', () => {
+  for (const [step, kinds] of Object.entries(KINDS)) {
+    const keys = kinds.map((k) => k.key);
+    assert.equal(new Set(keys).size, keys.length, step);
+    for (const it of ITEMS) if (it.step === step) assert.ok(keys.includes(it.kind), it.id + ' has a known kind in step ' + step);
+    // Some groups get their first items from the generated parts list, so the check waits for it.
+    if (!PARTS.length) continue;
+    for (const k of keys) assert.ok(ITEMS.some((it) => it.step === step && it.kind === k), step + ' ' + k + ' is used');
+  }
+});
+
+test('item ids survive a share link, which lowercases them', () => {
+  for (const it of ITEMS) assert.match(it.id, /^[a-z0-9-]+$/, it.id);
+  const ids = ITEMS.map((it) => it.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('steps are numbered per robot type and drone parts show only for aerial builds with parts to show', () => {
+  for (const d of DOMAINS) {
+    const st = core.stepsFor(d);
+    assert.deepEqual(st.map((s) => s.n), st.map((_, i) => i + 1), d);
+    assert.equal(st[0].key, 'p');
+    if (d !== 'aerial') assert.ok(!st.some((s) => s.key === 'f'), d + ' has no drone parts step');
+  }
+  const visibleParts = core.optionsFor('aerial', 'f').length;
+  assert.equal(core.stepsFor('aerial').some((s) => s.key === 'f'), visibleParts > 0);
+});
+
+test('parts waiting for a photo stay hidden and cannot be picked', () => {
+  for (const it of ITEMS.filter((x) => x.pending)) {
+    assert.ok(!core.optionsFor(it.domains[0], it.step).includes(it), it.id);
+    assert.ok(!core.toggleItem(core.defaultState(it.domains[0]), it.step, it.id, true)[it.step].includes(it.id), it.id);
+  }
 });
 
 test('British spelling in English text', () => {

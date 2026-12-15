@@ -10,6 +10,7 @@
    - All visible text is an {en, vi} pair. No colons in visible prose (house rule). */
 
 import { PHOTOS } from './builder-photos.mjs';
+import { PARTS } from './builder-parts.mjs';
 
 /* Source URLs, named once and reused below. */
 export const S = {
@@ -99,39 +100,76 @@ export const DOMAIN_INFO = {
   }
 };
 
-/* Steps 1 to 7. key = short URL hash key (see builder-core.mjs). */
+/* Steps in order. key = short URL hash key (see builder-core.mjs). domains limits a step to some
+   robot types, and the numbers shown are counted per robot type (stepsFor in builder-core.mjs). */
 export const STEPS = [
-  { key: 'p', n: 1, multi: false, name: { en: 'Platform', vi: 'Nền tảng' },
+  { key: 'p', multi: false, name: { en: 'Platform', vi: 'Nền tảng' },
     hint: { en: 'Choose one. Guide figures come from reference machines and are confirmed for each build.',
             vi: 'Chọn một. Số liệu tham khảo lấy từ máy tham chiếu và được xác nhận cho từng cấu hình.' } },
-  { key: 'c', n: 2, multi: false, name: { en: 'Onboard computer', vi: 'Máy tính trên robot' },
+  { key: 'f', multi: true, domains: ['aerial'], name: { en: 'Drone parts', vi: 'Bộ phận drone' },
+    hint: { en: 'The platform comes with its kit parts. Choose others here to change them, and an engineer checks that they match. These parts are the drone itself, so they stay out of the module totals.',
+            vi: 'Nền tảng đi kèm các bộ phận của bộ kit. Chọn bộ phận khác ở đây để thay đổi, kỹ sư sẽ kiểm tra độ tương thích. Đây là phần thân drone nên không tính vào tổng của các mô-đun.' } },
+  { key: 'c', multi: false, name: { en: 'Onboard computer', vi: 'Máy tính trên robot' },
     hint: { en: 'Runs mapping, localization and your mission software on the robot.',
             vi: 'Chạy lập bản đồ, định vị và phần mềm nhiệm vụ ngay trên robot.' } },
-  { key: 's', n: 3, multi: true, name: { en: 'Navigation sensors', vi: 'Cảm biến định vị' },
+  { key: 's', multi: true, name: { en: 'Navigation sensors', vi: 'Cảm biến định vị' },
     hint: { en: 'Choose any. The robot localizes against what these sensors map.',
             vi: 'Chọn tùy ý. Robot tự định vị dựa trên bản đồ do các cảm biến này tạo ra.' } },
-  { key: 'm', n: 4, multi: true, name: { en: 'Mission payload', vi: 'Thiết bị nhiệm vụ' },
+  { key: 'm', multi: true, name: { en: 'Mission payload', vi: 'Thiết bị nhiệm vụ' },
     hint: { en: 'Choose any. What the robot must see, carry or do at the site.',
             vi: 'Chọn tùy ý. Những gì robot cần quan sát, mang theo hoặc thực hiện tại hiện trường.' } },
-  { key: 'r', n: 5, multi: true, name: { en: 'Communication', vi: 'Liên lạc' },
+  { key: 'r', multi: true, name: { en: 'Communication', vi: 'Liên lạc' },
     hint: { en: 'Choose any. The robot keeps working when a link drops.',
             vi: 'Chọn tùy ý. Robot vẫn tiếp tục làm việc khi mất kết nối.' } },
-  { key: 'k', n: 6, multi: true, name: { en: 'Power and field kit', vi: 'Nguồn điện và đồ dùng hiện trường' },
+  { key: 'k', multi: true, name: { en: 'Power and field kit', vi: 'Nguồn điện và đồ dùng hiện trường' },
     hint: { en: 'Choose any. Field kit stays on the ground. Only parts carried on the robot count in the totals.',
             vi: 'Chọn tùy ý. Đồ dùng hiện trường ở lại mặt đất. Chỉ những bộ phận lắp trên robot mới được tính vào tổng.' } },
-  { key: 'w', n: 7, multi: true, name: { en: 'Software and support', vi: 'Phần mềm và hỗ trợ' },
+  { key: 'w', multi: true, name: { en: 'Software and support', vi: 'Phần mềm và hỗ trợ' },
     hint: { en: 'Choose any. Open software, so your team keeps control.',
             vi: 'Chọn tùy ý. Phần mềm mở, đội của bạn luôn chủ động.' } }
 ];
 
-/* Groups inside step 3, in display order. Every navigation sensor names one in kind. */
-export const SENSOR_KINDS = [
-  { key: 'cam', name: { en: 'Depth cameras', vi: 'Camera chiều sâu' } },
-  { key: 'lidar', name: { en: 'LiDAR', vi: 'LiDAR' } },
-  { key: 'near', name: { en: 'Height above ground', vi: 'Độ cao so với mặt đất' } },
-  { key: 'pos', name: { en: 'Satellite position', vi: 'Định vị vệ tinh' } },
-  { key: 'sound', name: { en: 'Sonar and acoustics', vi: 'Sonar và âm học' } }
-];
+/* Groups inside a step, in display order. Every item of these steps names one in kind. */
+export const KINDS = {
+  f: [
+    { key: 'frame', name: { en: 'Frame', vi: 'Khung' } },
+    { key: 'motor', name: { en: 'Motors', vi: 'Động cơ' } },
+    { key: 'esc', name: { en: 'Speed controllers (ESC)', vi: 'Bộ điều tốc (ESC)' } },
+    { key: 'prop', name: { en: 'Propellers', vi: 'Cánh quạt' } },
+    { key: 'fc', name: { en: 'Flight controller', vi: 'Bộ điều khiển bay' } },
+    { key: 'rx', name: { en: 'Remote control receiver', vi: 'Bộ thu điều khiển từ xa' } },
+    { key: 'tx', name: { en: 'Remote control transmitter', vi: 'Tay điều khiển từ xa' } },
+    { key: 'power', name: { en: 'Power regulator', vi: 'Bộ ổn áp' } },
+    { key: 'safety', name: { en: 'Parachute', vi: 'Dù an toàn' } }
+  ],
+  s: [
+    { key: 'cam', name: { en: 'Depth cameras', vi: 'Camera chiều sâu' } },
+    { key: 'lidar', name: { en: 'LiDAR', vi: 'LiDAR' } },
+    { key: 'near', name: { en: 'Height above ground', vi: 'Độ cao so với mặt đất' } },
+    { key: 'pos', name: { en: 'Satellite position', vi: 'Định vị vệ tinh' } },
+    { key: 'sound', name: { en: 'Sonar and acoustics', vi: 'Sonar và âm học' } }
+  ],
+  m: [
+    { key: 'cams', name: { en: 'Cameras', vi: 'Camera' } },
+    { key: 'gimbal', name: { en: 'Gimbals and gimbal cameras', vi: 'Gimbal và camera gimbal' } },
+    { key: 'optics', name: { en: 'Lenses, filters and camera boards', vi: 'Ống kính, kính lọc và bo mạch camera' } },
+    { key: 'light', name: { en: 'Lights', vi: 'Đèn' } },
+    { key: 'data', name: { en: 'Recording and storage', vi: 'Ghi và lưu trữ dữ liệu' } },
+    { key: 'work', name: { en: 'Tools for the job', vi: 'Thiết bị làm việc' } }
+  ],
+  r: [
+    { key: 'telem', name: { en: 'Telemetry radios', vi: 'Radio telemetry' } },
+    { key: 'link', name: { en: 'Video and data links', vi: 'Đường truyền video và dữ liệu' } },
+    { key: 'mobile', name: { en: 'Mobile network', vi: 'Mạng di động' } },
+    { key: 'sat', name: { en: 'Satellite', vi: 'Vệ tinh' } },
+    { key: 'topside', name: { en: 'Topside interface', vi: 'Giao tiếp trên bờ' } }
+  ],
+  k: [
+    { key: 'pack', name: { en: 'Batteries', vi: 'Pin' } },
+    { key: 'base', name: { en: 'Charging and ground station', vi: 'Sạc và trạm mặt đất' } },
+    { key: 'tool', name: { en: 'Cables and tools', vi: 'Dây cáp và dụng cụ' } }
+  ]
+};
 
 /* Platforms. guide = payload guide from a reference machine (maker figure), or null when the
    figure is confirmed per build. powerLimit = total supply of the reference base.
@@ -258,14 +296,16 @@ const AG = ['aerial', 'ground'];
    inGuide   true when the reference vehicle already includes the part in its guide figure
    image     camera that produces video or images (rule R23)
    video     link that can carry video (rule R23)
-   kind      group of a navigation sensor in step 3 (SENSOR_KINDS)
+   kind      group inside the step (KINDS)
+   airframe  part of the flying platform itself (frame, motors, flight pack), left out of the totals
+   pending   hidden until its photo arrives
    nav       sensor that lets the robot localize without GNSS (rule X4)
    group     items in one group exclude each other
    noLoad    carried on the robot but draws no power (a battery)
    vin       input voltage range of the computer carrier, volts (6S regulator rule)
    radio     licence check for this radio in Vietnam (rule R18)
    src       source of every number shown for the item */
-export const ITEMS = [
+const CORE_ITEMS = [
   /* 2 Onboard computer */
   { id: 'nx16', step: 'c', domains: ['aerial'], mass_g: 175, power_w: 25, power_q: Q.mode, vin: [7, 21],
     src: [S.jetsonBoardMass, S.jetsonBoard, S.orinNx], ...photo('nx16', 'Holybro', S.jetsonBoard),
@@ -377,35 +417,35 @@ export const ITEMS = [
             vi: 'Cho vị trí tuyệt đối gần khu vực làm việc, kèm thiết bị trên bờ có GNSS. Xác định theo từng dự án.' } },
 
   /* 4 Mission payload. Most payloads have no published figures here, so they are specified per project. */
-  { id: 'rgb', step: 'm', domains: AG, image: true,
+  { id: 'rgb', step: 'm', kind: 'cams', domains: AG, image: true,
     name: { en: 'RGB camera for video and mapping', vi: 'Camera RGB cho video và lập bản đồ' } },
-  { id: 'zoom', step: 'm', domains: AG, image: true,
+  { id: 'zoom', step: 'm', kind: 'cams', domains: AG, image: true,
     name: { en: 'Zoom inspection camera', vi: 'Camera zoom kiểm tra' } },
-  { id: 'thermal', step: 'm', domains: AG, image: true,
+  { id: 'thermal', step: 'm', kind: 'cams', domains: AG, image: true,
     name: { en: 'Thermal camera', vi: 'Camera nhiệt' } },
-  { id: 'multispec', step: 'm', domains: ['aerial'], image: true,
+  { id: 'multispec', step: 'm', kind: 'cams', domains: ['aerial'], image: true,
     name: { en: 'Multispectral crop camera', vi: 'Camera đa phổ cho cây trồng' } },
-  { id: 'rec', step: 'm', domains: AG,
+  { id: 'rec', step: 'm', kind: 'data', domains: AG,
     name: { en: 'Onboard recording drive', vi: 'Ổ ghi dữ liệu trên robot' },
     desc: { en: 'Keeps images, video and point clouds on the robot for review after the mission. Specified per project.',
             vi: 'Lưu ảnh, video và đám mây điểm trên robot để xem lại sau nhiệm vụ. Xác định theo từng dự án.' } },
-  { id: 'spray', step: 'm', domains: AG, spray: true,
+  { id: 'spray', step: 'm', kind: 'work', domains: AG, spray: true,
     name: { en: 'Spray system (tank, pump, nozzles)', vi: 'Hệ thống phun (bình, bơm, béc phun)' } },
-  { id: 'cargo', step: 'm', domains: AG,
+  { id: 'cargo', step: 'm', kind: 'work', domains: AG,
     name: { en: 'Cargo hold and release', vi: 'Khoang hàng và cơ cấu thả hàng' } },
-  { id: 'lowlight', step: 'm', domains: ['underwater'], image: true, inGuide: true, mass_g: 17, power_w: 1.1, power_q: Q.max, src: [S.lowLightCam], ...photo('lowlight', 'Blue Robotics', S.lowLightCam),
+  { id: 'lowlight', step: 'm', kind: 'cams', domains: ['underwater'], image: true, inGuide: true, mass_g: 17, power_w: 1.1, power_q: Q.max, src: [S.lowLightCam], ...photo('lowlight', 'Blue Robotics', S.lowLightCam),
     name: { en: 'Low-light HD camera', vi: 'Camera HD ánh sáng yếu' },
     desc: { en: '1080p camera inside the housing, part of the reference vehicle.', vi: 'Camera 1080p đặt trong vỏ chịu áp, thuộc xe tham khảo.' } },
-  { id: 'gripper', step: 'm', domains: ['underwater'], wetted: true, mass_g: 524, mass_water_g: 267, power_w: null, depth_m: 300, src: [S.newton], ...photo('gripper', 'Blue Robotics', S.newton),
+  { id: 'gripper', step: 'm', kind: 'work', domains: ['underwater'], wetted: true, mass_g: 524, mass_water_g: 267, power_w: null, depth_m: 300, src: [S.newton], ...photo('gripper', 'Blue Robotics', S.newton),
     name: { en: 'Newton gripper', vi: 'Tay gắp Newton' },
     desc: { en: 'Picks up dead fish and small objects, 62 mm opening. The maker gives only a 6 A peak, so power is not counted.',
             vi: 'Gắp cá chết và vật nhỏ, độ mở 62 mm. Nhà sản xuất chỉ công bố dòng đỉnh 6 A nên công suất chưa được tính.' } },
-  { id: 'sonde', step: 'm', domains: ['underwater'], wetted: true, depth_m: null,
+  { id: 'sonde', step: 'm', kind: 'work', domains: ['underwater'], wetted: true, depth_m: null,
     name: { en: 'Water-quality sonde', vi: 'Đầu đo chất lượng nước' },
     desc: { en: 'Dissolved oxygen, pH, temperature and turbidity. Specified per project.', vi: 'Đo oxy hòa tan, pH, nhiệt độ và độ đục. Xác định theo từng dự án.' } },
 
   /* 5 Communication. Underwater builds talk over the tether only. */
-  { id: 'sik100', step: 'r', domains: AG, group: 'telemetry', mass_g: 23.5, power_w: 0.5, power_q: Q.tx, src: [S.sik], ...photo('sik100', 'Holybro', S.sik),
+  { id: 'sik100', step: 'r', kind: 'telem', domains: AG, group: 'telemetry', mass_g: 23.5, power_w: 0.5, power_q: Q.tx, src: [S.sik], ...photo('sik100', 'Holybro', S.sik),
     name: { en: 'Telemetry radio, 100 mW (433 MHz)', vi: 'Radio telemetry 100 mW (433 MHz)' },
     desc: { en: 'Control and status link to the ground station. Mass includes the antenna.',
             vi: 'Kênh điều khiển và trạng thái tới trạm mặt đất. Khối lượng gồm cả ăng-ten.' },
@@ -413,60 +453,60 @@ export const ITEMS = [
       title: { en: 'Set the telemetry radio to licence-exempt power', vi: 'Đặt radio telemetry ở công suất được miễn giấy phép' },
       text: { en: 'This radio sends up to 100 mW. Vietnam exempts radios from licensing only within set limits, 10 to 25 mW ERP at 433.05 to 434.79 MHz depending on device type, and 25 mW ERP at 918.4 to 923 MHz. Set the power and band to fit, counting antenna gain, or apply for a radio licence.',
               vi: 'Radio này phát tới 100 mW. Việt Nam chỉ miễn giấy phép cho thiết bị vô tuyến trong giới hạn quy định, 10 đến 25 mW ERP ở băng 433,05 đến 434,79 MHz tùy loại thiết bị, và 25 mW ERP ở băng 918,4 đến 923 MHz. Hãy đặt công suất và băng tần cho phù hợp, tính cả độ lợi ăng-ten, hoặc xin giấy phép sử dụng tần số.' } } },
-  { id: 'sik1w', step: 'r', domains: AG, group: 'telemetry', mass_g: 67, power_w: null, src: [S.sik],
+  { id: 'sik1w', step: 'r', kind: 'telem', domains: AG, group: 'telemetry', mass_g: 67, power_w: null, src: [S.sik],
     name: { en: 'Long-range telemetry radio, 1 W', vi: 'Radio telemetry tầm xa, 1 W' },
     desc: { en: 'Longer range, but above the licence-exempt power in Vietnam.', vi: 'Tầm xa hơn nhưng vượt công suất được miễn giấy phép tại Việt Nam.' },
     radio: { level: 'block', src: [S.radioExempt2021, S.radioExempt2025, S.sik],
       title: { en: 'A 1 W radio needs a licence in Vietnam', vi: 'Radio 1 W cần giấy phép tại Việt Nam' },
       text: { en: 'A 1 W (1,000 mW) radio is far above the licence-exempt limits in Vietnam, 25 mW ERP at 918.4 to 923 MHz and 10 to 25 mW ERP at 433.05 to 434.79 MHz. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.',
               vi: 'Radio 1 W (1.000 mW) vượt xa giới hạn miễn giấy phép tại Việt Nam, 25 mW ERP ở băng 918,4 đến 923 MHz và 10 đến 25 mW ERP ở băng 433,05 đến 434,79 MHz. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn.' } } },
-  { id: 'ip24', step: 'r', domains: AG, video: true,
+  { id: 'ip24', step: 'r', kind: 'link', domains: AG, video: true,
     name: { en: '2.4 GHz IP link for video and data', vi: 'Đường truyền IP 2,4 GHz cho video và dữ liệu' },
     radio: { level: 'info', src: [S.radioExempt2021, S.radioExempt2025],
       title: { en: '2.4 GHz link within licence-exempt power', vi: 'Đường truyền 2,4 GHz trong mức miễn giấy phép' },
-      text: { en: 'In 2400 to 2483.5 MHz, Vietnam exempts Wi-Fi type links up to 200 mW EIRP and remote control links up to 100 mW EIRP from licensing. The link must stay inside these limits.',
-              vi: 'Ở băng 2400 đến 2483,5 MHz, Việt Nam miễn giấy phép cho đường truyền kiểu Wi-Fi tới 200 mW EIRP và điều khiển từ xa tới 100 mW EIRP. Đường truyền phải nằm trong các giới hạn này.' } } },
-  { id: 'mesh', step: 'r', domains: AG, video: true,
+      text: { en: 'In 2400 to 2483.5 MHz, Vietnam exempts remote control links up to 100 mW EIRP from licensing. Wi-Fi type links are exempt up to 200 mW EIRP when they use frequency hopping, and up to 10 mW per MHz EIRP otherwise. The link must stay inside these limits.',
+              vi: 'Ở băng 2400 đến 2483,5 MHz, Việt Nam miễn giấy phép cho điều khiển từ xa tới 100 mW EIRP. Đường truyền kiểu Wi-Fi được miễn tới 200 mW EIRP khi dùng nhảy tần, và tới 10 mW trên mỗi MHz EIRP với kiểu điều chế khác. Đường truyền phải nằm trong các giới hạn này.' } } },
+  { id: 'mesh', step: 'r', kind: 'link', domains: AG, video: true,
     name: { en: 'Mesh radio between robots and base', vi: 'Radio mesh giữa các robot và trạm' },
     radio: { level: 'warn', src: [S.radioExempt2021, S.radioExempt2025],
       title: { en: 'Check the mesh radio band', vi: 'Kiểm tra băng tần của radio mesh' },
-      text: { en: 'Each mesh radio model is checked against the licence-exempt rows in Vietnam. Without a licence it must stay within them, for example Wi-Fi type links up to 1 W EIRP at 5470 to 5850 MHz, or up to 200 mW EIRP at 2400 to 2483.5 MHz.',
-              vi: 'Mỗi mẫu radio mesh cần được đối chiếu với danh mục miễn giấy phép tại Việt Nam. Nếu không có giấy phép, radio phải nằm trong các giới hạn đó, ví dụ đường truyền kiểu Wi-Fi tới 1 W EIRP ở băng 5470 đến 5850 MHz, hoặc tới 200 mW EIRP ở băng 2400 đến 2483,5 MHz.' } } },
-  { id: 'cell', step: 'r', domains: AG, video: true,
+      text: { en: 'Each mesh radio model is checked against the licence-exempt rows in Vietnam. Without a licence it must stay within them, for example Wi-Fi type links up to 1 W EIRP at 5470 to 5850 MHz. At 2400 to 2483.5 MHz the limit is 200 mW EIRP with frequency hopping and 10 mW per MHz EIRP otherwise.',
+              vi: 'Mỗi mẫu radio mesh cần được đối chiếu với danh mục miễn giấy phép tại Việt Nam. Nếu không có giấy phép, radio phải nằm trong các giới hạn đó, ví dụ đường truyền kiểu Wi-Fi tới 1 W EIRP ở băng 5470 đến 5850 MHz. Ở băng 2400 đến 2483,5 MHz, giới hạn là 200 mW EIRP khi dùng nhảy tần và 10 mW trên mỗi MHz EIRP với kiểu điều chế khác.' } } },
+  { id: 'cell', step: 'r', kind: 'mobile', domains: AG, video: true,
     name: { en: '4G or 5G modem', vi: 'Modem 4G hoặc 5G' },
     desc: { en: 'Uses the mobile network where it exists, as an extra link. Specified per project.',
             vi: 'Dùng mạng di động ở nơi có sóng, làm kết nối bổ sung. Xác định theo từng dự án.' } },
-  { id: 'satmsg', step: 'r', domains: AG, src: [S.rockblock], ...photo('satmsg', 'Ground Control', S.rockblock),
+  { id: 'satmsg', step: 'r', kind: 'sat', domains: AG, src: [S.rockblock], ...photo('satmsg', 'Ground Control', S.rockblock),
     name: { en: 'Satellite messaging for status and alerts', vi: 'Nhắn tin vệ tinh cho trạng thái và cảnh báo' },
     desc: { en: 'Short position and status messages from anywhere, at most 340 bytes each (Iridium SBD).',
             vi: 'Tin nhắn ngắn về vị trí và trạng thái từ bất cứ đâu, tối đa 340 byte mỗi tin (Iridium SBD).' } },
-  { id: 'fxti', step: 'r', domains: ['underwater'], onboard: false, mass_g: 462, src: [S.fxti], ...photo('fxti', 'Blue Robotics', S.fxti),
+  { id: 'fxti', step: 'r', kind: 'topside', domains: ['underwater'], onboard: false, mass_g: 462, src: [S.fxti], ...photo('fxti', 'Blue Robotics', S.fxti),
     name: { en: 'Fathom-X tether interface (topside)', vi: 'Bộ giao tiếp cáp Fathom-X (trên bờ)' },
     desc: { en: 'Connects the tether to the topside laptop over USB or Ethernet, powered over USB.',
             vi: 'Nối cáp với máy tính trên bờ qua USB hoặc Ethernet, cấp nguồn qua USB.' } },
 
   /* 6 Power and field kit. Everything here stays on the ground except the larger battery. */
-  { id: 'batt', step: 'k', domains: AG, onboard: false,
+  { id: 'batt', step: 'k', kind: 'pack', domains: AG, onboard: false,
     name: { en: 'Spare battery packs', vi: 'Pin dự phòng' } },
-  { id: 'bigbatt', step: 'k', domains: ['ground'], noLoad: true,
+  { id: 'bigbatt', step: 'k', kind: 'pack', domains: ['ground'], noLoad: true,
     name: { en: 'Larger battery on the robot', vi: 'Pin dung lượng lớn hơn trên robot' },
     desc: { en: 'Carried on the robot for longer patrols, so it counts in the totals. Specified per project.',
             vi: 'Lắp trên robot cho các ca tuần tra dài hơn, nên được tính vào tổng. Xác định theo từng dự án.' } },
-  { id: 'uwbatt', step: 'k', domains: ['underwater'], onboard: false, mass_g: 1152, energy_wh: 266.4, src: [S.rovBattery, S.bluerov2], ...photo('uwbatt', 'Blue Robotics', S.rovBattery),
+  { id: 'uwbatt', step: 'k', kind: 'pack', domains: ['underwater'], onboard: false, mass_g: 1152, energy_wh: 266.4, src: [S.rovBattery, S.bluerov2], ...photo('uwbatt', 'Blue Robotics', S.rovBattery),
     name: { en: 'Spare vehicle battery, 14.8 V 18 Ah', vi: 'Pin dự phòng cho robot, 14,8 V 18 Ah' },
     desc: { en: 'Li-ion pack of 266.4 Wh, the pack the reference vehicle uses.', vi: 'Pin Li-ion 266,4 Wh, loại pin xe tham khảo sử dụng.' } },
-  { id: 'charger', step: 'k', domains: ALL, onboard: false,
+  { id: 'charger', step: 'k', kind: 'base', domains: ALL, onboard: false,
     name: { en: 'Field charger', vi: 'Bộ sạc hiện trường' } },
-  { id: 'gcs', step: 'k', domains: AG, onboard: false,
+  { id: 'gcs', step: 'k', kind: 'base', domains: AG, onboard: false,
     name: { en: 'Ground control laptop with offline maps', vi: 'Máy tính điều khiển mặt đất có bản đồ ngoại tuyến' },
     desc: { en: 'Plans and monitors missions with no internet at the site.', vi: 'Lập kế hoạch và theo dõi nhiệm vụ khi hiện trường không có internet.' } },
-  { id: 'topside', step: 'k', domains: ['underwater'], onboard: false,
+  { id: 'topside', step: 'k', kind: 'base', domains: ['underwater'], onboard: false,
     name: { en: 'Topside laptop and gamepad', vi: 'Máy tính trên bờ và tay cầm điều khiển' } },
-  { id: 'reel', step: 'k', domains: ['underwater'], onboard: false,
+  { id: 'reel', step: 'k', kind: 'base', domains: ['underwater'], onboard: false,
     name: { en: 'Tether reel', vi: 'Tang cuốn cáp' } },
-  { id: 'solar', step: 'k', domains: ALL, onboard: false,
+  { id: 'solar', step: 'k', kind: 'base', domains: ALL, onboard: false,
     name: { en: 'Off-grid charging, solar or generator', vi: 'Sạc không cần lưới điện, bằng pin mặt trời hoặc máy phát' } },
-  { id: 'case', step: 'k', domains: ALL, onboard: false,
+  { id: 'case', step: 'k', kind: 'base', domains: ALL, onboard: false,
     name: { en: 'Rugged transport case', vi: 'Thùng vận chuyển chắc chắn' } },
 
   /* 7 Software and support */
@@ -490,6 +530,8 @@ export const ITEMS = [
   { id: 'ubec', step: null, domains: [], hidden: true,
     name: { en: 'Voltage regulator (UBEC) for the computer', vi: 'Bộ hạ áp (UBEC) cho máy tính' } }
 ];
+
+export const ITEMS = [...CORE_ITEMS, ...PARTS];
 
 /* Job presets. A preset sets the robot type and suggested parts; the user can change all of it.
    Ids are used in links such as builder.html#preset=power-line. */
@@ -539,9 +581,9 @@ export const PRESETS = [
 
 /* Starting parts when a robot type is picked without a job. */
 export const DEFAULTS = {
-  aerial: { p: 'quad-500', c: 'nx16', s: ['d435i', 'gnss'], m: [], r: ['sik100'], k: [], w: ['slam'] },
-  ground: { p: 'base-indoor', c: 'rpi4', s: ['oakdpro', 'rplidar'], m: [], r: ['ip24'], k: [], w: ['slam'] },
-  underwater: { p: 'rov-tether', c: 'rpi4nav', s: ['dvl', 'ping2'], m: ['lowlight'], r: ['fxti'], k: [], w: ['slam'],
+  aerial: { p: 'quad-500', f: [], c: 'nx16', s: ['d435i', 'gnss'], m: [], r: ['sik100'], k: [], w: ['slam'] },
+  ground: { p: 'base-indoor', f: [], c: 'rpi4', s: ['oakdpro', 'rplidar'], m: [], r: ['ip24'], k: [], w: ['slam'] },
+  underwater: { p: 'rov-tether', f: [], c: 'rpi4nav', s: ['dvl', 'ping2'], m: ['lowlight'], r: ['fxti'], k: [], w: ['slam'],
                 h: 'aluminium', t: 'std', tl: 100 }
 };
 
@@ -682,6 +724,11 @@ export const RULES = {
     title: { en: 'Modules above the payload guide', vi: 'Các mô-đun vượt tải trọng tham khảo' },
     text: { en: 'The listed modules weigh about {mass} g, above the {guide} g guide for this platform class ({ref}, {note}). Remove a module or choose a larger platform. Modules not counted add to this.',
             vi: 'Các mô-đun đã chọn nặng khoảng {mass} g, vượt mức tham khảo {guide} g của loại nền tảng này ({ref}, {note}). Hãy bỏ bớt mô-đun hoặc chọn nền tảng lớn hơn. Các mô-đun chưa tính còn làm tăng thêm khối lượng.' } },
+  /* Drone parts other than the reference kit */
+  kitChanged: { level: 'info', src: [S.x500, S.x650],
+    title: { en: 'Drone parts differ from the reference kit', vi: 'Bộ phận drone khác bộ kit tham khảo' },
+    text: { en: 'The payload guide comes from the reference kit. With another frame, motors, propellers, flight controller or flight battery, an engineer works out the payload and flight time again for your quote.',
+            vi: 'Mức tải tham khảo lấy từ bộ kit tham khảo. Khi dùng khung, động cơ, cánh quạt, bộ điều khiển bay hoặc pin bay khác, kỹ sư sẽ tính lại tải trọng và thời gian bay trong báo giá.' } },
   /* B2, underwater buoyancy */
   waterGuide: { level: 'warn',
     title: { en: 'In-water weight above the buoyancy guide', vi: 'Trọng lượng trong nước vượt mức tham khảo' },

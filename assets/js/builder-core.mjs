@@ -5,9 +5,9 @@
      d   robot type, aerial | ground | underwater
      j   job preset the build started from (optional)
      p   platform id            c   onboard computer id
-     s   navigation sensors     m   mission payload
-     r   communication          k   power and field kit
-     w   software and support   (s m r k w are comma lists, may be empty)
+     f   drone parts (aerial)   s   navigation sensors
+     m   mission payload        r   communication
+     k   power and field kit    w   software and support   (f s m r k w are comma lists, may be empty)
      h   housing id, t tether id, tl tether length in metres (underwater only)
    Example  #v=1&d=aerial&p=quad-500&c=nx16&s=d435i,gnss&m=&r=sik100&k=&w=slam
    Short forms  #preset=<job id> loads a job, #d=<robot type> loads that type's suggested parts.
@@ -18,10 +18,10 @@ import {
   BASE_WETTED, PRESETS, DEFAULTS, UI, RULES, BRAND, CONTACT
 } from './builder-data.mjs';
 
-export const LIST_KEYS = ['s', 'm', 'r', 'k', 'w'];
+export const LIST_KEYS = ['f', 's', 'm', 'r', 'k', 'w'];
 const ONE_KEYS = ['p', 'c'];
 const LEVEL_ORDER = { block: 0, warn: 1, info: 2 };
-const HASH_KEYS = new Set(['v', 'd', 'j', 'p', 'c', 's', 'm', 'r', 'k', 'w', 'h', 't', 'tl', 'preset']);
+const HASH_KEYS = new Set(['v', 'd', 'j', 'p', 'c', 'f', 's', 'm', 'r', 'k', 'w', 'h', 't', 'tl', 'preset']);
 export const MAIL_CAP = 1800;
 /* Nominal pack voltage at 3.7 V per cell (assumption B6 in ref-gap-3-builder-data). */
 const PACK_V = { '4S': 14.8, '6S': 22.2 };
@@ -71,7 +71,15 @@ const round = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
 /* What a step offers for one robot type. p lists platforms, other keys list items. */
 export function optionsFor(domain, key) {
   if (key === 'p') return PLATFORMS.filter((p) => p.domain === domain);
-  return ITEMS.filter((it) => it.step === key && !it.hidden && it.domains.includes(domain));
+  return ITEMS.filter((it) => it.step === key && !it.hidden && !it.pending && it.domains.includes(domain));
+}
+
+/* The steps of one robot type, numbered from 1. A step limited to other types, or with nothing
+   to offer yet (all its parts wait for a photo), is left out. */
+export function stepsFor(domain) {
+  const d = DOMAINS.includes(domain) ? domain : 'aerial';
+  return STEPS.filter((s) => (!s.domains || s.domains.includes(d)) && (s.key === 'p' || optionsFor(d, s.key).length))
+    .map((s, i) => ({ ...s, n: i + 1 }));
 }
 
 function validFor(domain, key, id) {
@@ -80,7 +88,7 @@ function validFor(domain, key, id) {
     return !!p && p.domain === domain;
   }
   const it = item(id);
-  return !!it && !it.hidden && it.step === key && it.domains.includes(domain);
+  return !!it && !it.hidden && !it.pending && it.step === key && it.domains.includes(domain);
 }
 
 /* Keep valid ids once each, drop a second member of an exclusive group, sort in catalog order. */
@@ -99,11 +107,18 @@ function cleanList(domain, key, ids) {
   return out.sort((a, b) => ORDER.get(a) - ORDER.get(b));
 }
 
+/* Drone parts of the platform's reference kit that the catalog can show. */
+export function kitFor(domain, p) {
+  const plat = platform(p);
+  return cleanList(domain, 'f', (plat && plat.kit) || []);
+}
+
 export function defaultState(domain = 'aerial') {
   const d = DOMAINS.includes(domain) ? domain : 'aerial';
   const def = DEFAULTS[d];
   const st = { d, j: '', p: def.p, c: def.c };
   for (const k of LIST_KEYS) st[k] = [...def[k]];
+  if (!def.f.length) st.f = kitFor(d, def.p);
   if (d === 'underwater') Object.assign(st, { h: def.h, t: def.t, tl: def.tl });
   return st;
 }
@@ -116,6 +131,7 @@ export function normalize(raw) {
   const st = { d, j: preset(src.j) ? src.j : '' };
   for (const k of ONE_KEYS) st[k] = validFor(d, k, src[k]) ? src[k] : base[k];
   for (const k of LIST_KEYS) st[k] = Array.isArray(src[k]) ? cleanList(d, k, src[k]) : base[k];
+  if (!Array.isArray(src.f)) st.f = kitFor(d, st.p);
   if (d === 'underwater') {
     st.h = housing(src.h) ? src.h : base.h;
     st.t = tether(src.t) ? src.t : base.t;
@@ -140,7 +156,11 @@ export function changeDomain(state, domain) {
 export function selectOne(state, key, value) {
   const st = normalize(state);
   if (ONE_KEYS.includes(key)) {
-    if (validFor(st.d, key, value)) st[key] = value;
+    if (validFor(st.d, key, value)) {
+      /* a new platform brings its own kit parts */
+      if (key === 'p' && value !== st.p) st.f = kitFor(st.d, value);
+      st[key] = value;
+    }
   } else if (st.d === 'underwater') {
     if (key === 'h' && housing(value)) st.h = value;
     if (key === 't' && tether(value)) st.t = value;
@@ -167,7 +187,7 @@ export function toggleItem(state, key, id, on) {
 
 export function selectedItems(state) {
   const st = normalize(state);
-  return [st.c, ...st.s, ...st.m, ...st.r, ...st.k, ...st.w].map(item).filter(Boolean);
+  return [...st.f, st.c, ...st.s, ...st.m, ...st.r, ...st.k, ...st.w].map(item).filter(Boolean);
 }
 
 /* Platform, items, and housing plus tether for underwater builds. */
@@ -193,7 +213,8 @@ export function totals(state) {
   const st = normalize(state);
   const plat = platform(st.p);
   const water = st.d === 'underwater';
-  const onboard = selectedItems(st).filter((it) => it.onboard !== false);
+  /* the drone's own frame, motors and flight pack sit inside the platform guide, not on top of it */
+  const onboard = selectedItems(st).filter((it) => it.onboard !== false && !it.airframe);
   let mass = 0;
   let power = 0;
   let massParts = 0;
@@ -283,6 +304,11 @@ export function evaluateRules(state, opts = {}) {
     const m = water ? tot.mass_water_g : tot.mass_g;
     out.push(make(water ? 'water-guide' : 'mass-guide', water ? RULES.waterGuide : RULES.massGuide,
       (lang) => ({ mass: fmt(m, lang, 0), guide: fmt(g.g, lang, 0), ref: g.ref, note: g.note[lang] }), null, [g.src]));
+  }
+  if (st.d === 'aerial' && plat.kit) {
+    const kit = kitFor(st.d, st.p);
+    const pack = sel.some((it) => it.airframe && it.step === 'k');
+    if (pack || st.f.length !== kit.length || st.f.some((id) => !kit.includes(id))) out.push(make('kit-changed', RULES.kitChanged));
   }
   if (tot.overPower) {
     const lim = tot.powerLimit;
@@ -413,7 +439,7 @@ export function summaryText(state, lang, notes = '', opts = {}) {
     block(t('housing', L), [nameOf(housing(st.h), L)]);
     block(t('tether', L), [nameOf(tether(st.t), L) + ', ' + fmt(st.tl, L, 0) + ' m']);
   }
-  for (const step of STEPS.slice(1)) {
+  for (const step of stepsFor(st.d).slice(1)) {
     const ids = step.key === 'c' ? [st.c] : st[step.key];
     block(step.name[L], ids.length ? ids.map((id) => '- ' + nameOf(item(id), L)) : ['- ' + t('none', L)]);
   }

@@ -8,7 +8,7 @@
    builder-data.mjs. */
 
 import {
-  STEPS, SENSOR_KINDS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
+  KINDS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
 } from './builder-data.mjs';
 import * as core from './builder-core.mjs';
 
@@ -19,7 +19,9 @@ const txt = (pair) => (pair ? pair[L] || pair.en : '');
 const num = (n, frac = 1) => core.fmt(n, L, frac);
 const MOBILE = '(max-width: 63.99rem)';
 const PRESET_RE = /(?:^#|&)preset=/;
-const VIEWS = ['start', ...STEPS.map((s) => s.key), 'send'];
+/* Steps of the current robot type (numbered per type) and the views around them. Set by renderSteps. */
+let steps = core.stepsFor('aerial');
+let VIEWS = ['start', ...steps.map((s) => s.key), 'send'];
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* The step a check belongs to, so that step shows its own must-fix items and warnings.
@@ -31,7 +33,7 @@ const RULE_STEP = {
 };
 /* A radio check (R18-<part>) shows on the step of its part, a radio link in 5 or the radar in 3. */
 const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? (core.item(id.slice(4)) || { step: 'r' }).step : '');
-const stepOf = (key) => STEPS.find((s) => s.key === key) || null;
+const stepOf = (key) => steps.find((s) => s.key === key) || null;
 
 /* Small element builder. Text children are added as text nodes, never parsed as HTML. */
 function h(tag, attrs, ...kids) {
@@ -240,8 +242,12 @@ function go(key) {
 
 /* Steps 1 to 7. Drawn again when the robot type changes, because the options differ. */
 function renderSteps() {
+  steps = core.stepsFor(state.d);
+  VIEWS = ['start', ...steps.map((s) => s.key), 'send'];
+  if (!VIEWS.includes(view)) view = 'start';
+  buildRail();
   for (const old of viewsBox.querySelectorAll('.b-view--step')) old.remove();
-  sendView.before(...STEPS.map(stepEl));
+  sendView.before(...steps.map(stepEl));
   applyView();
 }
 
@@ -252,9 +258,10 @@ function stepEl(step) {
   const type = step.multi ? 'checkbox' : 'radio';
   const list = core.optionsFor(state.d, step.key);
   const card = (o) => optionEl(step.key, type, o, step.key === 'p' ? platformInfo(o) : itemInfo(o));
-  /* Step 3 comes in groups (cameras, LiDAR, ...), like the part categories of a drone shop. */
-  const opts = step.key === 's'
-    ? SENSOR_KINDS.map((k) => [k, list.filter((o) => o.kind === k.key)]).filter(([, l]) => l.length)
+  /* Most steps come in groups (frame, motors, cameras, LiDAR, ...), like the part categories of a
+     drone shop. A group with nothing for this robot type is left out. */
+  const opts = KINDS[step.key]
+    ? KINDS[step.key].map((k) => [k, list.filter((o) => o.kind === k.key)]).filter(([, l]) => l.length)
       .map(([k, l]) => subGroup(txt(k.name), l.map(card)))
     : h('div', { class: 'b-opts' }, list.map(card));
   return h('section', { class: 'b-view b-view--step', id, 'data-view': step.key, 'aria-labelledby': id + '-title' },
@@ -669,8 +676,8 @@ function jumpToChecks() {
 
 /* Parts by step. Each step name opens that step. */
 function partsEl(st, water) {
-  const groups = [[STEPS[0], [core.nameOf(core.platform(st.p), L), water ? core.nameOf(core.housing(st.h), L) : null]]];
-  for (const step of STEPS.slice(1)) {
+  const groups = [[steps[0], [core.nameOf(core.platform(st.p), L), water ? core.nameOf(core.housing(st.h), L) : null]]];
+  for (const step of steps.slice(1)) {
     const ids = step.key === 'c' ? [st.c] : st[step.key];
     const names = ids.map((id) => core.nameOf(core.item(id), L));
     if (water && step.key === 'r') names.unshift(core.nameOf(core.tether(st.t), L) + ', ' + num(st.tl, 0) + ' m');
