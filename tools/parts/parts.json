@@ -1745,6 +1745,13 @@
   "src": [
    "https://gopro.com/en/us/shop/cameras/hero10-black/CHDHX-101-master.html"
   ],
+  "credit": {
+   "by": "4300streetcar",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:GoPro_Hero_10_Black_with_battery_door_open.jpg",
+   "exact": true
+  },
   "domains": [
    "aerial",
    "ground"
@@ -2344,6 +2351,118 @@
   "domains": [
    "aerial",
    "ground"
+  ]
+ },
+ {
+  "id": "cp-rpi5",
+  "step": "c",
+  "by": "Raspberry Pi",
+  "page": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "name": {
+   "en": "Raspberry Pi 5",
+   "vi": "Raspberry Pi 5"
+  },
+  "desc": {
+   "en": "Quad-core Arm Cortex-A76 board at 2.4 GHz with up to 16 GB memory. Raspberry Pi measured 10.1 W with all cores busy and the Active Cooler fan, and 3.0 W at idle. It runs on 5 V, so a robot battery needs a 5 V regulator. Mass is not published.",
+   "vi": "Bo mạch Arm Cortex-A76 bốn nhân 2,4 GHz, bộ nhớ tới 16 GB. Raspberry Pi đo được 10,1 W khi mọi nhân đều chạy kèm quạt Active Cooler, và 3,0 W khi rảnh. Bo chạy ở 5 V nên pin của robot cần bộ hạ áp 5 V. Khối lượng chưa được công bố."
+  },
+  "mass_g": null,
+  "power_w": 10.1,
+  "power_q": "load",
+  "src": [
+   "https://www.raspberrypi.com/news/reducing-raspberry-pis-carbon-footprint-with-the-right-low-power-modes/",
+   "https://www.raspberrypi.com/products/raspberry-pi-5/",
+   "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "credit": {
+   "by": "SimonWaldherr",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5.jpg",
+   "exact": true
+  }
+ },
+ {
+  "id": "cp-agx-orin",
+  "step": "c",
+  "by": "NVIDIA",
+  "page": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-agx-orin/",
+  "name": {
+   "en": "NVIDIA Jetson AGX Orin developer kit",
+   "vi": "Bộ phát triển NVIDIA Jetson AGX Orin"
+  },
+  "desc": {
+   "en": "For heavy AI and 3D mapping on a ground robot, with 275 TOPS, a 12-core Arm CPU and 64 GB memory. Power runs from 15 to 60 W, and the totals use 60 W. Mass is not published.",
+   "vi": "Cho AI nặng và lập bản đồ 3D trên robot mặt đất, với 275 TOPS, CPU Arm 12 nhân và bộ nhớ 64 GB. Công suất từ 15 đến 60 W, phần tổng dùng mức 60 W. Khối lượng chưa được công bố."
+  },
+  "mass_g": null,
+  "power_w": 60,
+  "power_q": "max",
+  "src": [
+   "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-agx-orin/"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "credit": {
+   "by": "Auledas",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png",
+   "exact": true
+  }
+ },
+ {
+  "id": "cp-nano-super",
+  "step": "c",
+  "by": "NVIDIA",
+  "page": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+  "name": {
+   "en": "NVIDIA Jetson Orin Nano Super developer kit",
+   "vi": "Bộ phát triển NVIDIA Jetson Orin Nano Super"
+  },
+  "desc": {
+   "en": "Small AI board with 67 TOPS, a 6-core Arm CPU and 8 GB memory. Power modes run from 7 to 25 W, and the totals use the default 25 W mode. It takes 19 V from its adapter. Mass is not published.",
+   "vi": "Bo AI nhỏ với 67 TOPS, CPU Arm 6 nhân và bộ nhớ 8 GB. Chế độ công suất từ 7 đến 25 W, phần tổng dùng mức mặc định 25 W. Bo nhận 19 V từ bộ đổi nguồn. Khối lượng chưa được công bố."
+  },
+  "mass_g": null,
+  "power_w": 25,
+  "power_q": "mode",
+  "src": [
+   "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+   "https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cp-voxl2",
+  "step": "c",
+  "by": "ModalAI",
+  "page": "https://www.modalai.com/products/voxl-2",
+  "name": {
+   "en": "Drone computer with flight control (ModalAI VOXL 2)",
+   "vi": "Máy tính drone tích hợp điều khiển bay (ModalAI VOXL 2)"
+  },
+  "desc": {
+   "en": "A 16 g board with an 8-core Qualcomm QRB5165, 15 TOPS and 8 GB memory that also runs PX4 flight control. Power is up to 7 W. It takes 5 V, so it flies with the ModalAI power module. Mass is the bare board.",
+   "vi": "Bo 16 g với vi xử lý Qualcomm QRB5165 tám nhân, 15 TOPS và bộ nhớ 8 GB, chạy luôn PX4 điều khiển bay. Công suất tới 7 W. Bo nhận 5 V nên bay cùng mô-đun nguồn của ModalAI. Khối lượng là riêng bo mạch."
+  },
+  "mass_g": 16,
+  "power_w": 7,
+  "power_q": "max",
+  "src": [
+   "https://docs.modalai.com/voxl2-feature-matrix/",
+   "https://docs.modalai.com/voxl2-connectors/"
+  ],
+  "domains": [
+   "aerial"
   ]
  },
  {

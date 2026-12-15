@@ -1,8 +1,9 @@
 """Write assets/js/builder-parts.mjs from parts.json.
 Usage  python3 -I tools/parts/make_parts.py tools/parts/parts.json .
 parts.json is a list of parts with the ITEMS fields of builder-data.mjs, plus
-  power_q  typ | avg | max | nom | tx  (label of the power figure)
+  power_q  typ | avg | max | nom | tx | mode | load  (label of the power figure)
   by, page maker name and maker page of the photo (credit "Image from <maker>")
+  credit   optional full credit {by, license, licenseUrl, src, exact} for a free-licence photo
 A part is pending (hidden on the site) until assets/img/parts/<id>.webp and large/<id>.webp exist,
 so every option a visitor can pick shows a real photo."""
 import json
@@ -16,9 +17,10 @@ Q = {
     "nom": {"en": "nominal", "vi": "danh định"},
     "tx": {"en": "when sending", "vi": "khi phát"},
     "mode": {"en": "chosen power mode", "vi": "chế độ công suất đã chọn"},
+    "load": {"en": "all cores busy", "vi": "khi mọi nhân đều chạy"},
 }
 ORDER = ["id", "step", "kind", "group", "domains", "airframe", "onboard", "nav", "image", "video", "noLoad",
-         "mass_g", "power_w", "power_q", "src", "name", "desc", "radio"]
+         "mass_g", "power_w", "power_q", "vin", "src", "name", "desc", "radio"]
 
 
 def main():
