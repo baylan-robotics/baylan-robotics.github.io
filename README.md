@@ -63,6 +63,8 @@ This repository is the organization site of [baylan-robotics](https://github.com
 3. Under Build and deployment, pick Deploy from a branch, then `main` and `/ (root)`, and save.
 4. Each push to `main` updates the site within a few minutes.
 
+**Search Console.** Google verifies the site through `google3be313e9f0500375.html` at the root, so keep that file. The sitemap is `sitemap.xml`.
+
 **Cloudflare Pages.** Connect the repository, leave the build command empty and set the output directory to `/`.
 
 **Custom domain (optional).** Point a domain such as `baylan.biz.vn` at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://baylan-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
@@ -81,7 +83,7 @@ Each check is a must-fix, a warning or a note, and cites its source. The build i
 
 ## Edit content
 
-- Each page exists as `en/<page>.html` and `vi/<page>.html` with the same name. Change both, then run the checks.
+- Each page exists as `en/<page>.html` and `vi/<page>.html` with the same name. Change both, then run the checks. A new page also needs a canonical link and an entry in `sitemap.xml`.
 - Facts carry a source line with the outlet and month. Keep it when you edit a fact.
 - Replace the contact placeholders before launch (`hello@example.com`, `+84 000 000 000` and the Facebook link). `node tools/check-site.mjs --final` lists every one.
 - Colours, type and spacing are tokens at the top of `assets/css/site.css`.
