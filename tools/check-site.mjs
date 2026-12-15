@@ -43,6 +43,9 @@ const RULE_ORDER = Object.values(RULES);
 // The published address. Full links under it, such as hreflang and og:image, are checked as files of this site.
 const SITE_URL = "https://baylan-robotics.github.io/";
 
+// Google Search Console verification files are served as they are, so the checks skip them.
+const VERIFY_FILE = /^google[0-9a-f]+\.html$/;
+
 // Folders never walked. Dot folders (.git, .github, .preview) are skipped too.
 const SKIP_DIRS = new Set(["docs", "node_modules", ".git"]);
 // Placeholders are searched in served text files, not in the checker or the tests.
@@ -482,7 +485,7 @@ function analyzeHtml(src) {
 // ---------- the checks ----------
 
 function checkSite(root, opts) {
-  const files = listFiles(root);
+  const files = listFiles(root).filter((f) => !VERIFY_FILE.test(f));
   const fileSet = new Set(files);
   const dirSet = new Set([""]);
   for (const f of files) {
