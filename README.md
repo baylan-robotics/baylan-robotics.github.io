@@ -107,7 +107,7 @@ en/  vi/              the pages, same file names in each language
 assets/css/           site.css, builder.css
 assets/js/            site.js and the builder modules
 assets/img/           hero cross-section, figures, logo, icons, share image
-assets/fonts/         Archivo (SIL Open Font License)
+assets/fonts/         Manrope (SIL Open Font License)
 tests/                builder unit tests
 tools/                site checker
 .github/workflows/    site checks on GitHub Actions
@@ -117,7 +117,7 @@ tools/                site checker
 
 - [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, for the navigation research behind the company.
 - Drones fly with the [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) by the Multi-robot Systems Group, Czech Technical University in Prague (BSD 3-Clause), together with [PX4](https://px4.io/) and [ROS 2](https://www.ros.org/).
-- [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License 1.1.
+- [Manrope](https://github.com/googlefonts/manrope) by The Manrope Project Authors, under the SIL Open Font License 1.1.
 - Part figures in the builder come from maker pages, linked next to each value.
 
 ## Contact

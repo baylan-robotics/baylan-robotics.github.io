@@ -1,7 +1,11 @@
-/* Robot builder, page behaviour. Draws steps 1 to 7 and the build sheet, keeps the build in
-   the URL hash and handles copy, print, email and Zalo. Totals and rules come from
-   builder-core.mjs, text and numbers from builder-data.mjs. Step 0 (robot type and jobs) is
-   static HTML in en/builder.html and vi/builder.html. */
+/* Robot builder, page behaviour. One view at a time, like a configurator.
+   Views  Start (static HTML in en/builder.html and vi/builder.html), steps 1 to 7 and
+          Review and send (both drawn here).
+   Rail   every view with its current value and its own must-fix items and warnings.
+   Sheet  totals, checks and parts of the whole build, with Send, Copy link and Start over.
+   The build lives in the URL hash, the open view in history.state (so a reload keeps it but a
+   shared link does not). Totals and rules come from builder-core.mjs, text and numbers from
+   builder-data.mjs. */
 
 import {
   STEPS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
@@ -15,6 +19,18 @@ const txt = (pair) => (pair ? pair[L] || pair.en : '');
 const num = (n, frac = 1) => core.fmt(n, L, frac);
 const MOBILE = '(max-width: 63.99rem)';
 const PRESET_RE = /(?:^#|&)preset=/;
+const VIEWS = ['start', ...STEPS.map((s) => s.key), 'send'];
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* The step a check belongs to, so that step shows its own must-fix items and warnings.
+   Checks not listed here concern the whole build. They show on the sheet and in Review and send. */
+const RULE_STEP = {
+  'mass-guide': 'p', 'water-guide': 'p', 'power-indoor': 'p', 'uw-pilot': 'p', 'regulator-6s': 'c',
+  'X4-nav': 's', 'dvl-surge': 's', 'R1-spray': 'm', 'R2-washdown': 'm', 'R4-pesticide': 'm',
+  'R23-satellite': 'r', 'tether-range': 'r', 'tether-reel': 'k'
+};
+const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? 'r' : '');
+const stepOf = (key) => STEPS.find((s) => s.key === key) || null;
 
 /* Small element builder. Text children are added as text nodes, never parsed as HTML. */
 function h(tag, attrs, ...kids) {
@@ -35,8 +51,12 @@ function h(tag, attrs, ...kids) {
 let state = core.defaultState('aerial');
 let notes = '';
 let cache = {};          /* last build per robot type, so switching type and back keeps parts */
+let view = 'start';
+let rules = [];
+let counts = { block: 0, warn: 0, info: 0 };
+let loadedJob = '';      /* job just loaded, shown in Start until the next change */
+let startNote = '';      /* message shown in Start after a type switch or a fresh start */
 let hashWritten = false;
-let lastCounts = null;
 let liveTimer = 0;
 let notesTimer = 0;
 let panelOpen = false;
@@ -44,13 +64,18 @@ let panelOpen = false;
 /* ---------- Elements ---------- */
 const root = doc.querySelector('[data-builder]');
 const form = doc.getElementById('b-form');
-let stepsBox, sheet, body, status, live, bar, barCounts, openBtn, closeBtn, panel, backdrop, textarea;
-let actMail, actCopy, actZalo, actPrint, actReset;
+let rail, railList, railItems, viewsBox, loadedBox, sendView, sendChecks, sendStatus, textarea;
+let sheet, body, sheetStatus, live, bar, barCounts, openBtn, closeBtn, panel, backdrop;
+let actMail, actCopy, actZalo, actPrint;
 
 function init() {
-  stepsBox = root.querySelector('[data-steps]');
+  rail = root.querySelector('[data-rail]');
+  viewsBox = root.querySelector('[data-steps]');
+  loadedBox = root.querySelector('[data-loaded]');
   sheet = root.querySelector('[data-sheet]');
-  buildNotes(root.querySelector('[data-notes]'));
+  doc.getElementById('b-view-start').append(pagerEl('start'));
+  buildRail();
+  buildSend();
   buildSheet();
   buildBar();
   live = h('div', { class: 'visually-hidden', 'aria-live': 'polite', 'aria-atomic': 'true' });
@@ -61,29 +86,33 @@ function init() {
   if (core.isBuildHash(hash)) {
     state = core.decodeHash(hash);
     const pr = PRESET_RE.test(hash) && state.j ? core.preset(state.j) : null;
-    if (pr) message = tr('presetLoaded', { job: txt(pr.name) });
+    if (pr) {
+      loadedJob = pr.id;
+      message = tr('presetLoaded', { job: txt(pr.name) });
+    }
     writeHash();
   }
+  const saved = history.state && history.state.bView;
+  if (!loadedJob && VIEWS.includes(saved)) view = saved;
   renderSteps();
   syncInputs();
-  lastCounts = renderSheet();
+  refresh();
+  showView(view);
   root.hidden = false;
   bar.hidden = false;
-  if (message) {
-    showStatus(message);
-    say(message + ' ' + countsText(lastCounts) + '.');
-  }
+  centreRail();
+  if (message) say(message + ' ' + countsText(counts) + '.');
 
   form.addEventListener('change', onChange);
   form.addEventListener('submit', (e) => e.preventDefault());
   root.addEventListener('click', (e) => {
-    const job = e.target.closest('[data-preset]');
-    if (job) loadPreset(job.getAttribute('data-preset'));
+    const el = e.target.closest('[data-preset], [data-go], [data-jump]');
+    if (!el || !root.contains(el)) return;
+    if (el.hasAttribute('data-preset')) loadPreset(el.getAttribute('data-preset'));
+    else if (el.hasAttribute('data-go')) go(el.getAttribute('data-go'));
+    else jumpToChecks();
   });
   window.addEventListener('hashchange', onHashChange);
-  body.addEventListener('click', (e) => {
-    if (e.target.closest('[data-jump]')) jumpToChecks();
-  });
   body.addEventListener('toggle', (e) => {
     const id = e.target.getAttribute && e.target.getAttribute('data-rule');
     if (!id) return;
@@ -91,10 +120,10 @@ function init() {
     else openNotes.delete(id);
   }, true);
   window.addEventListener('beforeprint', () => {
-    renderSheet();
+    redrawSheet();
     for (const d of body.querySelectorAll('details')) d.open = true;
   });
-  window.addEventListener('afterprint', () => renderSheet());
+  window.addEventListener('afterprint', () => redrawSheet());
   doc.addEventListener('keydown', onKeydown);
   const mq = window.matchMedia(MOBILE);
   const onMq = (e) => { if (!e.matches) closeSheet(false); };
@@ -102,84 +131,115 @@ function init() {
   else if (mq.addListener) mq.addListener(onMq);
 }
 
-/* ---------- Static parts built once ---------- */
-function buildNotes(box) {
-  textarea = h('textarea', {
-    class: 'b-textarea', id: 'b-notes', name: 'notes', rows: 5, maxlength: 800,
-    'aria-describedby': 'b-notes-hint'
-  });
-  box.replaceWith(h('div', { class: 'b-step b-notes' },
-    h('h2', { class: 'b-step__title' }, tr('notes')),
-    h('label', { class: 'b-field__label', for: 'b-notes' }, tr('notesLabel')),
-    textarea,
-    h('p', { class: 'b-field__hint', id: 'b-notes-hint' }, tr('notesPrivacy'))));
-  textarea.addEventListener('input', () => {
-    notes = textarea.value;
-    clearTimeout(notesTimer);
-    notesTimer = setTimeout(renderSheet, 250);
-  });
+/* ---------- Rail ---------- */
+function buildRail() {
+  railList = h('ol', { class: 'b-rail__list' });
+  railItems = {};
+  for (const key of VIEWS) {
+    const step = stepOf(key);
+    const kind = step ? 'step' : key;
+    const value = key === 'send' ? null : h('span', { class: 'b-rail__value' });
+    const flag = h('span', { class: 'b-rail__flag', hidden: true });
+    const btn = h('button', { class: 'b-rail__btn b-rail__btn--' + kind, type: 'button', 'data-go': key },
+      step ? [h('span', { class: 'b-rail__n' }, String(step.n)), ' '] : null,
+      h('span', { class: 'b-rail__text' },
+        h('span', { class: 'b-rail__name' }, step ? txt(step.name) : tr(key === 'start' ? 'startView' : 'sendView')),
+        value ? [' ', value] : null, ' ', flag));
+    railItems[key] = { btn, value, flag };
+    railList.append(h('li', { class: 'b-rail__item b-rail__item--' + kind }, btn));
+  }
+  rail.replaceChildren(railList);
 }
 
-function buildSheet() {
-  closeBtn = h('button', { class: 'btn btn--secondary b-sheet__close', type: 'button' }, tr('close'));
-  body = h('div', { class: 'b-sheet__body' });
-  actMail = h('a', { class: 'btn btn--primary b-actions__main', href: 'mailto:' + CONTACT.email }, tr('email'));
-  actZalo = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('zalo'));
-  actCopy = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('copyLink'));
-  actPrint = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('print'));
-  actReset = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('startOver'));
-  status = h('p', { class: 'b-status' });
-  panel = h('div', { class: 'b-sheet__panel', id: 'b-sheet-panel' },
-    h('div', { class: 'b-sheet__head' },
-      h('h2', { class: 'b-sheet__title', id: 'b-sheet-title' }, tr('sheet')),
-      closeBtn),
-    body,
-    h('div', { class: 'b-sheet__foot' },
-      h('div', { class: 'b-actions' }, actMail, actZalo, actCopy, actPrint, actReset),
-      status));
-  sheet.append(panel);
-
-  closeBtn.addEventListener('click', () => closeSheet());
-  actMail.addEventListener('click', () => {
-    actMail.href = core.mailtoUrl(state, L, notes, { url: buildUrl() });
-    showStatus(tr('emailOpening'));
-    say(tr('emailOpening'));
-  });
-  actCopy.addEventListener('click', async () => {
-    const ok = await copyText(buildUrl());
-    const msg = tr(ok ? 'linkCopied' : 'copyFailed');
-    showStatus(msg);
-    say(msg);
-  });
-  actZalo.addEventListener('click', async () => {
-    const text = core.capText(core.summaryText(state, L, notes, { url: buildUrl() }), L);
-    const ok = await copyText(text);
-    const msg = tr(ok ? 'zaloCopied' : 'zaloFailed');
-    showStatus(msg, ok ? h('a', { href: CONTACT.zalo, rel: 'noopener' }, tr('openZalo')) : null);
-    say(msg);
-  });
-  actPrint.addEventListener('click', () => window.print());
-  actReset.addEventListener('click', startOver);
+function railValue(key) {
+  const st = state;
+  if (key === 'start') return txt(DOMAIN_INFO[st.d].name) + (st.j ? ', ' + txt(core.preset(st.j).name) : '');
+  if (key === 'p') return core.nameOf(core.platform(st.p), L) + (st.d === 'underwater' ? ', ' + core.nameOf(core.housing(st.h), L) : '');
+  if (key === 'c') return core.nameOf(core.item(st.c), L);
+  const names = st[key].map((id) => core.nameOf(core.item(id), L));
+  if (st.d === 'underwater' && key === 'r') names.unshift(core.nameOf(core.tether(st.t), L) + ', ' + num(st.tl, 0) + ' m');
+  return names.length ? names.join(', ') : tr('none');
 }
 
-function buildBar() {
-  barCounts = h('p', { class: 'b-bar__counts' });
-  openBtn = h('button', {
-    class: 'btn btn--primary b-bar__open', type: 'button',
-    'aria-haspopup': 'dialog', 'aria-controls': 'b-sheet-panel'
-  }, tr('viewSheet'));
-  bar = h('div', { class: 'b-bar', hidden: true },
-    h('div', { class: 'b-bar__text' }, h('p', { class: 'b-bar__title' }, tr('sheet')), barCounts),
-    openBtn);
-  backdrop = h('div', { class: 'b-backdrop', hidden: true });
-  root.append(bar, backdrop);
-  openBtn.addEventListener('click', openSheet);
-  backdrop.addEventListener('click', () => closeSheet());
+function stepRules(key) {
+  return rules.filter((r) => r.level !== 'info' && stepOfRule(r.id) === key);
 }
 
-/* ---------- Steps 1 to 7 ---------- */
+function renderRail() {
+  for (const key of VIEWS) {
+    const it = railItems[key];
+    if (it.value) it.value.textContent = railValue(key);
+    const c = core.ruleCounts(stepOf(key) ? stepRules(key) : []);
+    it.flag.hidden = !(c.block || c.warn);
+    it.flag.textContent = c.block || c.warn ? countsText(c) : '';
+    it.btn.classList.toggle('b-rail__btn--block', c.block > 0);
+    it.btn.classList.toggle('b-rail__btn--warn', !c.block && c.warn > 0);
+  }
+}
+
+/* In the narrow layout the rail scrolls sideways. Keep the open view in the middle of it. */
+function centreRail() {
+  if (railList.scrollWidth <= railList.clientWidth + 1) return;
+  const li = railItems[view].btn.parentElement;
+  railList.scrollLeft = li.offsetLeft - (railList.clientWidth - li.offsetWidth) / 2;
+}
+
+/* ---------- Views ---------- */
+function viewName(key) {
+  const step = stepOf(key);
+  if (step) return step.n + ' ' + txt(step.name);
+  return tr(key === 'start' ? 'startView' : 'sendView');
+}
+
+function pagerEl(key) {
+  const i = VIEWS.indexOf(key);
+  const prev = VIEWS[i - 1];
+  const next = VIEWS[i + 1];
+  const btn = (to, dir, cls) => h('button', { class: 'btn b-pager__btn ' + cls, type: 'button', 'data-go': to },
+    h('span', { class: 'b-pager__dir' }, tr(dir)), ' ', h('span', { class: 'b-pager__name' }, viewName(to)));
+  return h('div', { class: 'b-pager' },
+    prev ? btn(prev, 'back', 'btn--secondary b-pager__btn--back') : null,
+    next ? btn(next, 'next', 'btn--primary b-pager__btn--next') : null);
+}
+
+function applyView() {
+  for (const sec of viewsBox.children) {
+    if (sec.hasAttribute('data-view')) sec.hidden = sec.getAttribute('data-view') !== view;
+  }
+  for (const key of VIEWS) {
+    if (key === view) railItems[key].btn.setAttribute('aria-current', 'step');
+    else railItems[key].btn.removeAttribute('aria-current');
+  }
+}
+
+/* Open a view. With focus, move to its heading and bring the top of the builder into view. */
+function showView(key, opts = {}) {
+  view = VIEWS.includes(key) ? key : 'start';
+  applyView();
+  try {
+    history.replaceState(Object.assign({}, history.state, { bView: view }), '');
+  } catch (e) { /* the view is just not kept on reload */ }
+  centreRail();
+  if (!opts.focus) return;
+  const sec = viewsBox.querySelector('[data-view="' + view + '"]');
+  const head = sec && sec.querySelector('.b-view__title');
+  const header = doc.querySelector('.site-header');
+  const offset = (header ? header.getBoundingClientRect().height : 0) + 16;
+  const top = Math.max(0, root.getBoundingClientRect().top + window.scrollY - offset);
+  if (window.scrollY > top + 2) window.scrollTo({ top, behavior: REDUCED.matches ? 'auto' : 'smooth' });
+  if (head) head.focus({ preventScroll: true });
+}
+
+function go(key) {
+  if (panelOpen) closeSheet(false);
+  showView(key, { focus: true });
+}
+
+/* Steps 1 to 7. Drawn again when the robot type changes, because the options differ. */
 function renderSteps() {
-  stepsBox.replaceChildren(...STEPS.map(stepEl));
+  for (const old of viewsBox.querySelectorAll('.b-view--step')) old.remove();
+  sendView.before(...STEPS.map(stepEl));
+  applyView();
 }
 
 function stepEl(step) {
@@ -189,16 +249,20 @@ function stepEl(step) {
   const type = step.multi ? 'checkbox' : 'radio';
   const opts = core.optionsFor(state.d, step.key).map((o) =>
     optionEl(step.key, type, o, step.key === 'p' ? platformInfo(o) : itemInfo(o)));
-  return h('fieldset', { class: 'b-step', id, 'aria-describedby': id + '-hint' },
-    h('legend', { class: 'b-step__legend' },
-      h('h2', { class: 'b-step__title' }, h('span', { class: 'b-step__n' }, String(step.n)), ' ', txt(step.name))),
-    h('p', { class: 'b-step__hint', id: id + '-hint' }, hint),
-    water && step.key === 'p' ? inDevNotice() : null,
-    h('div', { class: 'b-opts' }, opts),
-    water && step.key === 'p' ? subGroup(tr('housing'), HOUSINGS.map((x) => optionEl('h', 'radio', x, housingInfo(x)))) : null,
-    water && step.key === 'm' ? h('div', { class: 'b-step__note' },
-      h('p', {}, tr('lightsNote')), sourcesEl([(core.platform(state.p).guide || {}).src])) : null,
-    water && step.key === 'r' ? tetherGroup() : null);
+  return h('section', { class: 'b-view b-view--step', id, 'data-view': step.key, 'aria-labelledby': id + '-title' },
+    h('fieldset', { class: 'b-step', 'aria-describedby': id + '-hint' },
+      h('legend', { class: 'b-step__legend' },
+        h('h2', { class: 'b-view__title', id: id + '-title', tabindex: '-1' },
+          h('span', { class: 'b-view__n' }, String(step.n)), ' ', txt(step.name))),
+      h('p', { class: 'b-view__hint', id: id + '-hint' }, hint),
+      h('div', { class: 'b-stepchecks', 'data-step-checks': step.key }),
+      water && step.key === 'p' ? inDevNotice() : null,
+      h('div', { class: 'b-opts' }, opts),
+      water && step.key === 'p' ? subGroup(tr('housing'), HOUSINGS.map((x) => optionEl('h', 'radio', x, housingInfo(x)))) : null,
+      water && step.key === 'm' ? h('div', { class: 'b-step__note' },
+        h('p', {}, tr('lightsNote')), sourcesEl([(core.platform(state.p).guide || {}).src])) : null,
+      water && step.key === 'r' ? tetherGroup() : null),
+    pagerEl(step.key));
 }
 
 function subGroup(title, kids, extra) {
@@ -223,19 +287,21 @@ function inDevNotice() {
 
 const statusTag = () => h('span', { class: 'tag tag--water' }, txt(DOMAIN_INFO.underwater.status));
 
-/* One option row. The label stretches over the whole row, so a click anywhere toggles it. */
+/* One option card. The label stretches over the whole card, so a click anywhere toggles it.
+   A part with img (a path under assets/img, such as parts/d435i.webp) shows its photo on top. */
 function optionEl(name, type, o, info) {
   const id = 'b-' + name + '-' + o.id;
   const details = [];
   if (o.desc) details.push(h('p', { class: 'b-opt__desc' }, txt(o.desc)));
   if (info.facts.length) details.push(factsEl(info.facts));
   for (const note of info.notes || []) details.push(h('p', { class: 'b-opt__note' }, note));
-  return h('div', { class: 'b-opt' },
+  return h('div', { class: 'b-opt' + (o.img ? ' b-opt--img' : '') },
+    o.img ? h('img', { class: 'b-opt__img', src: '../assets/img/' + o.img, alt: '', loading: 'lazy', decoding: 'async' }) : null,
     h('input', {
       class: 'b-opt__input', type, name, id, value: String(o.id),
       'aria-describedby': details.length ? id + '-d' : null
     }),
-    h('label', { class: 'b-opt__label', for: id }, h('span', {}, txt(o.name)), info.tag || null),
+    h('label', { class: 'b-opt__label', for: id }, h('span', {}, txt(o.name)), info.tag ? [' ', info.tag] : null),
     details.length ? h('div', { class: 'b-opt__body', id: id + '-d' }, details) : null,
     sourcesEl(info.src));
 }
@@ -325,6 +391,14 @@ function hostOf(u) {
   }
 }
 
+/* Must-fix items and warnings of one step, at the top of that step. */
+function renderStepChecks() {
+  for (const box of viewsBox.querySelectorAll('[data-step-checks]')) {
+    const list = stepRules(box.getAttribute('data-step-checks'));
+    box.replaceChildren(...(list.length ? [h('ul', { class: 'b-checks' }, list.map(checkEl))] : []));
+  }
+}
+
 /* Tick the inputs that match the state. Used after every change, so a radio group or
    the one-telemetry-radio rule never leaves a stale tick. */
 function syncInputs() {
@@ -342,13 +416,148 @@ function syncInputs() {
   }
 }
 
+/* What Start says after a job, a type switch or a fresh start. */
+function renderLoaded() {
+  const pr = loadedJob ? core.preset(loadedJob) : null;
+  if (pr) {
+    loadedBox.replaceChildren(
+      h('p', { class: 'b-loaded__text' }, tr('presetLoaded', { job: txt(pr.name) })),
+      h('div', { class: 'b-loaded__actions' },
+        h('button', { class: 'btn btn--primary', type: 'button', 'data-go': 'p' }, tr('reviewParts')),
+        h('button', { class: 'btn btn--secondary', type: 'button', 'data-go': 'send' }, tr('sendBuild'))));
+  } else if (startNote) {
+    loadedBox.replaceChildren(h('p', { class: 'b-loaded__text' }, startNote));
+  } else {
+    loadedBox.replaceChildren();
+  }
+  loadedBox.hidden = !pr && !startNote;
+}
+
+/* ---------- Review and send ---------- */
+function buildSend() {
+  textarea = h('textarea', {
+    class: 'b-textarea', id: 'b-notes', name: 'notes', rows: 5, maxlength: 800,
+    'aria-describedby': 'b-notes-hint'
+  });
+  actMail = h('a', { class: 'btn btn--primary', href: 'mailto:' + CONTACT.email }, tr('email'));
+  actZalo = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('zalo'));
+  actCopy = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('copyLink'));
+  actPrint = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('print'));
+  sendChecks = h('div', { class: 'b-review' });
+  sendStatus = h('p', { class: 'b-status' });
+  sendView = h('section', { class: 'b-view b-view--send', id: 'b-view-send', 'data-view': 'send', 'aria-labelledby': 'b-send-title' },
+    h('h2', { class: 'b-view__title', id: 'b-send-title', tabindex: '-1' }, tr('sendView')),
+    h('p', { class: 'b-view__hint' }, tr('sendHint')),
+    sendChecks,
+    h('div', { class: 'b-field b-field--notes' },
+      h('label', { class: 'b-field__label', for: 'b-notes' }, tr('notesLabel')),
+      textarea,
+      h('p', { class: 'b-field__hint', id: 'b-notes-hint' }, tr('notesPrivacy'))),
+    h('div', { class: 'b-send' }, actMail, actZalo, actCopy, actPrint),
+    sendStatus,
+    h('p', { class: 'b-disclaimer' }, tr('disclaimer')),
+    pagerEl('send'));
+  viewsBox.append(sendView);
+
+  textarea.addEventListener('input', () => {
+    notes = textarea.value;
+    clearTimeout(notesTimer);
+    notesTimer = setTimeout(redrawSheet, 250);
+  });
+  actMail.addEventListener('click', () => {
+    actMail.href = core.mailtoUrl(state, L, notes, { url: buildUrl() });
+    showStatus(sendStatus, tr('emailOpening'));
+    say(tr('emailOpening'));
+  });
+  actCopy.addEventListener('click', () => copyLink(sendStatus));
+  actZalo.addEventListener('click', async () => {
+    const text = core.capText(core.summaryText(state, L, notes, { url: buildUrl() }), L);
+    const ok = await copyText(text);
+    const msg = tr(ok ? 'zaloCopied' : 'zaloFailed');
+    showStatus(sendStatus, msg, ok ? h('a', { href: CONTACT.zalo, rel: 'noopener' }, tr('openZalo')) : null);
+    say(msg);
+  });
+  actPrint.addEventListener('click', () => window.print());
+}
+
+/* Must-fix items and warnings of the whole build, each with a way back to its step. */
+function renderReview() {
+  const list = rules.filter((r) => r.level !== 'info');
+  sendChecks.replaceChildren(
+    h('h3', { class: 'b-sub__title' }, tr('beforeSend')),
+    list.length
+      ? h('ul', { class: 'b-review__list' }, list.map((r) => {
+        const key = stepOfRule(r.id);
+        return h('li', { class: 'b-review__item b-review__item--' + r.level },
+          h('p', { class: 'b-review__title' }, h('span', { class: 'b-check__level' }, tr(r.level)), ' ', r.title[L]),
+          key ? h('button', { class: 'b-review__go', type: 'button', 'data-go': key }, tr('openStep', { step: viewName(key) })) : null);
+      }))
+      : h('p', { class: 'b-review__none' }, tr('noChecks')),
+    counts.block ? h('p', { class: 'b-checks__note' }, tr('blockNote')) : null);
+}
+
+async function copyLink(statusEl) {
+  const ok = await copyText(buildUrl());
+  const msg = tr(ok ? 'linkCopied' : 'copyFailed');
+  showStatus(statusEl, msg);
+  say(msg);
+}
+
 /* ---------- Build sheet ---------- */
-function renderSheet() {
+function buildSheet() {
+  closeBtn = h('button', { class: 'btn btn--secondary b-sheet__close', type: 'button' }, tr('close'));
+  body = h('div', { class: 'b-sheet__body' });
+  const send = h('button', { class: 'btn btn--primary b-actions__main', type: 'button', 'data-go': 'send' }, tr('sendBuild'));
+  const copy = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('copyLink'));
+  const reset = h('button', { class: 'btn btn--secondary', type: 'button' }, tr('startOver'));
+  sheetStatus = h('p', { class: 'b-status' });
+  panel = h('div', { class: 'b-sheet__panel', id: 'b-sheet-panel' },
+    h('div', { class: 'b-sheet__head' },
+      h('h2', { class: 'b-sheet__title', id: 'b-sheet-title' }, tr('sheet')),
+      closeBtn),
+    body,
+    h('div', { class: 'b-sheet__foot' },
+      h('div', { class: 'b-actions' }, send, copy, reset),
+      sheetStatus));
+  sheet.append(panel);
+
+  closeBtn.addEventListener('click', () => closeSheet());
+  copy.addEventListener('click', () => copyLink(sheetStatus));
+  reset.addEventListener('click', startOver);
+}
+
+function buildBar() {
+  barCounts = h('p', { class: 'b-bar__counts' });
+  openBtn = h('button', {
+    class: 'btn btn--primary b-bar__open', type: 'button',
+    'aria-haspopup': 'dialog', 'aria-controls': 'b-sheet-panel'
+  }, tr('viewSheet'));
+  bar = h('div', { class: 'b-bar', hidden: true },
+    h('div', { class: 'b-bar__text' }, h('p', { class: 'b-bar__title' }, tr('sheet')), barCounts),
+    openBtn);
+  backdrop = h('div', { class: 'b-backdrop', hidden: true });
+  root.append(bar, backdrop);
+  openBtn.addEventListener('click', openSheet);
+  backdrop.addEventListener('click', () => closeSheet());
+}
+
+/* Everything that follows from the build. Called after every change. */
+function refresh() {
+  const tot = core.totals(state);
+  rules = core.evaluateRules(state, { totals: tot });
+  counts = core.ruleCounts(rules);
+  renderSheet(tot);
+  renderRail();
+  renderStepChecks();
+  renderReview();
+  renderLoaded();
+}
+
+const redrawSheet = () => renderSheet(core.totals(state));
+
+function renderSheet(tot) {
   const st = state;
   const water = st.d === 'underwater';
-  const tot = core.totals(st);
-  const rules = core.evaluateRules(st, { totals: tot });
-  const counts = core.ruleCounts(rules);
   const url = buildUrl();
   /* Feedback first (totals, then checks), the parts list after it. */
   body.replaceChildren(...[
@@ -367,7 +576,6 @@ function renderSheet() {
   barCounts.replaceChildren(
     h('span', {}, n === 1 ? tr('parts1') : tr('partsN', { n })),
     h('span', {}, countsText(counts)));
-  return counts;
 }
 
 function printHead(url) {
@@ -383,13 +591,18 @@ function row(label, value) {
   return h('div', {}, h('dt', {}, label), h('dd', {}, value));
 }
 
-/* Job, robot type and a count of checks that jumps to the full list. */
-function metaEl(st, counts) {
-  const level = counts.block ? ' b-jump--block' : counts.warn ? ' b-jump--warn' : '';
+/* Job, robot type and a count of checks that jumps to the full list.
+   One pill per level, so "2 must fix" and "1 warning" wrap as whole pills in the narrow column. */
+function metaEl(st, c) {
+  const pill = (level, text) => h('span', { class: 'b-jump__pill' + (level ? ' b-jump__pill--' + level : '') }, text);
+  const pills = [];
+  if (c.block) pills.push(pill('block', c.block === 1 ? tr('block1') : tr('blockN', { n: c.block })), ' ');
+  if (c.warn) pills.push(pill('warn', c.warn === 1 ? tr('warn1') : tr('warnN', { n: c.warn })));
+  if (!pills.length) pills.push(pill('', tr('noWarnings')));
   return h('dl', { class: 'b-meta' },
     st.j ? row(tr('job'), txt(core.preset(st.j).name)) : null,
     row(tr('robotType'), [txt(DOMAIN_INFO[st.d].name), st.d === 'underwater' ? [' ', statusTag()] : null]),
-    row(tr('checks'), h('button', { class: 'b-jump' + level, type: 'button', 'data-jump': '' }, countsText(counts))));
+    row(tr('checks'), h('button', { class: 'b-jump', type: 'button', 'data-jump': '', 'aria-label': countsText(c) }, pills)));
 }
 
 function jumpToChecks() {
@@ -399,6 +612,7 @@ function jumpToChecks() {
   target.focus({ preventScroll: true });
 }
 
+/* Parts by step. Each step name opens that step. */
 function partsEl(st, water) {
   const groups = [[STEPS[0], [core.nameOf(core.platform(st.p), L), water ? core.nameOf(core.housing(st.h), L) : null]]];
   for (const step of STEPS.slice(1)) {
@@ -411,8 +625,10 @@ function partsEl(st, water) {
     h('h3', { class: 'b-block__title' }, tr('partsTitle')),
     h('dl', { class: 'b-parts' }, groups.map(([step, names]) => {
       const list = names.filter(Boolean);
-      return row(step.n + ' ' + txt(step.name),
-        list.length ? h('ul', {}, list.map((x) => h('li', {}, x))) : h('span', { class: 'b-none' }, tr('none')));
+      return h('div', {},
+        h('dt', {}, h('button', { class: 'b-partlink', type: 'button', 'data-go': step.key },
+          step.n + ' ' + txt(step.name), h('span', { class: 'visually-hidden' }, ', ' + tr('change')))),
+        h('dd', {}, list.length ? h('ul', {}, list.map((x) => h('li', {}, x))) : h('span', { class: 'b-none' }, tr('none'))));
     })));
 }
 
@@ -427,7 +643,7 @@ function flagEl(over, text) {
 }
 
 function valueEl(text, flag) {
-  return h('p', { class: 'b-total__value' }, h('span', {}, text), flag || null);
+  return h('p', { class: 'b-total__value' }, h('span', {}, text), flag ? [' ', flag] : null);
 }
 
 /* Shown instead of a 0 total when no listed module has a published figure. */
@@ -435,7 +651,7 @@ const noFiguresEl = () => h('p', { class: 'b-total__value b-total__value--none' 
 
 function uncountedEl(label, ids) {
   return h('p', { class: 'b-uncounted' },
-    h('span', { class: 'b-uncounted__label' }, label),
+    h('span', { class: 'b-uncounted__label' }, label), ' ',
     h('span', {}, core.listText(ids.map((id) => core.nameOf(core.item(id), L)), L)));
 }
 
@@ -503,12 +719,12 @@ function checkEl(r) {
       h('div', { class: 'b-check__body' }, content)));
 }
 
-function checksEl(rules, counts) {
+function checksEl(list, c) {
   return h('div', { class: 'b-block' },
     h('h3', { class: 'b-block__title', id: 'b-checks-title', tabindex: '-1' }, tr('checks')),
-    h('p', { class: 'b-checks__count' }, countsText(counts)),
-    rules.length ? h('ul', { class: 'b-checks' }, rules.map(checkEl)) : h('p', {}, tr('noChecks')),
-    counts.block ? h('p', { class: 'b-checks__note' }, tr('blockNote')) : null);
+    h('p', { class: 'b-checks__count' }, countsText(c)),
+    list.length ? h('ul', { class: 'b-checks' }, list.map(checkEl)) : h('p', {}, tr('noChecks')),
+    c.block ? h('p', { class: 'b-checks__note' }, tr('blockNote')) : null);
 }
 
 function notesEl() {
@@ -540,14 +756,17 @@ function switchDomain(d) {
   cache[state.d] = state;
   const back = cache[d];
   const next = back ? core.normalize({ ...back, j: state.j }) : core.changeDomain(state, d);
-  update(next, { message: tr(back ? 'domainRestored' : 'domainChanged', { domain: txt(DOMAIN_INFO[d].phrase) }) });
+  const message = tr(back ? 'domainRestored' : 'domainChanged', { domain: txt(DOMAIN_INFO[d].phrase) });
+  update(next, { message, note: message });
 }
 
 function loadPreset(id) {
   const pr = core.preset(id);
   if (!pr) return;
   cache = {};
-  update(core.applyPreset(id), { message: tr('presetLoaded', { job: txt(pr.name) }) });
+  loadedJob = id;
+  update(core.applyPreset(id), { message: tr('presetLoaded', { job: txt(pr.name) }), keepLoaded: true });
+  loadedBox.scrollIntoView({ block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth' });
 }
 
 function startOver() {
@@ -558,24 +777,25 @@ function startOver() {
     history.replaceState(history.state, '', location.pathname + location.search);
   } catch (e) { /* the address bar keeps the old hash */ }
   hashWritten = false;
-  update(core.defaultState('aerial'), { message: tr('startedOver'), keepHash: true });
+  showStatus(sendStatus, '');
+  showStatus(sheetStatus, '');
+  update(core.defaultState('aerial'), { message: tr('startedOver'), note: tr('startedOver'), keepHash: true });
+  go('start');
 }
 
 function update(next, opts = {}) {
   const prevD = state.d;
+  const prev = counts;
   state = next;
+  if (!opts.keepLoaded) loadedJob = '';
+  startNote = opts.note || '';
   if (state.d !== prevD) renderSteps();
   syncInputs();
-  const counts = renderSheet();
+  refresh();
   if (!opts.keepHash) writeHash();
-  const changed = lastCounts && (counts.block !== lastCounts.block || counts.warn !== lastCounts.warn);
-  lastCounts = counts;
-  if (opts.message) {
-    showStatus(opts.message);
-    say(opts.message + ' ' + countsText(counts) + '.');
-  } else if (changed) {
-    say(tr('checksNow', { counts: countsText(counts) }));
-  }
+  const changed = counts.block !== prev.block || counts.warn !== prev.warn;
+  if (opts.message) say(opts.message + ' ' + countsText(counts) + '.');
+  else if (changed) say(tr('checksNow', { counts: countsText(counts) }));
 }
 
 function onHashChange() {
@@ -585,7 +805,9 @@ function onHashChange() {
     const next = core.decodeHash(hash);
     const pr = PRESET_RE.test(hash) && next.j ? core.preset(next.j) : null;
     cache = {};
-    update(next, { message: pr ? tr('presetLoaded', { job: txt(pr.name) }) : '' });
+    loadedJob = pr ? pr.id : '';
+    update(next, { message: pr ? tr('presetLoaded', { job: txt(pr.name) }) : '', keepLoaded: true });
+    if (pr) go('start');
   } else if (hashWritten) {
     /* The skip link or another in-page anchor replaced the build. Put it back quietly. */
     writeHash();
@@ -604,8 +826,8 @@ function buildUrl() {
 }
 
 /* ---------- Messages ---------- */
-function showStatus(text, link) {
-  status.replaceChildren(text, link ? ' ' : '', link || '');
+function showStatus(el, text, link) {
+  el.replaceChildren(text, link ? ' ' : '', link || '');
 }
 
 /* Polite live region outside the sheet, so messages are read even when the mobile sheet is closed. */
@@ -642,13 +864,13 @@ async function copyText(text) {
 /* ---------- Mobile sheet panel ---------- */
 function outside() {
   return [doc.querySelector('.skip-link'), doc.querySelector('.site-header'), doc.querySelector('.page-head'),
-    form, bar, doc.querySelector('.site-footer')].filter(Boolean);
+    rail, form, bar, doc.querySelector('.site-footer')].filter(Boolean);
 }
 
 function openSheet() {
   if (panelOpen || !window.matchMedia(MOBILE).matches) return;
   panelOpen = true;
-  renderSheet();
+  redrawSheet();
   sheet.classList.add('is-open');
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');

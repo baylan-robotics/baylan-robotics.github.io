@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#0A2342">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/builder.css">
   <script src="../assets/js/site.js" defer></script>
@@ -59,10 +59,10 @@
   </header>
 
   <main id="main">
-    <section class="page-head page-head--mist" aria-labelledby="page-title">
-      <div class="container page-head__inner">
+    <section class="page-head b-head" aria-labelledby="page-title">
+      <div class="container b-head__inner">
         <h1 id="page-title">Build a robot</h1>
-        <p class="lede">Pick a starting point, then adjust each part. The build sheet updates as you go. Nothing is sent until you choose to send it.</p>
+        <p class="lede">Start from a job or a robot type, then go through the parts one step at a time. The build sheet updates as you go. Nothing is sent until you choose to send it.</p>
       </div>
     </section>
 
@@ -73,57 +73,53 @@
     </noscript>
 
     <div class="container b-layout" data-builder hidden>
+      <nav class="b-rail" aria-label="Build steps" data-rail></nav>
+
       <form class="b-form" id="b-form" novalidate>
-        <fieldset class="b-step b-step--start" id="b-start" aria-describedby="b-start-hint">
-          <legend class="b-step__legend"><h2 class="b-step__title">Start from</h2></legend>
-          <p class="b-step__hint" id="b-start-hint">Pick a robot type, or a job to load suggested parts. You can change everything after.</p>
+        <div class="b-views" data-steps>
+          <section class="b-view" id="b-view-start" data-view="start" aria-labelledby="b-start-title">
+            <h2 class="b-view__title" id="b-start-title" tabindex="-1">Start from a job or a robot type</h2>
+            <p class="b-view__hint">A job loads suggested parts. A robot type lets you choose every part yourself. You can change everything after.</p>
 
-          <fieldset class="b-sub">
-            <legend class="b-sub__legend"><h3 class="b-sub__title">Robot type</h3></legend>
-            <div class="b-types">
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
-                <label class="b-type__label" for="b-d-aerial">
-                  <span class="b-type__name">Aerial</span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg>
-                </label>
-              </div>
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
-                <label class="b-type__label" for="b-d-ground">
-                  <span class="b-type__name">Ground</span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg>
-                </label>
-              </div>
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
-                <label class="b-type__label" for="b-d-underwater">
-                  <span class="b-type__name">Underwater <span class="tag tag--water">In development</span></span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg>
-                </label>
-              </div>
+            <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
+              <h3 class="b-sub__title" id="b-jobs-title">Jobs</h3>
+              <ul class="b-jobs">
+                <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Power lines and substations</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Bridges, tunnels and plants</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Storm and flood response</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Mountain logistics</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Defence, when GPS is jammed</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Research and teaching</span> <span class="tag tag--air">Aerial</span></button></li>
+                <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Hill farms and orchards</span> <span class="tag tag--ground">Ground</span></button></li>
+                <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Site security patrol</span> <span class="tag tag--ground">Ground</span></button></li>
+                <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Dams and reservoirs</span> <span class="tag tag--water">Underwater</span></button></li>
+                <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Fish cages and sea farms</span> <span class="tag tag--water">Underwater</span></button></li>
+              </ul>
+              <div class="b-loaded" data-loaded hidden></div>
             </div>
-          </fieldset>
 
-          <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
-            <h3 class="b-sub__title" id="b-jobs-title">Or start from a job</h3>
-            <ul class="b-jobs">
-              <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Power lines and substations</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Bridges, tunnels and plants</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Storm and flood response</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Mountain logistics</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Defence, when GPS is jammed</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Research and teaching</span> <span class="tag tag--air">Aerial</span></button></li>
-              <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Hill farms and orchards</span> <span class="tag tag--ground">Ground</span></button></li>
-              <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Site security patrol</span> <span class="tag tag--ground">Ground</span></button></li>
-              <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Dams and reservoirs</span> <span class="tag tag--water">Underwater</span></button></li>
-              <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Fish cages and sea farms</span> <span class="tag tag--water">Underwater</span></button></li>
-            </ul>
-          </div>
-        </fieldset>
-
-        <div class="b-steps" data-steps></div>
-        <div data-notes></div>
+            <fieldset class="b-sub">
+              <legend class="b-sub__legend"><h3 class="b-sub__title">Robot type</h3></legend>
+              <div class="b-types">
+                <div class="b-type b-type--air">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
+                  <label class="b-type__label" for="b-d-aerial"><span class="b-type__name">Aerial</span></label>
+                </div>
+                <div class="b-type b-type--ground">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
+                  <label class="b-type__label" for="b-d-ground"><span class="b-type__name">Ground</span></label>
+                </div>
+                <div class="b-type b-type--water">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
+                  <label class="b-type__label" for="b-d-underwater"><span class="b-type__name">Underwater <span class="tag tag--water">In development</span></span></label>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+        </div>
       </form>
 
       <aside class="b-sheet" id="b-sheet" aria-labelledby="b-sheet-title" data-sheet></aside>

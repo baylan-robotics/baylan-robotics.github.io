@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#0A2342">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/builder.css">
   <script src="../assets/js/site.js" defer></script>
@@ -59,10 +59,10 @@
   </header>
 
   <main id="main">
-    <section class="page-head page-head--mist" aria-labelledby="page-title">
-      <div class="container page-head__inner">
+    <section class="page-head b-head" aria-labelledby="page-title">
+      <div class="container b-head__inner">
         <h1 id="page-title">Cấu hình robot</h1>
-        <p class="lede">Chọn điểm bắt đầu, rồi điều chỉnh từng bộ phận. Bảng cấu hình cập nhật ngay khi bạn chọn. Không có gì được gửi đi cho đến khi bạn chủ động gửi.</p>
+        <p class="lede">Bắt đầu từ một công việc hoặc một loại robot, rồi chọn bộ phận theo từng bước. Bảng cấu hình cập nhật ngay khi bạn chọn. Không có gì được gửi đi cho đến khi bạn chủ động gửi.</p>
       </div>
     </section>
 
@@ -73,57 +73,53 @@
     </noscript>
 
     <div class="container b-layout" data-builder hidden>
+      <nav class="b-rail" aria-label="Các bước cấu hình" data-rail></nav>
+
       <form class="b-form" id="b-form" novalidate>
-        <fieldset class="b-step b-step--start" id="b-start" aria-describedby="b-start-hint">
-          <legend class="b-step__legend"><h2 class="b-step__title">Bắt đầu từ</h2></legend>
-          <p class="b-step__hint" id="b-start-hint">Chọn loại robot, hoặc chọn một công việc để nạp sẵn các bộ phận gợi ý. Bạn có thể thay đổi mọi thứ sau đó.</p>
+        <div class="b-views" data-steps>
+          <section class="b-view" id="b-view-start" data-view="start" aria-labelledby="b-start-title">
+            <h2 class="b-view__title" id="b-start-title" tabindex="-1">Bắt đầu từ công việc hoặc loại robot</h2>
+            <p class="b-view__hint">Chọn công việc để nạp sẵn các bộ phận gợi ý, hoặc chọn loại robot để tự chọn từng bộ phận. Bạn có thể thay đổi mọi thứ sau đó.</p>
 
-          <fieldset class="b-sub">
-            <legend class="b-sub__legend"><h3 class="b-sub__title">Loại robot</h3></legend>
-            <div class="b-types">
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
-                <label class="b-type__label" for="b-d-aerial">
-                  <span class="b-type__name">Trên không</span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg>
-                </label>
-              </div>
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
-                <label class="b-type__label" for="b-d-ground">
-                  <span class="b-type__name">Mặt đất</span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg>
-                </label>
-              </div>
-              <div class="b-type">
-                <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
-                <label class="b-type__label" for="b-d-underwater">
-                  <span class="b-type__name">Dưới nước <span class="tag tag--water">Đang phát triển</span></span>
-                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg>
-                </label>
-              </div>
+            <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
+              <h3 class="b-sub__title" id="b-jobs-title">Công việc</h3>
+              <ul class="b-jobs">
+                <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Đường dây điện và trạm biến áp</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Cầu, hầm và nhà máy</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Ứng phó bão lũ</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Vận chuyển vùng núi</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Quốc phòng, khi GPS bị gây nhiễu</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Nghiên cứu và giảng dạy</span> <span class="tag tag--air">Trên không</span></button></li>
+                <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Nông nghiệp đồi dốc và vườn cây ăn quả</span> <span class="tag tag--ground">Mặt đất</span></button></li>
+                <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Tuần tra an ninh</span> <span class="tag tag--ground">Mặt đất</span></button></li>
+                <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Đập và hồ chứa</span> <span class="tag tag--water">Dưới nước</span></button></li>
+                <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Lồng cá và nuôi biển</span> <span class="tag tag--water">Dưới nước</span></button></li>
+              </ul>
+              <div class="b-loaded" data-loaded hidden></div>
             </div>
-          </fieldset>
 
-          <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
-            <h3 class="b-sub__title" id="b-jobs-title">Hoặc bắt đầu từ một công việc</h3>
-            <ul class="b-jobs">
-              <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Đường dây điện và trạm biến áp</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Cầu, hầm và nhà máy</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Ứng phó bão lũ</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Vận chuyển vùng núi</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Quốc phòng, khi GPS bị gây nhiễu</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Nghiên cứu và giảng dạy</span> <span class="tag tag--air">Trên không</span></button></li>
-              <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Nông nghiệp đồi dốc và vườn cây ăn quả</span> <span class="tag tag--ground">Mặt đất</span></button></li>
-              <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Tuần tra an ninh</span> <span class="tag tag--ground">Mặt đất</span></button></li>
-              <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Đập và hồ chứa</span> <span class="tag tag--water">Dưới nước</span></button></li>
-              <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Lồng cá và nuôi biển</span> <span class="tag tag--water">Dưới nước</span></button></li>
-            </ul>
-          </div>
-        </fieldset>
-
-        <div class="b-steps" data-steps></div>
-        <div data-notes></div>
+            <fieldset class="b-sub">
+              <legend class="b-sub__legend"><h3 class="b-sub__title">Loại robot</h3></legend>
+              <div class="b-types">
+                <div class="b-type b-type--air">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
+                  <label class="b-type__label" for="b-d-aerial"><span class="b-type__name">Trên không</span></label>
+                </div>
+                <div class="b-type b-type--ground">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
+                  <label class="b-type__label" for="b-d-ground"><span class="b-type__name">Mặt đất</span></label>
+                </div>
+                <div class="b-type b-type--water">
+                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></span>
+                  <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
+                  <label class="b-type__label" for="b-d-underwater"><span class="b-type__name">Dưới nước <span class="tag tag--water">Đang phát triển</span></span></label>
+                </div>
+              </div>
+            </fieldset>
+          </section>
+        </div>
       </form>
 
       <aside class="b-sheet" id="b-sheet" aria-labelledby="b-sheet-title" data-sheet></aside>
