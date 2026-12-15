@@ -424,10 +424,11 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
     assert.ok(navStart > 0, lang + ' main nav');
     const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
     assert.equal((nav.match(/aria-current|is-current/g) || []).length, 1, lang + ' one current nav item');
-    assert.match(nav, /<a href="builder.html" aria-current="page">/, lang + ' builder nav item is current');
+    assert.match(nav, /<a class="mobile-contact" href="builder.html" aria-current="page">/, lang + ' phone menu builder item is current');
+    assert.match(nav, /<a href="contact.html">/, lang + ' contact is a plain menu item');
     assert.match(html, /<noscript>[\s\S]*href="contact.html"[\s\S]*<\/noscript>/);
     assert.match(html, /<script type="module" src="..\/assets\/js\/builder-ui.mjs"><\/script>/);
-    assert.match(html, /class="btn dark desktop-contact" href="contact.html"/, lang + ' header contact link');
+    assert.match(html, /class="btn dark desktop-contact" href="builder.html" aria-current="page"/, lang + ' highlighted header button is the builder');
     assert.doesNotMatch(html, /no permit needed|không cần giấy phép/i);
     const body = html.slice(html.indexOf('<body>'));
     const text = body.replace(/<[^>]+>/g, ' ');
