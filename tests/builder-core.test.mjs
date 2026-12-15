@@ -422,7 +422,9 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
     assert.match(html, new RegExp('<a lang="' + lang + '" hreflang="' + lang + '" data-lang="' + lang + '" href="\\.\\./' + lang + '/builder\\.html" aria-current="page"'));
     const navStart = html.indexOf('<nav class="site-nav"');
     assert.ok(navStart > 0, lang + ' main nav');
-    assert.doesNotMatch(html.slice(navStart, html.indexOf('</nav>', navStart)), /aria-current|is-current/, lang + ' no main nav item is current');
+    const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
+    assert.equal((nav.match(/aria-current|is-current/g) || []).length, 1, lang + ' one current nav item');
+    assert.match(nav, /<a href="builder.html" aria-current="page">/, lang + ' builder nav item is current');
     assert.match(html, /<noscript>[\s\S]*href="contact.html"[\s\S]*<\/noscript>/);
     assert.match(html, /<script type="module" src="..\/assets\/js\/builder-ui.mjs"><\/script>/);
     assert.match(html, /class="btn dark desktop-contact" href="contact.html"/, lang + ' header contact link');
