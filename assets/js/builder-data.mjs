@@ -300,7 +300,6 @@ const AG = ['aerial', 'ground'];
    video     link that can carry video (rule R23)
    kind      group inside the step (KINDS)
    airframe  part of the flying platform itself (frame, motors, flight pack), left out of the totals
-   pending   hidden until its photo arrives
    nav       sensor that lets the robot localize without GNSS (rule X4)
    group     items in one group exclude each other
    noLoad    carried on the robot but draws no power (a battery)

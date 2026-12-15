@@ -71,7 +71,7 @@ const round = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
 /* What a step offers for one robot type. p lists platforms, other keys list items. */
 export function optionsFor(domain, key) {
   if (key === 'p') return PLATFORMS.filter((p) => p.domain === domain);
-  return ITEMS.filter((it) => it.step === key && !it.hidden && !it.pending && it.domains.includes(domain));
+  return ITEMS.filter((it) => it.step === key && !it.hidden && it.domains.includes(domain));
 }
 
 /* The steps of one robot type, numbered from 1. A step limited to other types, or with nothing
@@ -88,7 +88,7 @@ function validFor(domain, key, id) {
     return !!p && p.domain === domain;
   }
   const it = item(id);
-  return !!it && !it.hidden && !it.pending && it.step === key && it.domains.includes(domain);
+  return !!it && !it.hidden && it.step === key && it.domains.includes(domain);
 }
 
 /* Keep valid ids once each, drop a second member of an exclusive group, sort in catalog order. */

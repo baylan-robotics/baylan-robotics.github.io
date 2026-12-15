@@ -431,13 +431,6 @@ test('steps are numbered per robot type and drone parts show only for aerial bui
   assert.equal(core.stepsFor('aerial').some((s) => s.key === 'f'), visibleParts > 0);
 });
 
-test('parts waiting for a photo stay hidden and cannot be picked', () => {
-  for (const it of ITEMS.filter((x) => x.pending)) {
-    assert.ok(!core.optionsFor(it.domains[0], it.step).includes(it), it.id);
-    assert.ok(!core.toggleItem(core.defaultState(it.domains[0]), it.step, it.id, true)[it.step].includes(it.id), it.id);
-  }
-});
-
 test('British spelling in English text', () => {
   const en = JSON.stringify([ITEMS, PLATFORMS, RULES, UI, STEPS, PRESETS].map((x) => x)).match(/"en":"[^"]*"/g).join(' ');
   assert.doesNotMatch(en, /\b(license|defense|color|aluminum|meter|program|center|liter)\b/i);
@@ -489,9 +482,10 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
   }
 });
 
-test('every option a visitor can pick shows a real photo with a credit', () => {
-  /* Parts still waiting for a photo are hidden and cannot be picked (tested above). */
-  const opts = [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS.filter((x) => !x.hidden && !x.pending)];
+test('every option shows a real photo with a credit, except drone builder parts whose photo has not arrived', () => {
+  /* Since 2026-12-16 the user wants every part listed now, as text until its photo arrives. */
+  const waiting = new Set(PARTS.filter((p) => !p.img).map((p) => p.id));
+  const opts = [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS.filter((x) => !x.hidden && !waiting.has(x.id))];
   for (const o of opts) {
     assert.ok(o.img, o.id + ' has a photo');
     assert.ok(existsSync(new URL('../assets/img/' + o.img, import.meta.url)), o.id + ' photo file exists');
