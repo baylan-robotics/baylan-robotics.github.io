@@ -8,7 +8,7 @@
    builder-data.mjs. */
 
 import {
-  STEPS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
+  STEPS, SENSOR_KINDS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
 } from './builder-data.mjs';
 import * as core from './builder-core.mjs';
 
@@ -29,7 +29,8 @@ const RULE_STEP = {
   'X4-nav': 's', 'dvl-surge': 's', 'R1-spray': 'm', 'R2-washdown': 'm', 'R4-pesticide': 'm',
   'R23-satellite': 'r', 'tether-range': 'r', 'tether-reel': 'k'
 };
-const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? 'r' : '');
+/* A radio check (R18-<part>) shows on the step of its part, a radio link in 5 or the radar in 3. */
+const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? (core.item(id.slice(4)) || { step: 'r' }).step : '');
 const stepOf = (key) => STEPS.find((s) => s.key === key) || null;
 
 /* Small element builder. Text children are added as text nodes, never parsed as HTML. */
@@ -249,8 +250,13 @@ function stepEl(step) {
   const water = state.d === 'underwater';
   const hint = txt(step.hint) + (water && step.key === 'r' ? ' ' + tr('tetherHint') : '');
   const type = step.multi ? 'checkbox' : 'radio';
-  const opts = core.optionsFor(state.d, step.key).map((o) =>
-    optionEl(step.key, type, o, step.key === 'p' ? platformInfo(o) : itemInfo(o)));
+  const list = core.optionsFor(state.d, step.key);
+  const card = (o) => optionEl(step.key, type, o, step.key === 'p' ? platformInfo(o) : itemInfo(o));
+  /* Step 3 comes in groups (cameras, LiDAR, ...), like the part categories of a drone shop. */
+  const opts = step.key === 's'
+    ? SENSOR_KINDS.map((k) => [k, list.filter((o) => o.kind === k.key)]).filter(([, l]) => l.length)
+      .map(([k, l]) => subGroup(txt(k.name), l.map(card)))
+    : h('div', { class: 'b-opts' }, list.map(card));
   return h('section', { class: 'b-view b-view--step', id, 'data-view': step.key, 'aria-labelledby': id + '-title' },
     h('fieldset', { class: 'b-step', 'aria-describedby': id + '-hint' },
       h('legend', { class: 'b-step__legend' },
@@ -259,7 +265,7 @@ function stepEl(step) {
       h('p', { class: 'b-view__hint', id: id + '-hint' }, hint),
       h('div', { class: 'b-stepchecks', 'data-step-checks': step.key }),
       water && step.key === 'p' ? inDevNotice() : null,
-      h('div', { class: 'b-opts' }, opts),
+      opts,
       water && step.key === 'p' ? subGroup(tr('housing'), HOUSINGS.map((x) => optionEl('h', 'radio', x, housingInfo(x)))) : null,
       water && step.key === 'm' ? h('div', { class: 'b-step__note' },
         h('p', {}, tr('lightsNote')), sourcesEl([(core.platform(state.p).guide || {}).src])) : null,

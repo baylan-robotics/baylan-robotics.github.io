@@ -67,7 +67,11 @@ export const S = {
   canopyGnss: 'https://www.mdpi.com/1424-8220/24/19/6404',
   vioDrone: 'https://www.modalai.com/products/starling-2-max',
   decree288Gazette: 'https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/11/46557/59692-1-20251589-1590288-2025-nd-cp.pdf',
-  roadLaw: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf'
+  roadLaw: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf',
+  radioExemptText: 'https://caselaw.vn/van-ban-phap-luat/401574-thong-tu-so-08-2021-tt-btttt-ngay-14-10-2021-cua-bo-truong-bo-thong-tin-va-truyen-thong-quy-dinh-ve-danh-muc-thiet-bi-vo-tuyen-dien-duoc-mien-giay-phep-su-dung-tan-so-vo-tuyen-dien-dieu-kien-ky-thuat-va-khai-thac-kem-theo',
+  rtkF9p: 'https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/dronecan-f9p/specification',
+  usD1: 'https://ainstein.ai/us-d1-all-weather-radar-altimeter/',
+  os1: 'https://data.ouster.io/downloads/datasheets/datasheet-rev8-v4p0-os1.pdf'
 };
 
 export const BRAND = 'T-Lyn Robotics';
@@ -112,6 +116,15 @@ export const STEPS = [
   { key: 'w', n: 7, multi: true, name: { en: 'Software and support', vi: 'Phần mềm và hỗ trợ' },
     hint: { en: 'Choose any. Open software, so your team keeps control.',
             vi: 'Chọn tùy ý. Phần mềm mở, đội của bạn luôn chủ động.' } }
+];
+
+/* Groups inside step 3, in display order. Every navigation sensor names one in kind. */
+export const SENSOR_KINDS = [
+  { key: 'cam', name: { en: 'Depth cameras', vi: 'Camera chiều sâu' } },
+  { key: 'lidar', name: { en: 'LiDAR', vi: 'LiDAR' } },
+  { key: 'near', name: { en: 'Height above ground', vi: 'Độ cao so với mặt đất' } },
+  { key: 'pos', name: { en: 'Satellite position', vi: 'Định vị vệ tinh' } },
+  { key: 'sound', name: { en: 'Sonar and acoustics', vi: 'Sonar và âm học' } }
 ];
 
 /* Platforms. guide = payload guide from a reference machine (maker figure), or null when the
@@ -239,6 +252,7 @@ const AG = ['aerial', 'ground'];
    inGuide   true when the reference vehicle already includes the part in its guide figure
    image     camera that produces video or images (rule R23)
    video     link that can carry video (rule R23)
+   kind      group of a navigation sensor in step 3 (SENSOR_KINDS)
    nav       sensor that lets the robot localize without GNSS (rule X4)
    group     items in one group exclude each other
    noLoad    carried on the robot but draws no power (a battery)
@@ -276,51 +290,67 @@ export const ITEMS = [
             vi: 'Thêm Jetson để lập bản đồ bằng sonar và camera ngay trên robot. Công suất gồm 5,07 W của bộ điện tử tham khảo cộng chế độ 25 W của Jetson. Việc lắp đặt và tản nhiệt được xác nhận theo từng dự án.' } },
 
   /* 3 Navigation sensors */
-  { id: 'd435i', step: 's', domains: AG, nav: true, mass_g: 75, power_w: 3.46, power_q: Q.max, src: [S.d435i, S.d400],
+  { id: 'd435i', step: 's', kind: 'cam', domains: AG, nav: true, mass_g: 75, power_w: 3.46, power_q: Q.max, src: [S.d435i, S.d400],
     ...photo('d435i', 'RealSense', S.d435i),
     name: { en: 'RealSense D435i depth camera', vi: 'Camera chiều sâu RealSense D435i' },
     desc: { en: 'Stereo depth with a built-in IMU for visual-inertial odometry. Best from 0.3 to 3 m.',
             vi: 'Đo chiều sâu stereo, có IMU tích hợp cho định vị thị giác quán tính. Tốt nhất trong khoảng 0,3 đến 3 m.' } },
-  { id: 'd455', step: 's', domains: AG, nav: true, mass_g: 116, power_w: 3.46, power_q: Q.max, src: [S.d400], ...photo('d455', 'RealSense', S.d455),
+  { id: 'd455', step: 's', kind: 'cam', domains: AG, nav: true, mass_g: 116, power_w: 3.46, power_q: Q.max, src: [S.d400], ...photo('d455', 'RealSense', S.d455),
     name: { en: 'RealSense D455 depth camera', vi: 'Camera chiều sâu RealSense D455' },
     desc: { en: 'Larger stereo depth camera, 124 mm wide.', vi: 'Camera chiều sâu stereo cỡ lớn hơn, rộng 124 mm.' } },
-  { id: 'oakd', step: 's', domains: AG, nav: true, mass_g: null, power_w: 6, power_q: Q.typ, src: [S.oakDSheet, S.oakD],
+  { id: 'oakd', step: 's', kind: 'cam', domains: AG, nav: true, mass_g: null, power_w: 6, power_q: Q.typ, src: [S.oakDSheet, S.oakD],
     ...photo('oakd', 'Luxonis', 'https://shop.luxonis.com/products/oak-d'),
     name: { en: 'Luxonis OAK-D depth camera with AI', vi: 'Camera chiều sâu Luxonis OAK-D có AI' },
     desc: { en: 'Stereo depth and neural networks on the camera, 4 TOPS. Mass is not published.',
             vi: 'Đo chiều sâu stereo và chạy mạng nơ-ron ngay trên camera, 4 TOPS. Khối lượng chưa được công bố.' } },
-  { id: 'oakdpro', step: 's', domains: ['ground'], nav: true, mass_g: null, power_w: 5, power_q: Q.nom, src: [S.tb4Power, S.oakDPro],
+  { id: 'oakdpro', step: 's', kind: 'cam', domains: ['ground'], nav: true, mass_g: null, power_w: 5, power_q: Q.nom, src: [S.tb4Power, S.oakDPro],
     ...photo('oakdpro', 'Luxonis', 'https://shop.luxonis.com/products/oak-d-pro'),
     name: { en: 'Luxonis OAK-D Pro depth camera', vi: 'Camera chiều sâu Luxonis OAK-D Pro' },
     desc: { en: 'The camera of the indoor reference base, with an infrared dot projector and flood light. Mass is not published.',
             vi: 'Camera của đế tham khảo trong nhà, có máy chiếu điểm hồng ngoại và đèn chiếu hồng ngoại. Khối lượng chưa được công bố.' } },
-  { id: 'mid360', step: 's', domains: AG, nav: true, mass_g: 265, power_w: 6.5, power_q: Q.avg, src: [S.mid360],
+  { id: 'mid360', step: 's', kind: 'lidar', domains: AG, nav: true, mass_g: 265, power_w: 6.5, power_q: Q.avg, src: [S.mid360],
     ...photo('mid360', 'Livox', 'https://www.livoxtech.com/mid-360'),
     name: { en: 'Livox Mid-360 3D LiDAR', vi: 'LiDAR 3D Livox Mid-360' },
     desc: { en: '360° 3D scans, 40 m range at 10% reflectivity. Rated IP67.',
             vi: 'Quét 3D 360°, tầm 40 m ở độ phản xạ 10%. Đạt chuẩn IP67.' } },
-  { id: 'rplidar', step: 's', domains: ['ground'], nav: true, mass_g: null, power_w: 2.3, power_q: Q.nom, src: [S.tb4Power, S.tb4Features], ...photo('rplidar', 'Slamtec', S.rplidarA1),
+  { id: 'rplidar', step: 's', kind: 'lidar', domains: ['ground'], nav: true, mass_g: null, power_w: 2.3, power_q: Q.nom, src: [S.tb4Power, S.tb4Features], ...photo('rplidar', 'Slamtec', S.rplidarA1),
     name: { en: 'RPLIDAR A1M8 2D LiDAR', vi: 'LiDAR 2D RPLIDAR A1M8' },
     desc: { en: '360° 2D scans up to 12 m, for indoor maps. Mass is not published.',
             vi: 'Quét 2D 360° tới 12 m, cho bản đồ trong nhà. Khối lượng chưa được công bố.' } },
-  { id: 'gnss', step: 's', domains: AG, mass_g: 36.8, power_w: 1.0, power_q: Q.max, src: [S.m10], ...photo('gnss', 'Holybro', S.m10),
+  { id: 'os1', step: 's', kind: 'lidar', domains: AG, nav: true, mass_g: 500, power_w: 15, power_q: Q.nom, src: [S.os1],
+    name: { en: 'Ouster OS1 3D LiDAR, long range', vi: 'LiDAR 3D Ouster OS1, tầm xa' },
+    desc: { en: '360° 3D scans, 90 m range at 10% reflectivity and a 44° vertical view. Rated IP68 and IP69K. Mass is the sensor without its cap, power runs from 10 to 20 W.',
+            vi: 'Quét 3D 360°, tầm 90 m ở độ phản xạ 10% và góc nhìn đứng 44°. Đạt chuẩn IP68 và IP69K. Khối lượng là cảm biến chưa có nắp, công suất từ 10 đến 20 W.' } },
+  { id: 'gnss', step: 's', kind: 'pos', group: 'gnss', domains: AG, mass_g: 36.8, power_w: 1.0, power_q: Q.max, src: [S.m10], ...photo('gnss', 'Holybro', S.m10),
     name: { en: 'GNSS receiver, used when available (Holybro M10)', vi: 'Bộ thu GNSS, dùng khi có tín hiệu (Holybro M10)' },
     desc: { en: 'Adds satellite position where the sky is open. The robot does not depend on it.',
             vi: 'Bổ sung vị trí vệ tinh ở nơi trời thoáng. Robot không phụ thuộc vào tín hiệu này.' } },
-  { id: 'dvl', step: 's', domains: ['underwater'], nav: true, wetted: true, mass_g: 170, mass_water_g: 105, power_w: 4, power_q: Q.avg,
+  { id: 'rtk', step: 's', kind: 'pos', group: 'gnss', domains: AG, mass_g: 58, power_w: 1.25, power_q: Q.nom, src: [S.rtkF9p],
+    name: { en: 'RTK GNSS receiver, centimetre position (Holybro H-RTK F9P Helical)', vi: 'Bộ thu GNSS RTK, định vị cỡ centimet (Holybro H-RTK F9P Helical)' },
+    desc: { en: 'Position to about 1 cm where the sky is open, with corrections from a base station or a correction network. Power is about 250 mA at 5 V. Takes the place of the standard receiver, and the robot does not depend on it.',
+            vi: 'Vị trí chính xác khoảng 1 cm ở nơi trời thoáng, nhờ số hiệu chỉnh từ trạm gốc hoặc mạng hiệu chỉnh. Dòng tiêu thụ khoảng 250 mA ở 5 V. Thay cho bộ thu thông thường, và robot không phụ thuộc vào tín hiệu này.' } },
+  { id: 'radar', step: 's', kind: 'near', domains: ['aerial'], mass_g: 110, power_w: 2, power_q: Q.nom, src: [S.usD1],
+    name: { en: 'Radar altimeter, 24 GHz (Ainstein US-D1)', vi: 'Radar đo độ cao 24 GHz (Ainstein US-D1)' },
+    desc: { en: 'Measures height from 0.5 to 50 m. Radar keeps working in rain, fog and dust, where cameras and LiDAR struggle. Rated IP67 with sealant.',
+            vi: 'Đo độ cao từ 0,5 đến 50 m. Radar vẫn hoạt động trong mưa, sương mù và bụi, khi camera và LiDAR gặp khó. Đạt chuẩn IP67 khi có keo làm kín.' },
+    radio: { level: 'info', src: [S.radioExemptText, S.radioExempt2021, S.radioExempt2025, S.usD1],
+      title: { en: '24 GHz radar within licence-exempt power', vi: 'Radar 24 GHz trong mức miễn giấy phép' },
+      text: { en: 'In 24 to 24.25 GHz, Vietnam exempts general-purpose short-range radio devices up to 100 mW EIRP from licensing. The maker publishes no transmit power, so the radar is checked against this limit before delivery.',
+              vi: 'Ở băng 24 đến 24,25 GHz, Việt Nam miễn giấy phép cho thiết bị vô tuyến cự ly ngắn dùng cho mục đích chung tới 100 mW EIRP. Nhà sản xuất không công bố công suất phát, nên radar được kiểm tra theo giới hạn này trước khi bàn giao.' } } },
+  { id: 'dvl', step: 's', kind: 'sound', domains: ['underwater'], nav: true, wetted: true, mass_g: 170, mass_water_g: 105, power_w: 4, power_q: Q.avg,
     surge_w: 35, depth_m: 300, src: [S.dvl, S.dvlPower], ...photo('dvl', 'Water Linked', S.dvl),
     name: { en: 'Water Linked DVL A50 (Doppler velocity log)', vi: 'DVL Water Linked A50 (đo vận tốc Doppler)' },
     desc: { en: 'Measures speed over the bottom from 0.05 to 50 m altitude, for dead reckoning and holding distance to a net.',
             vi: 'Đo vận tốc so với đáy ở độ cao từ 0,05 đến 50 m, dùng để tự định vị và giữ khoảng cách tới lưới.' } },
-  { id: 'ping2', step: 's', domains: ['underwater'], wetted: true, mass_g: 187, mass_water_g: 100, power_w: 0.5, power_q: Q.typ,
+  { id: 'ping2', step: 's', kind: 'sound', domains: ['underwater'], wetted: true, mass_g: 187, mass_water_g: 100, power_w: 0.5, power_q: Q.typ,
     depth_m: 300, src: [S.ping2], ...photo('ping2', 'Blue Robotics', S.ping2),
     name: { en: 'Ping2 echosounder (altimeter)', vi: 'Máy đo hồi âm Ping2 (đo độ cao so với đáy)' },
     desc: { en: 'Measures distance to the bottom from 0.3 to 100 m.', vi: 'Đo khoảng cách tới đáy từ 0,3 đến 100 m.' } },
-  { id: 'ping360', step: 's', domains: ['underwater'], nav: true, wetted: true, mass_g: 510, mass_water_g: 175, power_w: 5, power_q: Q.max,
+  { id: 'ping360', step: 's', kind: 'sound', domains: ['underwater'], nav: true, wetted: true, mass_g: 510, mass_water_g: 175, power_w: 5, power_q: Q.max,
     depth_m: 300, src: [S.ping360], ...photo('ping360', 'Blue Robotics', S.ping360),
     name: { en: 'Ping360 scanning imaging sonar', vi: 'Sonar quét ảnh Ping360' },
     desc: { en: 'Sees nets and structures in murky water, from 0.75 to 50 m.', vi: 'Nhìn thấy lưới và công trình trong nước đục, từ 0,75 đến 50 m.' } },
-  { id: 'usbl', step: 's', domains: ['underwater'], nav: true, wetted: true, depth_m: null,
+  { id: 'usbl', step: 's', kind: 'sound', domains: ['underwater'], nav: true, wetted: true, depth_m: null,
     name: { en: 'Acoustic positioning (USBL)', vi: 'Định vị âm học (USBL)' },
     desc: { en: 'Gives an absolute position near the site, with a topside unit that has GNSS. Specified per project.',
             vi: 'Cho vị trí tuyệt đối gần khu vực làm việc, kèm thiết bị trên bờ có GNSS. Xác định theo từng dự án.' } },

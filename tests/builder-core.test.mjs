@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import * as core from '../assets/js/builder-core.mjs';
 import {
-  DOMAINS, PRESETS, ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, DOMAIN_INFO
+  DOMAINS, PRESETS, ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, DOMAIN_INFO, SENSOR_KINDS
 } from '../assets/js/builder-data.mjs';
 
 const ids = (rules) => rules.map((r) => r.id);
@@ -241,6 +241,14 @@ test('radio rules R18 with the exact Vietnam limits', () => {
   assert.match(rulesOf(ground({ r: ['ip24'] })).find((r) => r.id === 'R18-ip24').text.en, /200 mW EIRP/);
   assert.equal(levelOf(air({ r: ['mesh'] }), 'R18-mesh'), 'warn');
   assert.deepEqual(ids(rulesOf(air({ r: ['cell'] }))).filter((i) => i.startsWith('R18')), []);
+  const radar = rulesOf(air({ s: ['d435i', 'radar'] })).find((r) => r.id === 'R18-radar');
+  assert.equal(radar.level, 'info');
+  assert.match(radar.text.en, /24 to 24\.25 GHz.*100 mW EIRP/);
+});
+
+test('RTK and the standard GNSS receiver replace one another', () => {
+  assert.deepEqual(core.toggleItem(air({ s: ['d435i', 'gnss'] }), 's', 'rtk').s, ['d435i', 'rtk']);
+  assert.deepEqual(core.normalize(air({ s: ['gnss', 'rtk'] })).s, ['gnss']);
 });
 
 test('drone rules R21 for aerial builds only', () => {
@@ -376,13 +384,20 @@ test('all visible catalog text comes in English and Vietnamese, with no colons',
     if (typeof o.en === 'string' && typeof o.vi === 'string') { pairs.push(o); return; }
     for (const v of Object.values(o)) walk(v);
   };
-  walk({ ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, PRESETS, DOMAIN_INFO });
+  walk({ ITEMS, PLATFORMS, RULES, UI, STEPS, HOUSINGS, TETHERS, PRESETS, DOMAIN_INFO, SENSOR_KINDS });
   assert.ok(pairs.length > 250);
   for (const p of pairs) {
     assert.ok(p.en.trim() && p.vi.trim(), JSON.stringify(p));
     assert.ok(!p.en.includes(':') && !p.vi.includes(':'), JSON.stringify(p));
   }
   for (const it of ITEMS) if (!it.hidden) assert.ok(it.name.en && it.name.vi, it.id);
+});
+
+test('every navigation sensor sits in one sensor group and no group is empty', () => {
+  const keys = SENSOR_KINDS.map((k) => k.key);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const it of ITEMS) if (it.step === 's') assert.ok(keys.includes(it.kind), it.id + ' has a known kind');
+  for (const k of keys) assert.ok(ITEMS.some((it) => it.step === 's' && it.kind === k), k + ' is used');
 });
 
 test('British spelling in English text', () => {
