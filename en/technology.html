@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology | Baylan</title>
+  <meta name="description" content="How our robots build a map as they move and keep track of their position without GPS. The sensors, the open software we build on and the PAIRS Lab research behind it.">
+  <link rel="alternate" hreflang="en" href="technology.html">
+  <link rel="alternate" hreflang="vi" href="../vi/technology.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="How our robots navigate without GPS | Baylan">
+  <meta property="og:description" content="Onboard mapping and localization from PAIRS Lab research, on ROS 2, PX4 and the MRS UAV System.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
+          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
+          <li><a class="site-nav__link" href="technology.html" aria-current="page">Technology</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="technology.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Build a robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">How our robots navigate without GPS</h1>
+        <p class="lede">Cameras, LiDAR and inertial sensors let a robot build a map as it moves and keep track of where it is on that map. Here is how it works, what we build on and the research behind it.</p>
+        <nav class="jump" aria-label="On this page">
+          <ul>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#sensors">Sensors</a></li>
+            <li><a href="#stack">Software</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#claims">What we claim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">How a robot knows where it is without GPS</h2>
+          <p class="lede">The method is called SLAM, simultaneous localization and mapping. The robot draws its own map and finds itself on it, at the same time.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Sense</h3><p>Cameras, LiDAR and an inertial unit measure the surroundings many times a second.</p></li>
+          <li><h3>Pick landmarks</h3><p>The software picks out stable features, such as corners, edges and objects, and tries to ignore things that move.</p></li>
+          <li><h3>Build the map</h3><p>Landmarks seen from several places get a position in a 3D map.</p></li>
+          <li><h3>Track the robot</h3><p>Each new view is matched to the map, which gives the robot its own position and heading.</p></li>
+          <li><h3>Close the loop</h3><p>Back at a known place, the robot recognizes it and corrects the drift that has built up.</p></li>
+        </ol>
+        <div class="split tech__split">
+          <div class="prose">
+            <p>Satellite positioning (GNSS, such as GPS) and its precise form, RTK, still help in open sky, and the robot uses them when they are there. It does not need them to keep going.</p>
+            <p>That matters under tree canopy, beside steel towers and bridges, indoors, after a storm takes down the mobile network, and below the waterline, where no satellite signal reaches at all. It also matters where satellite signals are jammed.</p>
+          </div>
+          <figure class="split__figure">
+            <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Diagram of a robot path. Where satellites are in view, position comes from satellites. In the shaded zone, where they are blocked, the robot tracks its position by measuring landmarks it has mapped.">
+            <figcaption>Satellites cover the open ground. In the shaded zone the robot (orange) localizes against landmarks it has mapped.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="sensors" aria-labelledby="sensors-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="sensors-title">Each sensor sees part of the picture</h2>
+          <p class="lede">No sensor works everywhere, so we combine them. Here is what each one does well and where it struggles.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Sensor</th><th scope="col">Good at</th><th scope="col">Struggles with</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Camera</th><td>Rich detail, objects and colour, at low weight and cost</td><td>Darkness, glare, sudden changes of light and blank walls</td></tr>
+              <tr><th scope="row">Depth camera</th><td>3D shape at close range, indoors and under canopy</td><td>Distances beyond a few metres and direct sunlight</td></tr>
+              <tr><th scope="row">3D LiDAR</th><td>Accurate 3D shape at tens of metres, by day or night</td><td>Places with little structure, such as long tunnels or open fields</td></tr>
+              <tr><th scope="row">Inertial unit</th><td>Fast motion between camera or LiDAR frames</td><td>Drift within seconds when used on its own</td></tr>
+              <tr><th scope="row">Wheel odometry</th><td>Distance travelled on firm ground</td><td>Wheel slip on mud, sand and wet grass</td></tr>
+              <tr><th scope="row">Sonar and Doppler velocity log</th><td>Seeing and measuring speed under water, where cameras fail</td><td>Low detail, and echoes near walls and the surface</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stack-title">Software we build on</h2>
+          <p class="lede">We build on proven open-source software and add our own mapping, localization and perception. The open-source parts are public, and access to our own code is agreed per project.</p>
+        </div>
+        <dl class="spec">
+          <dt>ROS 2</dt>
+          <dd>The robot software framework on every line</dd>
+          <dt>PX4</dt>
+          <dd>The autopilot on our drones</dd>
+          <dt>MRS UAV System</dt>
+          <dd>Control, estimation and planning for multirotor drones, from the Multi-robot Systems Group at the Czech Technical University in Prague, released under the BSD 3-Clause license. <a href="https://github.com/ctu-mrs/mrs_uav_system" rel="noopener">Source on GitHub</a></dd>
+          <dt>Gazebo</dt>
+          <dd>Simulation, so every build flies and drives in software before its first field test</dd>
+          <dt>NVIDIA Jetson</dt>
+          <dd>Onboard computers that run mapping and perception on the robot</dd>
+          <dt>Our own code</dt>
+          <dd>Mapping, localization and perception from PAIRS Lab research. The published research code is on <a href="https://github.com/pairs-lab" rel="noopener">GitHub</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="research-title">Selected research from PAIRS Lab</h2>
+          <p class="lede">Peer-reviewed work from PAIRS Lab at VNU University of Engineering and Technology that our navigation software draws on.</p>
+        </div>
+        <ul class="pubs">
+          <li class="pub">
+            <p class="pub__venue">IEEE RA-L 2026</p>
+            <div>
+              <p class="pub__title">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</p>
+              <p class="pub__note">Matches what the robot sees to the right object in its map, even when many objects look alike.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/lra.2026.3726389" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2606.04618" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/BPDA-SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">Robotics and Autonomous Systems 2026</p>
+            <div>
+              <p class="pub__title">SR-SLAM: Scene reliability-based RGB-D SLAM in diverse environments</p>
+              <p class="pub__note">Judges how reliable a scene is and adapts which image features the robot trusts.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1016/j.robot.2025.105306" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2509.01111" rel="noopener">arXiv</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">Robotics and Autonomous Systems 2026</p>
+            <div>
+              <p class="pub__title">Semantic Visual Simultaneous Localization and Mapping: A survey on state of the art, challenges, and future directions</p>
+              <p class="pub__note">A survey of SLAM methods that understand objects and places, not only geometry.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1016/j.robot.2026.105535" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2510.00783" rel="noopener">arXiv</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ECMR 2025</p>
+            <div>
+              <p class="pub__title">IRAF-SLAM: An Illumination-Robust and Adaptive Feature-Culling Front-End for Visual SLAM in Challenging Environments</p>
+              <p class="pub__note">Keeps visual tracking stable when the light changes suddenly.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/ecmr65884.2025.11163050" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2507.07752" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/IRAF-SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">IEEE/SICE SII 2024</p>
+            <div>
+              <p class="pub__title">S3M: Semantic Segmentation Sparse Mapping for UAVs with RGB-D Camera</p>
+              <p class="pub__note">Builds a compact 3D map with object labels on board a drone.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/sii58957.2024.10417379" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2401.08134" rel="noopener">arXiv</a><a href="https://github.com/thanhnguyencanh/S3M_SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ICSSE 2024</p>
+            <div>
+              <p class="pub__title">Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques</p>
+              <p class="pub__note">Cleans up dark, noisy underwater images so that depth estimation works better.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">Paper</a></p>
+            </div>
+          </li>
+        </ul>
+        <p class="more"><a class="text-link" href="https://pairs-lab.github.io/" rel="noopener">All PAIRS Lab research</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="claims" aria-labelledby="claims-title">
+      <div class="container split">
+        <div>
+          <h2 id="claims-title">What we test, and what we do not claim</h2>
+        </div>
+        <div class="prose">
+          <p>The methods above are published and tested in simulation and on lab hardware. How a robot performs at your site depends on the site, so we measure it there, with your team, and report the numbers for your project.</p>
+          <p>We do not publish flight times, ranges or accuracy figures that we have not measured on your build.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="builder-title">
+      <div class="container band">
+        <div class="band__text">
+          <h2 id="builder-title">Configure a robot for your site</h2>
+          <p class="lede">Choose the platform, sensors, computer, radio and power. The builder checks that the parts work together and turns your choices into a build sheet you can send us.</p>
+        </div>
+        <a class="btn btn--primary" href="builder.html">Open the robot builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robots</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Platforms</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="builder.html">Robot builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Company</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Contact</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="technology.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

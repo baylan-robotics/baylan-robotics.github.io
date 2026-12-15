@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot platforms | Baylan</title>
+  <meta name="description" content="Aerial drones, ground robots and an underwater line in development. Each is built to order and runs the same onboard mapping and localization software, built on ROS 2.">
+  <link rel="alternate" hreflang="en" href="platforms.html">
+  <link rel="alternate" hreflang="vi" href="../vi/platforms.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Robot platforms | Baylan">
+  <meta property="og:description" content="Aerial drones, ground robots and an underwater line in development, all on one onboard navigation system.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html" aria-current="page">Platforms</a></li>
+          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
+          <li><a class="site-nav__link" href="technology.html">Technology</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="platforms.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/platforms.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Build a robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">Three robot lines on one navigation system</h1>
+        <p class="lede">Drones, ground robots and, in development, underwater vehicles. Each one is built to order for the job, and each runs the same mapping and localization software on board.</p>
+        <nav class="jump" aria-label="On this page">
+          <ul>
+            <li><a href="#aerial">Aerial drones</a></li>
+            <li><a href="#ground">Ground robots</a></li>
+            <li><a href="#underwater">Underwater robots</a></li>
+            <li><a href="#stack">Software</a></li>
+            <li><a href="#services">Ways to work with us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section platform" id="aerial" aria-labelledby="aerial-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--air">Aerial</li></ul>
+            <h2 id="aerial-title">Aerial drones</h2>
+            <p class="lede">Quadrotors that map and inspect where GPS is weak or missing. From a compact lab-built frame for indoor research to larger builds for outdoor inspection and mapping.</p>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Frame classes</dt>
+          <dd>Compact lab-built quadrotor with a 3D-printed frame for indoor work. 500 mm and 650 mm class quadrotors for outdoor work. Or an autonomy kit for your own airframe.</dd>
+          <dt>Onboard computer</dt>
+          <dd>NVIDIA Jetson, for example Jetson Orin NX</dd>
+          <dt>Navigation sensors</dt>
+          <dd>Depth cameras such as RealSense, 3D LiDAR and inertial sensors. GNSS is used when it is available.</dd>
+          <dt>Flight control</dt>
+          <dd>PX4 autopilot with ROS 2 and the MRS UAV System</dd>
+          <dt>Radio links</dt>
+          <dd>Chosen to fit Vietnam's licence-exempt radio rules, or licensed links when the job needs them</dd>
+          <dt>Typical jobs</dt>
+          <dd>Power line and tower inspection, dam faces, bridges and tunnels, disaster mapping, security and defence, research and teaching</dd>
+          <dt>Flight time and payload</dt>
+          <dd>Specified per project. We measure them on your build.</dd>
+        </dl>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="builder.html#d=aerial">Configure an aerial robot</a>
+          <a class="btn btn--secondary" href="applications.html">See the applications</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist platform" id="ground" aria-labelledby="ground-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--ground">Ground</li></ul>
+            <h2 id="ground-title">Ground robots</h2>
+            <p class="lede">Wheeled robots that know where they are under a roof, under trees and between steel structures. For labs, warehouses, substations and orchard rows.</p>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Base types</dt>
+          <dd>Compact indoor bases for labs and warehouses. Outdoor wheeled bases for orchards, substations and campuses. Or an autonomy kit for your own vehicle.</dd>
+          <dt>Onboard computer</dt>
+          <dd>NVIDIA Jetson, or Raspberry Pi for lighter jobs</dd>
+          <dt>Navigation sensors</dt>
+          <dd>2D or 3D LiDAR, depth cameras, wheel odometry and inertial sensors, fused into one position estimate</dd>
+          <dt>Navigation software</dt>
+          <dd>ROS 2 navigation with our mapping and localization</dd>
+          <dt>Typical jobs</dt>
+          <dd>Substation rounds, security patrols, tunnels, orchard rows under canopy, warehouse and campus research</dd>
+          <dt>Speed, payload and runtime</dt>
+          <dd>Specified per project. We measure them on your build.</dd>
+        </dl>
+        <p class="platform__note">In the lab, this work runs on TurtleBot 4 and Raspberry Pi Mouse research robots and on a mobile dual-arm robot built at PAIRS Lab.</p>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="builder.html#d=ground">Configure a ground robot</a>
+          <a class="btn btn--secondary" href="applications.html#orchard">Orchards and substations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platform" id="underwater" aria-labelledby="underwater-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--water">Underwater</li></ul>
+            <h2 id="underwater-title">Underwater robots</h2>
+            <p class="lede">Tethered inspection vehicles for dam walls, intakes, reservoirs and fish cages, so that divers go in only when they have to.</p>
+          </div>
+        </div>
+        <div class="notice platform__notice">
+          <strong>Underwater line, in development</strong>
+          <span>No underwater vehicle is for sale yet. We are looking for pilot partners at dams, reservoirs and fish farms to develop the first one with.</span>
+        </div>
+        <dl class="spec">
+          <dt>Planned vehicle</dt>
+          <dd>Tethered inspection vehicle (ROV) with a tether to the surface for power and data</dd>
+          <dt>Planned sensors</dt>
+          <dd>Scanning sonar, low-light camera, depth sensor and a Doppler velocity log for positioning</dd>
+          <dt>Navigation</dt>
+          <dd>The same mapping software as the other lines, adapted to sonar and underwater cameras</dd>
+          <dt>Research so far</dt>
+          <dd>PAIRS Lab work on underwater image enhancement for depth estimation (<a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">ICSSE 2024</a>)</dd>
+        </dl>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="contact.html">Talk to us about a pilot</a>
+          <a class="btn btn--secondary" href="builder.html#d=underwater">Sketch an underwater build</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="stack" aria-labelledby="stack-title">
+      <div class="container split">
+        <div>
+          <h2 id="stack-title">One software stack</h2>
+          <div class="prose signal__text">
+            <p>Every robot runs ROS 2. Drones fly with the PX4 autopilot and the <a href="https://github.com/ctu-mrs/mrs_uav_system" rel="noopener">MRS UAV System</a>, open-source flight software from the Multi-robot Systems Group at the Czech Technical University in Prague, released under the BSD 3-Clause license.</p>
+            <p>On top sits our mapping and localization, which comes from published research at PAIRS Lab.</p>
+          </div>
+          <p class="more"><a class="text-link" href="technology.html">How the technology works</a></p>
+        </div>
+        <ul class="checklist">
+          <li>Mapping and localization run on board, with no cloud service needed</li>
+          <li>Every build is tested in simulation before its first field test</li>
+          <li>Open interfaces, so your team can add its own code</li>
+          <li>The same tools on every line, so skills carry over from drones to ground robots</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Ways to work with us</h2>
+          <p class="lede">Buy a robot built for your job, or put our navigation on a machine you already run.</p>
+        </div>
+        <dl class="spec">
+          <dt>Custom builds</dt>
+          <dd>A robot built and tested for your job, from the build sheet to trial missions at your site.</dd>
+          <dt>Autonomy kits</dt>
+          <dd>Our navigation on your drone or vehicle. A good fit for logistics operators who already fly cargo drones.</dd>
+          <dt>Integration and field tests</dt>
+          <dd>We fit sensors and payloads, then run trial missions with your team where the robot will work.</dd>
+          <dt>Training and support</dt>
+          <dd>Operator and developer training, documentation and repairs, in English or Vietnamese.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="builder-title">
+      <div class="container band">
+        <div class="band__text">
+          <h2 id="builder-title">Configure a robot for your site</h2>
+          <p class="lede">Choose the platform, sensors, computer, radio and power. The builder checks that the parts work together and turns your choices into a build sheet you can send us.</p>
+        </div>
+        <a class="btn btn--primary" href="builder.html">Open the robot builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robots</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Platforms</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="builder.html">Robot builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Company</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Contact</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="platforms.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/platforms.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

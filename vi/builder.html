@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cấu hình robot | Baylan</title>
+  <meta name="description" content="Cấu hình robot bay, robot mặt đất hoặc robot dưới nước theo từng bộ phận. Bảng cấu hình đối chiếu tải trọng, công suất và độ sâu với số liệu nhà sản xuất, đồng thời lưu ý các quy định về vô tuyến và drone tại Việt Nam. Gửi qua email hoặc Zalo khi bạn sẵn sàng.">
+  <link rel="alternate" hreflang="vi" href="builder.html">
+  <link rel="alternate" hreflang="en" href="../en/builder.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Cấu hình robot | Baylan">
+  <meta property="og:description" content="Chọn loại robot hoặc công việc, điều chỉnh từng bộ phận và gửi bảng cấu hình cho kỹ sư.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/builder.css">
+  <script src="../assets/js/site.js" defer></script>
+  <script type="module" src="../assets/js/builder-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html">Nền tảng</a></li>
+          <li><a class="site-nav__link" href="applications.html">Ứng dụng</a></li>
+          <li><a class="site-nav__link" href="technology.html">Công nghệ</a></li>
+          <li><a class="site-nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="site-nav__link" href="contact.html">Liên hệ</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Cấu hình robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/builder.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">Cấu hình robot</h1>
+        <p class="lede">Chọn điểm bắt đầu, rồi điều chỉnh từng bộ phận. Bảng cấu hình cập nhật ngay khi bạn chọn. Không có gì được gửi đi cho đến khi bạn chủ động gửi.</p>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container b-noscript">
+        <div class="notice"><p>Công cụ cấu hình robot cần JavaScript. Bạn vẫn có thể cho chúng tôi biết về công việc của bạn qua <a href="contact.html">trang liên hệ</a>.</p></div>
+      </div>
+    </noscript>
+
+    <div class="container b-layout" data-builder hidden>
+      <form class="b-form" id="b-form" novalidate>
+        <fieldset class="b-step b-step--start" id="b-start" aria-describedby="b-start-hint">
+          <legend class="b-step__legend"><h2 class="b-step__title">Bắt đầu từ</h2></legend>
+          <p class="b-step__hint" id="b-start-hint">Chọn loại robot, hoặc chọn một công việc để nạp sẵn các bộ phận gợi ý. Bạn có thể thay đổi mọi thứ sau đó.</p>
+
+          <fieldset class="b-sub">
+            <legend class="b-sub__legend"><h3 class="b-sub__title">Loại robot</h3></legend>
+            <div class="b-types">
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
+                <label class="b-type__label" for="b-d-aerial">
+                  <span class="b-type__name">Trên không</span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg>
+                </label>
+              </div>
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
+                <label class="b-type__label" for="b-d-ground">
+                  <span class="b-type__name">Mặt đất</span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg>
+                </label>
+              </div>
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
+                <label class="b-type__label" for="b-d-underwater">
+                  <span class="b-type__name">Dưới nước <span class="tag tag--water">Đang phát triển</span></span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
+            <h3 class="b-sub__title" id="b-jobs-title">Hoặc bắt đầu từ một công việc</h3>
+            <ul class="b-jobs">
+              <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Đường dây điện và trạm biến áp</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Cầu, hầm và nhà máy</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Ứng phó bão lũ</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Vận chuyển vùng núi</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Quốc phòng, khi GPS bị gây nhiễu</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Nghiên cứu và giảng dạy</span> <span class="tag tag--air">Trên không</span></button></li>
+              <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Nông nghiệp đồi dốc và vườn cây ăn quả</span> <span class="tag tag--ground">Mặt đất</span></button></li>
+              <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Tuần tra an ninh</span> <span class="tag tag--ground">Mặt đất</span></button></li>
+              <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Đập và hồ chứa</span> <span class="tag tag--water">Dưới nước</span></button></li>
+              <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Lồng cá và nuôi biển</span> <span class="tag tag--water">Dưới nước</span></button></li>
+            </ul>
+          </div>
+        </fieldset>
+
+        <div class="b-steps" data-steps></div>
+        <div data-notes></div>
+      </form>
+
+      <aside class="b-sheet" id="b-sheet" aria-labelledby="b-sheet-title" data-sheet></aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Robot bay, robot mặt đất và robot dưới nước tự định vị, không cần GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robot</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Nền tảng</a></li>
+            <li><a href="applications.html">Ứng dụng</a></li>
+            <li><a href="technology.html">Công nghệ</a></li>
+            <li><a href="builder.html">Công cụ cấu hình robot</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Công ty</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Liên hệ</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. Không dùng cookie, không theo dõi. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của bạn.</p>
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/builder.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

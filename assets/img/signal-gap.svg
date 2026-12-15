@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 800 290" width="800" height="290">
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V10" stroke="#0A2342" stroke-opacity=".12" stroke-width="2"/>
+    </pattern>
+    <g id="sat" stroke="#0A2342" stroke-width="1.6" stroke-linejoin="round">
+      <rect x="-6" y="-5" width="12" height="10" rx="1.5" fill="#fff"/>
+      <rect x="-22" y="-4" width="13" height="8" fill="#E4F0FA"/>
+      <rect x="9" y="-4" width="13" height="8" fill="#E4F0FA"/>
+      <path d="M-9 0H-6M6 0H9" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- signal shadow zone (canopy, bridge deck, steel structure, water) -->
+  <rect x="262" y="24" width="276" height="270" fill="url(#hatch)"/>
+  <path d="M262 24V294M538 24V294" stroke="#0A2342" stroke-opacity=".35" stroke-dasharray="4 5"/>
+
+  <!-- satellites and their fixes in open sky -->
+  <use href="#sat" x="70" y="44"/>
+  <use href="#sat" x="178" y="30"/>
+  <use href="#sat" x="628" y="34"/>
+  <use href="#sat" x="736" y="50"/>
+  <g stroke="#2F78C4" stroke-width="1.3" stroke-dasharray="3 5" fill="none">
+    <path d="M70 52L96 246M178 38L120 244M178 38L208 250"/>
+    <path d="M628 42L604 250M736 58L676 246M736 58L748 252"/>
+  </g>
+
+  <!-- ground -->
+  <path d="M0 294H800" stroke="#0A2342" stroke-width="1.6"/>
+
+  <!-- path of the robot -->
+  <path d="M18 262C90 250 160 268 230 258S360 246 430 256S600 268 680 254S760 250 786 256" fill="none" stroke="#FF5A1F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+
+  <!-- position estimates: small ellipses where GNSS fixes the position -->
+  <g fill="none" stroke="#0A2342" stroke-width="1.3" stroke-dasharray="3 3">
+    <ellipse cx="96" cy="254" rx="14" ry="7"/>
+    <ellipse cx="208" cy="258" rx="14" ry="7"/>
+    <ellipse cx="604" cy="258" rx="14" ry="7"/>
+    <ellipse cx="704" cy="254" rx="14" ry="7"/>
+  </g>
+
+  <!-- in the shadow zone the robot observes landmarks it has mapped -->
+  <g stroke="#0A2342" stroke-opacity=".38" stroke-width="1.2">
+    <path d="M400 252L322 120M400 252L360 176M400 252L452 104M400 252L486 186M400 252L326 228"/>
+  </g>
+  <g fill="#0A2342" stroke="#fff" stroke-width="1.6">
+    <circle cx="322" cy="120" r="4.2"/>
+    <circle cx="360" cy="176" r="4.2"/>
+    <circle cx="452" cy="104" r="4.2"/>
+    <circle cx="486" cy="186" r="4.2"/>
+    <circle cx="326" cy="228" r="4.2"/>
+    <circle cx="300" cy="70" r="4.2"/>
+    <circle cx="512" cy="64" r="4.2"/>
+    <circle cx="420" cy="58" r="4.2"/>
+    <circle cx="508" cy="236" r="4.2"/>
+  </g>
+  <ellipse cx="400" cy="252" rx="17" ry="8.5" fill="none" stroke="#0A2342" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <circle cx="400" cy="252" r="9" fill="#FF5A1F" stroke="#0A2342" stroke-width="2"/>
+  <circle cx="400" cy="252" r="2.4" fill="#0A2342"/>
+</svg>

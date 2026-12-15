@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a robot | Baylan</title>
+  <meta name="description" content="Configure an aerial, ground or underwater robot part by part. The build sheet checks payload, power and depth against maker figures and flags Vietnamese radio and drone rules. Send it by email or Zalo when you are ready.">
+  <link rel="alternate" hreflang="en" href="builder.html">
+  <link rel="alternate" hreflang="vi" href="../vi/builder.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Build a robot | Baylan">
+  <meta property="og:description" content="Pick a robot type or a job, adjust each part and send the build sheet to an engineer.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/builder.css">
+  <script src="../assets/js/site.js" defer></script>
+  <script type="module" src="../assets/js/builder-ui.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
+          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
+          <li><a class="site-nav__link" href="technology.html">Technology</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="builder.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Build a robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">Build a robot</h1>
+        <p class="lede">Pick a starting point, then adjust each part. The build sheet updates as you go. Nothing is sent until you choose to send it.</p>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container b-noscript">
+        <div class="notice"><p>The robot builder needs JavaScript. You can still tell us about your job on the <a href="contact.html">contact page</a>.</p></div>
+      </div>
+    </noscript>
+
+    <div class="container b-layout" data-builder hidden>
+      <form class="b-form" id="b-form" novalidate>
+        <fieldset class="b-step b-step--start" id="b-start" aria-describedby="b-start-hint">
+          <legend class="b-step__legend"><h2 class="b-step__title">Start from</h2></legend>
+          <p class="b-step__hint" id="b-start-hint">Pick a robot type, or a job to load suggested parts. You can change everything after.</p>
+
+          <fieldset class="b-sub">
+            <legend class="b-sub__legend"><h3 class="b-sub__title">Robot type</h3></legend>
+            <div class="b-types">
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
+                <label class="b-type__label" for="b-d-aerial">
+                  <span class="b-type__name">Aerial</span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg>
+                </label>
+              </div>
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
+                <label class="b-type__label" for="b-d-ground">
+                  <span class="b-type__name">Ground</span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg>
+                </label>
+              </div>
+              <div class="b-type">
+                <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
+                <label class="b-type__label" for="b-d-underwater">
+                  <span class="b-type__name">Underwater <span class="tag tag--water">In development</span></span>
+                  <svg class="b-type__art" viewBox="0 0 120 56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="b-sub" role="group" aria-labelledby="b-jobs-title">
+            <h3 class="b-sub__title" id="b-jobs-title">Or start from a job</h3>
+            <ul class="b-jobs">
+              <li><button class="b-job" type="button" data-preset="power-line"><span class="b-job__name">Power lines and substations</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="structures"><span class="b-job__name">Bridges, tunnels and plants</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="disaster"><span class="b-job__name">Storm and flood response</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="logistics"><span class="b-job__name">Mountain logistics</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="defense"><span class="b-job__name">Defence, when GPS is jammed</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="research"><span class="b-job__name">Research and teaching</span> <span class="tag tag--air">Aerial</span></button></li>
+              <li><button class="b-job" type="button" data-preset="orchard"><span class="b-job__name">Hill farms and orchards</span> <span class="tag tag--ground">Ground</span></button></li>
+              <li><button class="b-job" type="button" data-preset="patrol"><span class="b-job__name">Site security patrol</span> <span class="tag tag--ground">Ground</span></button></li>
+              <li><button class="b-job" type="button" data-preset="dam"><span class="b-job__name">Dams and reservoirs</span> <span class="tag tag--water">Underwater</span></button></li>
+              <li><button class="b-job" type="button" data-preset="fish-cage"><span class="b-job__name">Fish cages and sea farms</span> <span class="tag tag--water">Underwater</span></button></li>
+            </ul>
+          </div>
+        </fieldset>
+
+        <div class="b-steps" data-steps></div>
+        <div data-notes></div>
+      </form>
+
+      <aside class="b-sheet" id="b-sheet" aria-labelledby="b-sheet-title" data-sheet></aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robots</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Platforms</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="builder.html">Robot builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Company</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Contact</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="builder.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

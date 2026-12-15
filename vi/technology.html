@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công nghệ | Baylan</title>
+  <meta name="description" content="Cách robot của chúng tôi lập bản đồ khi di chuyển và tự xác định vị trí mà không cần GPS. Các cảm biến, phần mềm mã nguồn mở làm nền tảng và nghiên cứu của PAIRS Lab làm cơ sở.">
+  <link rel="alternate" hreflang="vi" href="technology.html">
+  <link rel="alternate" hreflang="en" href="../en/technology.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Robot của chúng tôi dẫn đường không cần GPS như thế nào | Baylan">
+  <meta property="og:description" content="Lập bản đồ và định vị ngay trên robot, từ nghiên cứu của PAIRS Lab, trên nền ROS 2, PX4 và MRS UAV System.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html">Nền tảng</a></li>
+          <li><a class="site-nav__link" href="applications.html">Ứng dụng</a></li>
+          <li><a class="site-nav__link" href="technology.html" aria-current="page">Công nghệ</a></li>
+          <li><a class="site-nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="site-nav__link" href="contact.html">Liên hệ</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Cấu hình robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/technology.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">Robot của chúng tôi dẫn đường không cần GPS như thế nào</h1>
+        <p class="lede">Camera, LiDAR và cảm biến quán tính giúp robot lập bản đồ khi di chuyển và biết mình đang ở đâu trên bản đồ đó. Dưới đây là cách hoạt động, phần mềm chúng tôi sử dụng và các nghiên cứu làm cơ sở.</p>
+        <nav class="jump" aria-label="Trên trang này">
+          <ul>
+            <li><a href="#how">Cách hoạt động</a></li>
+            <li><a href="#sensors">Cảm biến</a></li>
+            <li><a href="#stack">Phần mềm</a></li>
+            <li><a href="#research">Nghiên cứu</a></li>
+            <li><a href="#claims">Những gì chúng tôi khẳng định</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">Cách robot tự xác định vị trí khi không có GPS</h2>
+          <p class="lede">Phương pháp này gọi là SLAM, định vị và lập bản đồ đồng thời. Robot tự vẽ bản đồ và tự tìm vị trí của mình trên đó, cùng một lúc.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Cảm nhận</h3><p>Camera, LiDAR và bộ đo quán tính đo môi trường xung quanh nhiều lần mỗi giây.</p></li>
+          <li><h3>Chọn điểm mốc</h3><p>Phần mềm chọn ra những đặc trưng ổn định như góc, cạnh và vật thể, và cố bỏ qua những thứ đang chuyển động.</p></li>
+          <li><h3>Lập bản đồ</h3><p>Các điểm mốc được nhìn thấy từ nhiều vị trí sẽ có tọa độ trong bản đồ 3D.</p></li>
+          <li><h3>Bám vị trí robot</h3><p>Mỗi khung hình mới được so khớp với bản đồ, cho biết vị trí và hướng của robot.</p></li>
+          <li><h3>Đóng vòng lặp</h3><p>Khi quay lại một nơi đã biết, robot nhận ra nơi đó và hiệu chỉnh sai số trôi đã tích lũy.</p></li>
+        </ol>
+        <div class="split tech__split">
+          <div class="prose">
+            <p>Định vị vệ tinh (GNSS, như GPS) và RTK, kỹ thuật định vị vệ tinh độ chính xác cao, vẫn hữu ích ở nơi trống trải, và robot dùng chúng khi có. Nhưng robot không cần chúng để tiếp tục làm việc.</p>
+            <p>Điều này đặc biệt cần thiết dưới tán cây, cạnh cột thép và cầu, trong nhà, khi bão làm sập mạng di động, và dưới mặt nước, nơi tín hiệu vệ tinh hoàn toàn không tới được. Điều này cũng cần thiết ở nơi tín hiệu vệ tinh bị gây nhiễu.</p>
+          </div>
+          <figure class="split__figure">
+            <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Sơ đồ đường đi của robot. Ở nơi nhìn thấy vệ tinh, vị trí lấy từ vệ tinh. Trong vùng gạch chéo, nơi tín hiệu vệ tinh bị che, robot vẫn xác định được vị trí nhờ đo các điểm mốc đã có trên bản đồ.">
+            <figcaption>Vệ tinh phủ sóng vùng trống trải. Trong vùng gạch chéo, robot (màu cam) tự định vị theo các điểm mốc đã lập bản đồ.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="sensors" aria-labelledby="sensors-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="sensors-title">Mỗi cảm biến thấy một phần bức tranh</h2>
+          <p class="lede">Không cảm biến nào dùng được ở mọi nơi, nên chúng tôi kết hợp chúng. Dưới đây là điểm mạnh và điểm yếu của từng loại.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">Cảm biến</th><th scope="col">Điểm mạnh</th><th scope="col">Hạn chế</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Camera</th><td>Nhiều chi tiết, nhận ra vật thể và màu sắc, nhẹ và rẻ</td><td>Trời tối, chói sáng, ánh sáng thay đổi đột ngột và tường trơn không có chi tiết</td></tr>
+              <tr><th scope="row">Camera chiều sâu</th><td>Hình dạng 3D ở cự ly gần, trong nhà và dưới tán cây</td><td>Khoảng cách xa hơn vài mét và ánh nắng trực tiếp</td></tr>
+              <tr><th scope="row">LiDAR 3D</th><td>Hình dạng 3D chính xác ở khoảng cách hàng chục mét, cả ngày lẫn đêm</td><td>Nơi ít cấu trúc, như đường hầm dài hay cánh đồng trống</td></tr>
+              <tr><th scope="row">Bộ đo quán tính</th><td>Chuyển động nhanh giữa các khung hình camera hoặc LiDAR</td><td>Sai số trôi chỉ sau vài giây nếu dùng riêng</td></tr>
+              <tr><th scope="row">Odometry bánh xe</th><td>Quãng đường đi được trên nền cứng</td><td>Trượt bánh trên bùn, cát và cỏ ướt</td></tr>
+              <tr><th scope="row">Sonar và thiết bị đo vận tốc Doppler</th><td>Nhìn và đo tốc độ dưới nước, nơi camera không dùng được</td><td>Ít chi tiết, và tiếng vọng gần tường và mặt nước</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stack-title">Nền tảng phần mềm</h2>
+          <p class="lede">Chúng tôi xây dựng trên phần mềm mã nguồn mở đã được kiểm chứng, và bổ sung phần lập bản đồ, định vị và nhận thức của riêng mình. Phần mã nguồn mở là công khai, còn quyền truy cập mã của chúng tôi được thỏa thuận theo từng dự án.</p>
+        </div>
+        <dl class="spec">
+          <dt>ROS 2</dt>
+          <dd>Nền tảng phần mềm robot trên mọi dòng</dd>
+          <dt>PX4</dt>
+          <dd>Bộ lái tự động trên drone của chúng tôi</dd>
+          <dt>MRS UAV System</dt>
+          <dd>Điều khiển, ước lượng trạng thái và lập kế hoạch cho drone nhiều cánh, của nhóm Multi-robot Systems, Đại học Kỹ thuật Séc tại Praha, phát hành theo giấy phép BSD 3-Clause. <a href="https://github.com/ctu-mrs/mrs_uav_system" rel="noopener">Mã nguồn trên GitHub</a></dd>
+          <dt>Gazebo</dt>
+          <dd>Mô phỏng, để mọi robot đều được bay và chạy thử trong phần mềm trước lần thử thực địa đầu tiên</dd>
+          <dt>NVIDIA Jetson</dt>
+          <dd>Máy tính chạy lập bản đồ và nhận thức ngay trên robot</dd>
+          <dt>Mã của chúng tôi</dt>
+          <dd>Lập bản đồ, định vị và nhận thức từ nghiên cứu của PAIRS Lab. Mã nguồn của các công trình đã công bố có trên <a href="https://github.com/pairs-lab" rel="noopener">GitHub</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="research-title">Một số nghiên cứu tiêu biểu của PAIRS Lab</h2>
+          <p class="lede">Các công trình đã qua bình duyệt của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội, làm nền cho phần mềm dẫn đường của chúng tôi.</p>
+        </div>
+        <ul class="pubs">
+          <li class="pub">
+            <p class="pub__venue">IEEE RA-L 2026</p>
+            <div>
+              <p class="pub__title">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</p>
+              <p class="pub__note">Ghép đúng vật thể robot nhìn thấy với vật thể tương ứng trên bản đồ, kể cả khi nhiều vật trông giống nhau.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/lra.2026.3726389" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2606.04618" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/BPDA-SLAM" rel="noopener">Mã nguồn</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">Robotics and Autonomous Systems 2026</p>
+            <div>
+              <p class="pub__title">SR-SLAM: Scene reliability-based RGB-D SLAM in diverse environments</p>
+              <p class="pub__note">Đánh giá mức tin cậy của khung cảnh và chọn lại những đặc trưng ảnh mà robot nên dựa vào.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1016/j.robot.2025.105306" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2509.01111" rel="noopener">arXiv</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">Robotics and Autonomous Systems 2026</p>
+            <div>
+              <p class="pub__title">Semantic Visual Simultaneous Localization and Mapping: A survey on state of the art, challenges, and future directions</p>
+              <p class="pub__note">Tổng quan các phương pháp SLAM hiểu được vật thể và địa điểm, không chỉ hình học.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1016/j.robot.2026.105535" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2510.00783" rel="noopener">arXiv</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ECMR 2025</p>
+            <div>
+              <p class="pub__title">IRAF-SLAM: An Illumination-Robust and Adaptive Feature-Culling Front-End for Visual SLAM in Challenging Environments</p>
+              <p class="pub__note">Giúp việc bám vết bằng camera luôn ổn định khi ánh sáng thay đổi đột ngột.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/ecmr65884.2025.11163050" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2507.07752" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/IRAF-SLAM" rel="noopener">Mã nguồn</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">IEEE/SICE SII 2024</p>
+            <div>
+              <p class="pub__title">S3M: Semantic Segmentation Sparse Mapping for UAVs with RGB-D Camera</p>
+              <p class="pub__note">Lập bản đồ 3D gọn nhẹ, có gắn nhãn vật thể, ngay trên drone.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/sii58957.2024.10417379" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2401.08134" rel="noopener">arXiv</a><a href="https://github.com/thanhnguyencanh/S3M_SLAM" rel="noopener">Mã nguồn</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ICSSE 2024</p>
+            <div>
+              <p class="pub__title">Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques</p>
+              <p class="pub__note">Làm rõ ảnh dưới nước tối và nhiễu để ước lượng độ sâu chính xác hơn.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">Bài báo</a></p>
+            </div>
+          </li>
+        </ul>
+        <p class="more"><a class="text-link" href="https://pairs-lab.github.io/" rel="noopener">Tất cả nghiên cứu của PAIRS Lab</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="claims" aria-labelledby="claims-title">
+      <div class="container split">
+        <div>
+          <h2 id="claims-title">Những gì chúng tôi thử nghiệm, và những gì chúng tôi không khẳng định</h2>
+        </div>
+        <div class="prose">
+          <p>Các phương pháp trên đã được công bố và thử nghiệm trong mô phỏng và trên phần cứng phòng thí nghiệm. Robot hoạt động thế nào tại địa điểm của bạn phụ thuộc vào chính địa điểm đó, nên chúng tôi đo tại đó, cùng đội của bạn, và báo cáo số liệu cho dự án của bạn.</p>
+          <p>Chúng tôi không công bố thời gian bay, tầm hoạt động hay độ chính xác khi chưa đo trên chính robot của bạn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="builder-title">
+      <div class="container band">
+        <div class="band__text">
+          <h2 id="builder-title">Cấu hình robot cho hiện trường của bạn</h2>
+          <p class="lede">Chọn nền tảng, cảm biến, máy tính, thiết bị vô tuyến và nguồn điện. Công cụ cấu hình robot kiểm tra các bộ phận có tương thích với nhau không, rồi tạo bảng cấu hình để bạn gửi cho chúng tôi.</p>
+        </div>
+        <a class="btn btn--primary" href="builder.html">Mở công cụ cấu hình robot</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Robot bay, robot mặt đất và robot dưới nước tự định vị, không cần GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robot</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Nền tảng</a></li>
+            <li><a href="applications.html">Ứng dụng</a></li>
+            <li><a href="technology.html">Công nghệ</a></li>
+            <li><a href="builder.html">Công cụ cấu hình robot</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Công ty</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Liên hệ</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. Không dùng cookie, không theo dõi. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của bạn.</p>
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/technology.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

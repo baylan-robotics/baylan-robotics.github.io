@@ -1,0 +1,22 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Robot builder unit tests
+        run: node --test tests/builder-core.test.mjs
+      - name: Links, language pairs and page structure
+        run: node tools/check-site.mjs

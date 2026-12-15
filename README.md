@@ -1,0 +1,121 @@
+<div align="center">
+
+<img src="assets/img/mark.svg" width="64" alt="">
+
+# Baylan
+
+**Robots that find their way without GPS**
+
+Website and robot builder of Baylan, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
+
+[English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
+
+<img src=".github/teaser.png" width="100%" alt="Baylan home page with a cross-section of a drone, a ground robot and an underwater robot">
+
+</div>
+
+Baylan builds aerial, ground and underwater robots that map their surroundings and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. This repository holds the company website. It is a static site in English and Vietnamese with no build step, so it runs for free on GitHub Pages or Cloudflare Pages.
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [Highlights](#highlights)
+- [Quick start](#quick-start)
+- [Deploy for free](#deploy-for-free)
+- [Robot builder](#robot-builder)
+- [Edit content](#edit-content)
+- [Checks](#checks)
+- [Repository structure](#repository-structure)
+- [Credits](#credits)
+- [Contact](#contact)
+
+</details>
+
+## Highlights
+
+| | |
+|---|---|
+| Pages | Home, Platforms, Applications, Technology, About, Contact and Robot builder |
+| Languages | English and Vietnamese, with a switch on every page |
+| Applications | Ten jobs in Vietnam, each with sourced facts and a ready-made build |
+| Robot builder | Pick parts, see checks with sources, then share the build as a link, PDF, email or Zalo message |
+| Privacy | No cookies, no trackers and no forms. The language choice stays in the browser |
+| Cost | Zero. Plain HTML, CSS and JavaScript, a self-hosted font and no paid service |
+
+## Quick start
+
+```bash
+git clone <your-repo-url> baylan-site
+cd baylan-site
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000` in a browser. Any static file server works.
+
+## Deploy for free
+
+**GitHub Pages**
+
+1. Create a public repository and push this folder to its `main` branch.
+2. Open Settings, then Pages.
+3. Under Build and deployment, pick Deploy from a branch, then `main` and `/ (root)`, and save.
+4. The site goes live at `https://<user>.github.io/<repo>/` within a few minutes.
+
+**Cloudflare Pages.** Connect the repository, leave the build command empty and set the output directory to `/`.
+
+**Custom domain (optional, paid).** Point a domain such as `baylan.vn` at the host, then change the relative `hreflang` and `og:image` links in each page head to absolute URLs.
+
+## Robot builder
+
+The builder lives in `en/builder.html` and `vi/builder.html` and runs on three modules.
+
+| File | Role |
+|---|---|
+| `assets/js/builder-data.mjs` | Parts, jobs, rules and every source link, in English and Vietnamese |
+| `assets/js/builder-core.mjs` | Checks, totals, the build sheet and the page address, with no page code |
+| `assets/js/builder-ui.mjs` | Page behaviour, keyboard use and the mobile panel |
+
+Each check is a must-fix, a warning or a note, and cites its source. The build is stored in the page address, so a link such as `en/builder.html#preset=dam` opens a ready-made build. The builder shows no prices or flight times. An engineer confirms those in the quote.
+
+## Edit content
+
+- Each page exists as `en/<page>.html` and `vi/<page>.html` with the same name. Change both, then run the checks.
+- Facts carry a source line with the outlet and month. Keep it when you edit a fact.
+- Replace the contact placeholders before launch (`hello@example.com`, `+84 000 000 000`, `zalo.me/0000000000` and the Facebook link). `node tools/check-site.mjs --final` lists every one.
+- Colours, type and spacing are tokens at the top of `assets/css/site.css`.
+
+## Checks
+
+```bash
+node --test tests/builder-core.test.mjs   # builder unit tests
+node tools/check-site.mjs                 # links, language pairs, headings, alt text, colons
+node tools/check-site.mjs --final         # also fails on placeholders, run before launch
+```
+
+GitHub Actions runs the first two on every push to `main` (`.github/workflows/site-check.yml`).
+
+## Repository structure
+
+```text
+index.html            language chooser (saved choice first, then browser language)
+404.html              bilingual not-found page
+en/  vi/              the pages, same file names in each language
+assets/css/           site.css, builder.css
+assets/js/            site.js and the builder modules
+assets/img/           hero cross-section, figures, logo, icons, share image
+assets/fonts/         Archivo (SIL Open Font License)
+tests/                builder unit tests
+tools/                site checker
+.github/workflows/    site checks on GitHub Actions
+```
+
+## Credits
+
+- [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, for the navigation research behind the company.
+- Drones fly with the [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) by the Multi-robot Systems Group, Czech Technical University in Prague (BSD 3-Clause), together with [PX4](https://px4.io/) and [ROS 2](https://www.ros.org/).
+- [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License 1.1.
+- Part figures in the builder come from maker pages, linked next to each value.
+
+## Contact
+
+`hello@example.com` (placeholder until the company address is set)

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baylan | Robots that find their way without GPS</title>
+  <meta name="description" content="Baylan builds aerial, ground and underwater robots that map and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. A spinoff of PAIRS Lab, VNU University of Engineering and Technology.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="vi" href="../vi/index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Baylan | Robots that find their way without GPS">
+  <meta property="og:description" content="Aerial, ground and underwater robots that map and navigate on board. A spinoff of PAIRS Lab, VNU University of Engineering and Technology, Hanoi.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
+          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
+          <li><a class="site-nav__link" href="technology.html">Technology</a></li>
+          <li><a class="site-nav__link" href="about.html">About</a></li>
+          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Language">
+          <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Build a robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__text">
+        <div class="hero__main">
+          <h1 id="hero-title" class="hero__title">Robots that find their way without GPS</h1>
+          <p class="hero__lede">Baylan builds aerial, ground and underwater robots that map their surroundings and navigate on board. They keep working under tree canopy, beside steel towers and after a storm takes the network down. Our underwater line is in development.</p>
+          <div class="btn-row hero__actions">
+            <a class="btn btn--primary" href="builder.html">Build a robot</a>
+            <a class="btn btn--secondary" href="contact.html">Talk to an engineer</a>
+          </div>
+          <p class="hero__origin">A spinoff of <a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a> at VNU University of Engineering and Technology, Hanoi.</p>
+        </div>
+        <ul class="hero__key" aria-hidden="true">
+          <li><svg viewBox="0 0 44 10" width="44" height="10"><path d="M2 5H42" stroke="#FF5A1F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 9"/></svg>Robot path</li>
+          <li><svg viewBox="0 0 44 10" width="44" height="10"><circle cx="22" cy="5" r="4" fill="#0A2342" stroke="#fff" stroke-width="1.6"/></svg>Landmark the robot has mapped</li>
+        </ul>
+      </div>
+      <figure class="hero__figure">
+        <img src="../assets/img/hero-cross-section.svg" width="1600" height="640" alt="Cross-section of a Vietnamese landscape. A drone flies along power lines over the hills, a ground robot drives between orchard trees, and an underwater robot inspects a fish cage. Each one leaves a dotted path past the landmarks it has mapped.">
+      </figure>
+      <ul class="hero__legend" aria-hidden="true">
+        <li><strong>Aerial</strong><span>Power lines in the hills</span></li>
+        <li><strong>Ground</strong><span>Orchard rows under canopy</span></li>
+        <li><strong>Underwater</strong><span>Fish cages offshore</span></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="lines-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="lines-title">Three robot lines, one navigation system</h2>
+          <p class="lede">Every line runs the same mapping and localization software on board, built on ROS 2. Your team learns one system, whatever the robot.</p>
+        </div>
+        <div class="lines">
+          <article class="line">
+            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></div>
+            <header>
+              <h3>Aerial drones</h3>
+              <p class="line__status">Built to order</p>
+            </header>
+            <div class="line__body">
+              <p>Quadrotors for research, inspection and mapping, from small indoor frames to larger outdoor builds.</p>
+              <ul class="line__list">
+                <li>Depth cameras and 3D LiDAR</li>
+                <li>NVIDIA Jetson computer on board</li>
+                <li>PX4 flight control with ROS 2</li>
+              </ul>
+            </div>
+            <a class="text-link" href="platforms.html#aerial">See the aerial line</a>
+          </article>
+          <article class="line">
+            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></div>
+            <header>
+              <h3>Ground robots</h3>
+              <p class="line__status">Built to order</p>
+            </header>
+            <div class="line__body">
+              <p>Wheeled robots for labs, warehouses, substations and orchard rows.</p>
+              <ul class="line__list">
+                <li>Indoor and outdoor wheeled bases</li>
+                <li>LiDAR, camera and wheel odometry fused</li>
+                <li>ROS 2 navigation, open to your code</li>
+              </ul>
+            </div>
+            <a class="text-link" href="platforms.html#ground">See the ground line</a>
+          </article>
+          <article class="line">
+            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></div>
+            <header>
+              <h3>Underwater robots</h3>
+              <p class="line__status">In development, pilot partners welcome</p>
+            </header>
+            <div class="line__body">
+              <p>Tethered inspection vehicles for dams, reservoirs and fish cages, developed with pilot partners.</p>
+              <ul class="line__list">
+                <li>Sonar and low-light camera payloads</li>
+                <li>Depth hold and tether to the surface</li>
+                <li>Same mapping software as the other lines</li>
+              </ul>
+            </div>
+            <a class="text-link" href="platforms.html#underwater">See the underwater line</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" aria-labelledby="signal-title">
+      <div class="container split">
+        <div>
+          <h2 id="signal-title">Built for places without signal</h2>
+          <div class="prose signal__text">
+            <p>Satellite positioning fails under canopy, beside steel structures, under bridges and below water. The mobile network fails in mountain valleys and after storms. Our robots do not depend on either.</p>
+            <p>They build a map of what their cameras and LiDAR see, and track their own position against it. GPS and RTK help when they are there. They are not required.</p>
+          </div>
+          <ul class="checklist">
+            <li>Mapping and localization run on the robot, not in the cloud</li>
+            <li>You set what happens when the radio link drops, continue or return</li>
+            <li>Open software, ROS 2 and PX4, so your team keeps control</li>
+          </ul>
+        </div>
+        <figure class="split__figure">
+          <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Diagram of a robot path. Where satellites are in view, position comes from satellites. In the shaded zone, where they are blocked, the robot tracks its position by measuring landmarks it has mapped.">
+          <figcaption>Satellites cover the open ground. In the shaded zone the robot (orange) localizes against landmarks it has mapped.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="uses-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="uses-title">Where it works in Vietnam</h2>
+          <p class="lede">Ten jobs where signal is weak, sites are hard to reach and the work is hard on people.</p>
+        </div>
+        <ul class="index">
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Power lines and substations</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
+            </div>
+            <p class="index__body">Fly repeatable routes along transmission lines in mountain corridors, and patrol substations on the ground.</p>
+            <p class="index__fact">One EVN transmission company cannot fly automatic routes on about 3% of its lines, because there is no 4G, 5G or RTK there. <span class="source">Reported by <a href="https://en.evn.com.vn/d6/news/Set-up-automatic-flight-paths-improve-efficiency-of-management-and-operation-of-power-transmission-grid-66-163-3941.aspx" rel="noopener">EVN, February 2024</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Dams and reservoirs</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--water">Underwater, in development</li></ul>
+            </div>
+            <p class="index__body">Inspect dam faces from the air and intake structures below the waterline, before a diver goes in.</p>
+            <p class="index__fact">Vietnam has more than 7,000 irrigation reservoirs, and only 9% have had a safety inspection. <span class="source">Reported by <a href="https://vietnamnet.vn/en/when-dams-fail-to-protect-floods-reveal-cracks-in-vn-water-infrastructure-2466141.html" rel="noopener">VietNamNet, November 2025</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Bridges, tunnels and plants</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
+            </div>
+            <p class="index__body">Close inspection under bridge decks and inside tunnels and plant halls, where satellite signals do not reach.</p>
+            <p class="index__fact">After spans of the Phong Chau bridge collapsed in September 2024, the Prime Minister told provinces to review bridges, dams and dykes. <span class="source">Reported by <a href="https://nhandan.vn/thu-tuong-chi-dao-tap-trung-khac-phuc-su-co-sap-nhip-cau-phong-chau-hau-qua-mua-lu-sat-lo-dat-do-bao-so-3-post829516.html" rel="noopener">Nhan Dan, September 2024</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Storm and flood response</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li></ul>
+            </div>
+            <p class="index__body">Map damage and reach cut-off villages when power and base stations are down.</p>
+            <p class="index__fact">Vietnam had 21 storms and tropical depressions in 2025, a record. <span class="source">Reported by <a href="https://dtinews.dantri.com.vn/print/20260525170233715.htm" rel="noopener">DTiNews, May 2026</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Hill farms and orchards</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
+            </div>
+            <p class="index__body">Spray and map coffee and fruit on steep slopes, and drive orchard rows under the canopy.</p>
+            <p class="index__fact">In Dien Bien, spraying one hectare of sloped land by hand takes up to three working days. <span class="source">Reported by <a href="https://fpt.com/en/news/fpt-and-ien-bien-province-pioneer-low-altitude-economy-development-with-uavs" rel="noopener">FPT, April 2026</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Fish cages and sea farms</h3>
+              <ul class="tags"><li class="tag tag--water">Underwater, in development</li><li class="tag tag--air">Aerial</li></ul>
+            </div>
+            <p class="index__body">Check nets, moorings and stock without a dive team, before and after storms.</p>
+            <p class="index__fact">Typhoon Yagi destroyed or swept away 3,269 fish cages in Quang Ninh and Hai Phong. <span class="source">Reported by <a href="https://dtinews.dantri.com.vn/print/20240916195103653.htm" rel="noopener">DTiNews, September 2024</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Mountain logistics</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li></ul>
+            </div>
+            <p class="index__body">Add route following and precise landing to cargo drones that serve hill districts.</p>
+            <p class="index__fact">Vietnam Post drones carry coffee and macadamia out of Muong Ang, Dien Bien, 50 kg per flight. <span class="source">Reported by <a href="https://vietnamnet.vn/en/drones-help-transport-agricultural-produce-from-vietnam-s-mountainous-areas-2579797.html" rel="noopener">VietNamNet, November 2026</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Site security patrol</h3>
+              <ul class="tags"><li class="tag tag--ground">Ground</li><li class="tag tag--air">Aerial</li></ul>
+            </div>
+            <p class="index__body">Night patrols on fixed routes at industrial parks, ports, warehouses and solar farms.</p>
+            <p class="index__fact">Can Tho's power company counted 148 thefts of grid equipment from January to early August 2026, with losses above VND 1.5 billion. <span class="source">Reported by <a href="https://tuoitre.vn/hang-tram-vu-trom-cap-cap-dien-gay-thiet-hai-tien-ti-o-can-tho-100260805132621678.htm" rel="noopener">Tuoi Tre, August 2026</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Defence, when GPS is jammed</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
+            </div>
+            <p class="index__body">Mapping, inspection and training robots that keep working when satellite signals are jammed.</p>
+            <p class="index__fact">Vietnam co-sponsored a 2024 ICAO paper warning that South East Asia is particularly vulnerable to GNSS interference. <span class="source">Reported by <a href="https://www.icao.int/sites/default/files/Meetings/2024/AN-CONF-14/WP/wp_118_en.pdf" rel="noopener">ICAO, June 2024</a></span></p>
+          </li>
+          <li class="index__row">
+            <div class="index__head">
+              <h3 class="index__title">Research and teaching</h3>
+              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
+            </div>
+            <p class="index__body">Open, documented robots for university labs, with ROS 2 software and simulation.</p>
+            <p class="index__fact">VNU opened a UAV flight-test area for scientists and students at Hoa Lac in October 2026. <span class="source">Reported by <a href="https://cafef.vn/ha-noi-co-khu-thu-nghiem-uav-cho-nha-khoa-hoc-sinh-vien-188261026101653138.chn" rel="noopener">CafeF, October 2026</a></span></p>
+          </li>
+        </ul>
+        <p class="more"><a class="text-link" href="applications.html">All ten applications in detail</a></p>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="builder-title">
+      <div class="container band">
+        <div class="band__text">
+          <h2 id="builder-title">Configure a robot for your site</h2>
+          <p class="lede">Choose the platform, sensors, computer, radio and power. The builder checks that the parts work together and turns your choices into a build sheet you can send us.</p>
+        </div>
+        <a class="btn btn--primary" href="builder.html">Open the robot builder</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="research-title">Research from PAIRS Lab</h2>
+          <p class="lede">The navigation software grows out of published work at PAIRS Lab, VNU University of Engineering and Technology. Papers and code are open.</p>
+        </div>
+        <ul class="pubs">
+          <li class="pub">
+            <p class="pub__venue">IEEE RA-L 2026</p>
+            <div>
+              <p class="pub__title">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</p>
+              <p class="pub__note">Matches what the robot sees to the right object in its map, even when many objects look alike.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/lra.2026.3726389" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2606.04618" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/BPDA-SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ECMR 2025</p>
+            <div>
+              <p class="pub__title">IRAF-SLAM: An Illumination-Robust and Adaptive Feature-Culling Front-End for Visual SLAM in Challenging Environments</p>
+              <p class="pub__note">Keeps visual tracking stable when the light changes suddenly.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/ecmr65884.2025.11163050" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2507.07752" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/IRAF-SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">IEEE/SICE SII 2024</p>
+            <div>
+              <p class="pub__title">S3M: Semantic Segmentation Sparse Mapping for UAVs with RGB-D Camera</p>
+              <p class="pub__note">Builds a compact 3D map with object labels on board a drone.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/sii58957.2024.10417379" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2401.08134" rel="noopener">arXiv</a><a href="https://github.com/thanhnguyencanh/S3M_SLAM" rel="noopener">Code</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <p class="pub__venue">ICSSE 2024</p>
+            <div>
+              <p class="pub__title">Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques</p>
+              <p class="pub__note">Cleans up dark, noisy underwater images so that depth estimation works better.</p>
+              <p class="pub__links"><a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">Paper</a></p>
+            </div>
+          </li>
+        </ul>
+        <p class="more"><a class="text-link" href="technology.html">How the technology works</a></p>
+      </div>
+    </section>
+
+    <section class="section section--mist" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-title">How a project runs</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Tell us the job</h3><p>Where the robot works, what it must see or carry, and for how long.</p></li>
+          <li><h3>Agree the build</h3><p>An engineer reviews your build sheet and proposes parts and tests.</p></li>
+          <li><h3>Build and bench test</h3><p>We assemble the robot, calibrate the sensors and test each function in the lab.</p></li>
+          <li><h3>Test at your site</h3><p>We run trial missions with your team where the robot will work.</p></li>
+          <li><h3>Hand over and support</h3><p>Training, documentation and repairs, in English or Vietnamese.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contact-title">Talk to an engineer</h2>
+          <p class="lede">Tell us about the site and the job. We reply in English or Vietnamese.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item"><p class="contact-item__label">Email</p><a class="contact-item__value" href="mailto:hello@example.com">hello@example.com</a></div>
+          <div class="contact-item"><p class="contact-item__label">Phone</p><a class="contact-item__value" href="tel:+84000000000">+84 000 000 000</a></div>
+          <div class="contact-item"><p class="contact-item__label">Zalo</p><a class="contact-item__value" href="https://zalo.me/0000000000" rel="noopener">Chat on Zalo</a></div>
+          <div class="contact-item"><p class="contact-item__label">Office</p><p class="contact-item__value">Hanoi, Vietnam</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robots</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Platforms</a></li>
+            <li><a href="applications.html">Applications</a></li>
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="builder.html">Robot builder</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Company</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Contact</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Local only: reports, papers and notes are never pushed
+docs/
+paper/
+papers/
+
+# Local previews and tool output
+.preview/
+screenshots/
+node_modules/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

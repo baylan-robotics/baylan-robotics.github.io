@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nền tảng robot | Baylan</title>
+  <meta name="description" content="Drone, robot mặt đất và dòng robot dưới nước đang phát triển. Mỗi robot được chế tạo theo yêu cầu và chạy cùng một phần mềm lập bản đồ và định vị ngay trên robot, xây dựng trên ROS 2.">
+  <link rel="alternate" hreflang="vi" href="platforms.html">
+  <link rel="alternate" hreflang="en" href="../en/platforms.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baylan">
+  <meta property="og:title" content="Nền tảng robot | Baylan">
+  <meta property="og:description" content="Drone, robot mặt đất và dòng robot dưới nước đang phát triển, dùng chung một hệ thống dẫn đường trên robot.">
+  <meta property="og:image" content="../assets/img/og-image.png">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#0A2342">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
+        <span class="brand__name">Baylan</span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="platforms.html" aria-current="page">Nền tảng</a></li>
+          <li><a class="site-nav__link" href="applications.html">Ứng dụng</a></li>
+          <li><a class="site-nav__link" href="technology.html">Công nghệ</a></li>
+          <li><a class="site-nav__link" href="about.html">Giới thiệu</a></li>
+          <li><a class="site-nav__link" href="contact.html">Liên hệ</a></li>
+          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Cấu hình robot</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/platforms.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="platforms.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+        <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head page-head--mist" aria-labelledby="page-title">
+      <div class="container page-head__inner">
+        <h1 id="page-title">Ba dòng robot dùng chung một hệ thống dẫn đường</h1>
+        <p class="lede">Drone, robot mặt đất và robot dưới nước đang phát triển. Mỗi robot được chế tạo theo yêu cầu cho từng công việc, và đều chạy cùng một phần mềm lập bản đồ và định vị ngay trên robot.</p>
+        <nav class="jump" aria-label="Trên trang này">
+          <ul>
+            <li><a href="#aerial">Drone</a></li>
+            <li><a href="#ground">Robot mặt đất</a></li>
+            <li><a href="#underwater">Robot dưới nước</a></li>
+            <li><a href="#stack">Phần mềm</a></li>
+            <li><a href="#services">Hình thức hợp tác</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section platform" id="aerial" aria-labelledby="aerial-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--air">Trên không</li></ul>
+            <h2 id="aerial-title">Drone</h2>
+            <p class="lede">Drone bốn cánh lập bản đồ và kiểm tra ở nơi GPS yếu hoặc không có. Từ khung nhỏ do phòng thí nghiệm tự chế tạo để nghiên cứu trong nhà, đến các mẫu lớn hơn để kiểm tra và lập bản đồ ngoài trời.</p>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Loại khung</dt>
+          <dd>Drone bốn cánh cỡ nhỏ, khung in 3D do phòng thí nghiệm chế tạo, cho công việc trong nhà. Drone bốn cánh cỡ 500 mm và 650 mm cho công việc ngoài trời. Hoặc bộ tự hành lắp lên khung máy bay của bạn.</dd>
+          <dt>Máy tính trên robot</dt>
+          <dd>NVIDIA Jetson, ví dụ Jetson Orin NX</dd>
+          <dt>Cảm biến dẫn đường</dt>
+          <dd>Camera chiều sâu như RealSense, LiDAR 3D và cảm biến quán tính. Robot dùng GNSS khi có tín hiệu.</dd>
+          <dt>Điều khiển bay</dt>
+          <dd>Bộ lái tự động PX4 cùng ROS 2 và MRS UAV System</dd>
+          <dt>Liên lạc vô tuyến</dt>
+          <dd>Chọn theo quy định của Việt Nam về thiết bị vô tuyến điện được miễn giấy phép, hoặc dùng đường truyền có giấy phép khi công việc cần</dd>
+          <dt>Công việc tiêu biểu</dt>
+          <dd>Kiểm tra đường dây và cột điện, mặt đập, cầu và hầm, lập bản đồ thiên tai, an ninh và quốc phòng, nghiên cứu và giảng dạy</dd>
+          <dt>Thời gian bay và tải trọng</dt>
+          <dd>Xác định theo từng dự án. Chúng tôi đo trên chính robot của bạn.</dd>
+        </dl>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="builder.html#d=aerial">Cấu hình drone</a>
+          <a class="btn btn--secondary" href="applications.html">Xem các ứng dụng</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist platform" id="ground" aria-labelledby="ground-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--ground">Mặt đất</li></ul>
+            <h2 id="ground-title">Robot mặt đất</h2>
+            <p class="lede">Robot bánh xe tự xác định vị trí trong nhà, dưới tán cây và giữa các kết cấu thép. Dùng cho phòng thí nghiệm, nhà kho, trạm biến áp và hàng cây trong vườn.</p>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Loại khung gầm</dt>
+          <dd>Khung gầm nhỏ gọn chạy trong nhà cho phòng thí nghiệm và nhà kho. Khung gầm bánh xe ngoài trời cho vườn cây, trạm biến áp và khuôn viên. Hoặc bộ tự hành lắp lên xe của bạn.</dd>
+          <dt>Máy tính trên robot</dt>
+          <dd>NVIDIA Jetson, hoặc Raspberry Pi cho công việc nhẹ hơn</dd>
+          <dt>Cảm biến dẫn đường</dt>
+          <dd>LiDAR 2D hoặc 3D, camera chiều sâu, odometry bánh xe và cảm biến quán tính, hợp nhất thành một ước lượng vị trí</dd>
+          <dt>Phần mềm dẫn đường</dt>
+          <dd>Dẫn đường ROS 2 cùng phần mềm lập bản đồ và định vị của chúng tôi</dd>
+          <dt>Công việc tiêu biểu</dt>
+          <dd>Tuần tra trạm biến áp, tuần tra an ninh, đường hầm, hàng cây dưới tán, nghiên cứu trong nhà kho và khuôn viên</dd>
+          <dt>Tốc độ, tải trọng và thời gian hoạt động</dt>
+          <dd>Xác định theo từng dự án. Chúng tôi đo trên chính robot của bạn.</dd>
+        </dl>
+        <p class="platform__note">Trong phòng thí nghiệm, phần mềm này đang chạy trên robot nghiên cứu TurtleBot 4 và Raspberry Pi Mouse, và trên một robot di động hai cánh tay do PAIRS Lab chế tạo.</p>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="builder.html#d=ground">Cấu hình robot mặt đất</a>
+          <a class="btn btn--secondary" href="applications.html#orchard">Vườn cây và trạm biến áp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platform" id="underwater" aria-labelledby="underwater-title">
+      <div class="container">
+        <div class="platform__head">
+          <div class="platform__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></div>
+          <div class="platform__intro">
+            <ul class="tags"><li class="tag tag--water">Dưới nước</li></ul>
+            <h2 id="underwater-title">Robot dưới nước</h2>
+            <p class="lede">Phương tiện kiểm tra có cáp nối, dùng cho tường đập, cửa lấy nước, hồ chứa và lồng cá, để thợ lặn chỉ phải xuống khi thật cần.</p>
+          </div>
+        </div>
+        <div class="notice platform__notice">
+          <strong>Dòng robot dưới nước, đang phát triển</strong>
+          <span>Hiện chúng tôi chưa bán robot dưới nước. Chúng tôi đang tìm đối tác thí điểm tại các đập, hồ chứa và trang trại nuôi cá để cùng phát triển chiếc đầu tiên.</span>
+        </div>
+        <dl class="spec">
+          <dt>Phương tiện dự kiến</dt>
+          <dd>Phương tiện kiểm tra điều khiển từ xa (ROV), có cáp nối lên mặt nước để cấp điện và truyền dữ liệu</dd>
+          <dt>Cảm biến dự kiến</dt>
+          <dd>Sonar quét, camera chụp trong ánh sáng yếu, cảm biến độ sâu và thiết bị đo vận tốc Doppler (DVL) để định vị</dd>
+          <dt>Dẫn đường</dt>
+          <dd>Cùng phần mềm lập bản đồ với các dòng khác, điều chỉnh cho sonar và camera dưới nước</dd>
+          <dt>Nghiên cứu đến nay</dt>
+          <dd>Công trình của PAIRS Lab về tăng cường ảnh dưới nước để ước lượng độ sâu (<a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">ICSSE 2024</a>)</dd>
+        </dl>
+        <div class="btn-row platform__actions">
+          <a class="btn btn--primary" href="contact.html">Trao đổi về dự án thí điểm</a>
+          <a class="btn btn--secondary" href="builder.html#d=underwater">Phác thảo cấu hình robot dưới nước</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist" id="stack" aria-labelledby="stack-title">
+      <div class="container split">
+        <div>
+          <h2 id="stack-title">Một nền tảng phần mềm chung</h2>
+          <div class="prose signal__text">
+            <p>Mọi robot đều chạy ROS 2. Drone bay bằng bộ lái tự động PX4 và <a href="https://github.com/ctu-mrs/mrs_uav_system" rel="noopener">MRS UAV System</a>, phần mềm bay mã nguồn mở của nhóm Multi-robot Systems, Đại học Kỹ thuật Séc tại Praha, phát hành theo giấy phép BSD 3-Clause.</p>
+            <p>Chạy trên nền đó là phần mềm lập bản đồ và định vị của chúng tôi, phát triển từ các nghiên cứu đã công bố của PAIRS Lab.</p>
+          </div>
+          <p class="more"><a class="text-link" href="technology.html">Công nghệ hoạt động thế nào</a></p>
+        </div>
+        <ul class="checklist">
+          <li>Lập bản đồ và định vị chạy ngay trên robot, không cần dịch vụ đám mây</li>
+          <li>Mọi robot đều được thử trong mô phỏng trước lần thử thực địa đầu tiên</li>
+          <li>Giao diện mở để đội của bạn thêm mã riêng</li>
+          <li>Cùng công cụ trên mọi dòng robot, nên kỹ năng học trên drone dùng được ngay cho robot mặt đất</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Hình thức hợp tác</h2>
+          <p class="lede">Mua robot được chế tạo cho công việc của bạn, hoặc đưa hệ thống dẫn đường của chúng tôi lên máy bạn đang dùng.</p>
+        </div>
+        <dl class="spec">
+          <dt>Chế tạo theo yêu cầu</dt>
+          <dd>Robot được chế tạo và thử nghiệm cho công việc của bạn, từ bảng cấu hình đến các nhiệm vụ thử tại hiện trường.</dd>
+          <dt>Bộ tự hành</dt>
+          <dd>Hệ thống dẫn đường của chúng tôi trên drone hoặc xe của bạn. Phù hợp với các đơn vị vận chuyển đã vận hành drone chở hàng.</dd>
+          <dt>Tích hợp và thử nghiệm thực địa</dt>
+          <dd>Chúng tôi lắp cảm biến và thiết bị mang theo, rồi chạy nhiệm vụ thử cùng đội của bạn tại nơi robot sẽ làm việc.</dd>
+          <dt>Đào tạo và hỗ trợ</dt>
+          <dd>Đào tạo người vận hành và lập trình viên, tài liệu và sửa chữa, bằng tiếng Việt hoặc tiếng Anh.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--ink" aria-labelledby="builder-title">
+      <div class="container band">
+        <div class="band__text">
+          <h2 id="builder-title">Cấu hình robot cho hiện trường của bạn</h2>
+          <p class="lede">Chọn nền tảng, cảm biến, máy tính, thiết bị vô tuyến và nguồn điện. Công cụ cấu hình robot kiểm tra các bộ phận có tương thích với nhau không, rồi tạo bảng cấu hình để bạn gửi cho chúng tôi.</p>
+        </div>
+        <a class="btn btn--primary" href="builder.html">Mở công cụ cấu hình robot</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__about">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
+            <span class="brand__name">Baylan</span>
+          </a>
+          <p>Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Robot bay, robot mặt đất và robot dưới nước tự định vị, không cần GPS.</p>
+        </div>
+        <div>
+          <p class="site-footer__head">Robot</p>
+          <ul class="site-footer__list">
+            <li><a href="platforms.html">Nền tảng</a></li>
+            <li><a href="applications.html">Ứng dụng</a></li>
+            <li><a href="technology.html">Công nghệ</a></li>
+            <li><a href="builder.html">Công cụ cấu hình robot</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Công ty</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__head">Liên hệ</p>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
+            <li><a href="https://zalo.me/0000000000" rel="noopener">Zalo</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <p>© <span data-year>2026</span> Baylan. Không dùng cookie, không theo dõi. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của bạn.</p>
+        <nav class="lang-switch" aria-label="Ngôn ngữ">
+          <a href="../en/platforms.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+          <a href="platforms.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
