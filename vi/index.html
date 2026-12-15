@@ -1,390 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baylan | Robot tự tìm đường, không cần GPS</title>
-  <meta name="description" content="Baylan chế tạo robot bay, robot mặt đất và robot dưới nước tự lập bản đồ và dẫn đường, phục vụ kiểm tra hạ tầng, nông nghiệp, ứng phó thiên tai, an ninh và nghiên cứu tại Việt Nam. Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.">
-  <link rel="canonical" href="https://baylan-robotics.github.io/vi/index.html">
-  <link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/index.html">
-  <link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/index.html">
-  <link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Baylan">
-  <meta property="og:title" content="Baylan | Robot tự tìm đường, không cần GPS">
-  <meta property="og:description" content="Robot bay, robot mặt đất và robot dưới nước tự lập bản đồ và dẫn đường. Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.">
-  <meta property="og:image" content="https://baylan-robotics.github.io/assets/img/og-image.png">
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta name="theme-color" content="#0A2342">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script src="../assets/js/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-Lyn Robotics | Robot tự dẫn đường không cần GPS</title>
+<meta name="description" content="Tìm hiểu robot bay, robot mặt đất và dự án robot dưới nước của T-Lyn Robotics tại Việt Nam. So sánh cảm biến và cấu hình robot tự dẫn đường không cần GPS.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://baylan-robotics.github.io/vi/index.html">
+<link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/index.html">
+<link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/index.html">
+<link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
+<link rel="icon" type="image/svg+xml" href="../assets/t-lyn/mark.svg">
+<link rel="apple-touch-icon" href="../assets/t-lyn/mark.png">
+<meta property="og:title" content="T-Lyn Robotics | Robot tự dẫn đường không cần GPS">
+<meta property="og:description" content="Tìm hiểu robot bay, robot mặt đất và dự án robot dưới nước của T-Lyn Robotics tại Việt Nam. So sánh cảm biến và cấu hình robot tự dẫn đường không cần GPS.">
+<meta property="og:url" content="https://baylan-robotics.github.io/vi/index.html">
+<meta property="og:site_name" content="T-Lyn Robotics">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-vi.jpg">
+<meta property="og:image:alt" content="Drone xanh dương và xanh lá neon bay trên đường dây điện, robot mặt đất đi qua vườn cây và robot dưới nước có dây kiểm tra lồng cá trong vịnh.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-vi.jpg">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/home.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baylan-robotics.github.io/#organization","name":"T-Lyn Robotics","alternateName":"T-Lyn","url":"https://baylan-robotics.github.io/","logo":"https://baylan-robotics.github.io/assets/t-lyn/mark.png","address":{"@type":"PostalAddress","addressLocality":"Hanoi","addressCountry":"VN"}},{"@type":"WebSite","@id":"https://baylan-robotics.github.io/#website","url":"https://baylan-robotics.github.io/","name":"T-Lyn Robotics","inLanguage":["en","vi"],"publisher":{"@id":"https://baylan-robotics.github.io/#organization"}},{"@type":"WebPage","url":"https://baylan-robotics.github.io/vi/index.html","name":"T-Lyn Robotics | Robot tự dẫn đường không cần GPS","description":"Tìm hiểu robot bay, robot mặt đất và dự án robot dưới nước của T-Lyn Robotics tại Việt Nam. So sánh cảm biến và cấu hình robot tự dẫn đường không cần GPS.","inLanguage":"vi","isPartOf":{"@id":"https://baylan-robotics.github.io/#website"}}]}</script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
-
-  <header class="site-header">
-    <div class="container site-header__bar">
-      <a class="brand" href="index.html">
-        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
-        <span class="brand__name">Baylan</span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="platforms.html">Nền tảng</a></li>
-          <li><a class="site-nav__link" href="applications.html">Ứng dụng</a></li>
-          <li><a class="site-nav__link" href="technology.html">Công nghệ</a></li>
-          <li><a class="site-nav__link" href="about.html">Giới thiệu</a></li>
-          <li><a class="site-nav__link" href="contact.html">Liên hệ</a></li>
-          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Cấu hình robot</a></li>
-        </ul>
-      </nav>
-      <div class="header-tools">
-        <nav class="lang-switch" aria-label="Ngôn ngữ">
-          <a href="../en/index.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
-          <a href="index.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
-        </nav>
-        <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-          <span class="menu-toggle__icon" aria-hidden="true"></span>
-          <span class="menu-toggle__label">Menu</span>
-        </button>
+<body id="top">
+<a class="skip" href="#main">Chuyển đến nội dung</a>
+<header class="site-top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics.svg" alt="T-Lyn Robotics" width="358" height="64"></a>
+    <nav class="site-nav" id="navigation" aria-label="Điều hướng chính">
+      <div class="drop">
+        <button class="nav-toggle" data-menu="platform-menu" aria-controls="platform-menu" aria-expanded="false">Nền tảng<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu platforms-menu" id="platform-menu" hidden>
+         <a href="platforms.html#aerial" data-open="aerial-info"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot bay</span></a><a href="platforms.html#ground" data-open="ground-info"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot mặt đất</span></a><a href="platforms.html#underwater" data-open="underwater-info"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot dưới nước</span></a>
+         <a class="menu-end" href="platforms.html">Tất cả nền tảng</a>
+        </div>
+      </div>
+      <a href="applications.html">Ứng dụng</a><a href="technology.html">Công nghệ</a><a href="about.html">Giới thiệu</a>
+      <a class="mobile-contact" href="contact.html">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="drop">
+        <button class="nav-toggle language" data-menu="language-menu" aria-expanded="false" aria-controls="language-menu" aria-label="Ngôn ngữ, Tiếng Việt"><svg viewBox="0 0 24 24" class="i i-globe" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>VI<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu language-menu" id="language-menu" hidden><a lang="en" hreflang="en" data-lang="en" href="../en/index.html">English</a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/index.html" aria-current="page">Tiếng Việt <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a></div>
+      </div>
+      <a class="btn dark desktop-contact" href="contact.html">Liên hệ</a>
+      <button class="nav-toggle hamburger" aria-label="Trình đơn" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" class="i i-menu" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="headline">Robot tự tìm đường<br><span>không cần GPS<b>.</b></span></h1>
+      <p>Chúng tôi chế tạo robot bay, robot mặt đất và robot dưới nước có thể lập bản đồ và tự dẫn đường bằng cảm biến trên robot.</p>
+      <div class="actions">
+        <a class="btn primary" href="#platforms">Xem nền tảng</a>
+        <a class="btn secondary" href="builder.html"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Cấu hình robot</a>
       </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__text">
-        <div class="hero__main">
-          <h1 id="hero-title" class="hero__title">Robot tự tìm đường, không cần GPS</h1>
-          <p class="hero__lede">Baylan chế tạo robot bay, robot mặt đất và robot dưới nước tự lập bản đồ môi trường xung quanh và tự dẫn đường bằng máy tính đặt ngay trên robot. Robot vẫn làm việc dưới tán cây, cạnh cột điện thép và khi bão làm mất sóng di động. Dòng robot dưới nước đang được phát triển.</p>
-          <div class="btn-row hero__actions">
-            <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
-            <a class="btn btn--secondary" href="contact.html">Trao đổi với kỹ sư</a>
-          </div>
-          <p class="hero__origin">Doanh nghiệp spin-off của <a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a>, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (ĐHQGHN).</p>
-        </div>
-        <ul class="hero__key" aria-hidden="true">
-          <li><svg viewBox="0 0 44 10" width="44" height="10"><path d="M2 5H42" stroke="#FF5A1F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 9"/></svg>Đường đi của robot</li>
-          <li><svg viewBox="0 0 44 10" width="44" height="10"><circle cx="22" cy="5" r="4" fill="#0A2342" stroke="#fff" stroke-width="1.6"/></svg>Điểm mốc robot đã lập bản đồ</li>
-        </ul>
+    <div class="scene">
+      <picture>
+        <source media="(max-width: 680px)" srcset="../assets/t-lyn/coast-mobile.webp" width="1254" height="1254">
+        <img fetchpriority="high" src="../assets/t-lyn/coast.webp" width="2172" height="724" alt="Drone xanh dương và xanh lá neon bay trên đường dây điện, robot mặt đất đi qua vườn cây và robot dưới nước có dây kiểm tra lồng cá trong vịnh.">
+      </picture>
+      <svg class="track" viewBox="0 0 400 180" fill="none" aria-hidden="true"><path d="M-10 12C55 4 144 6 140 58C136 113 55 86 93 53S232 55 241 168" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.5 9" stroke-linecap="round"/><circle cx="86" cy="64" r="6.5" stroke="#fff" stroke-width="2" fill="currentColor"/></svg>
+      <a href="#aerial" class="spot aerial" data-open="aerial-info" aria-label="Robot bay · Xem chi tiết" aria-haspopup="dialog"><span>Trên không<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a><a href="#ground" class="spot ground" data-open="ground-info" aria-label="Robot mặt đất · Xem chi tiết" aria-haspopup="dialog"><span>Mặt đất<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a><a href="#underwater" class="spot underwater" data-open="underwater-info" aria-label="Robot dưới nước · Xem chi tiết" aria-haspopup="dialog"><span>Dưới nước<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a>
+    </div>
+  </section>
+  <section class="wrap section fleet" id="platforms">
+    <div class="section-head"><h2>Các nền tảng robot</h2>
+      <button data-open="compare" class="text-link compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="i i-compare" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="7" height="16" rx="1.5"/><rect x="14.5" y="4" width="7" height="16" rx="1.5"/></svg>So sánh nền tảng</button>
+    </div>
+    <div class="product-grid">
+      <article id="aerial" class="product">
+         <div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability aerial">Chế tạo theo yêu cầu</span>
+         <h3>Robot bay</h3>
+         <p>Lập bản đồ địa hình và kiểm tra đường dây điện bằng drone bốn cánh phù hợp với tải trọng của bạn.</p>
+         <a class="text-link" href="platforms.html#aerial" data-open="aerial-info" aria-haspopup="dialog" aria-label="Xem chi tiết · Robot bay">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article><article id="ground" class="product">
+         <div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability ground">Chế tạo theo yêu cầu</span>
+         <h3>Robot mặt đất</h3>
+         <p>Di chuyển giữa các hàng cây, dọc lối đi trong kho hàng và tuần tra trạm biến áp.</p>
+         <a class="text-link" href="platforms.html#ground" data-open="ground-info" aria-haspopup="dialog" aria-label="Xem chi tiết · Robot mặt đất">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article><article id="underwater" class="product">
+         <div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability underwater">Đang phát triển</span>
+         <h3>Robot dưới nước</h3>
+         <p>Chúng tôi đang phát triển robot có dây để kiểm tra lồng cá, đập và hồ chứa.</p>
+         <a class="text-link" href="platforms.html#underwater" data-open="underwater-info" aria-haspopup="dialog" aria-label="Xem chi tiết · Robot dưới nước">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article>
+    </div>
+  </section>
+  <section class="technology" id="technology">
+    <div class="wrap section split">
+      <div>
+        <div class="eyebrow">Công nghệ</div>
+        <h2>Robot tìm đường như thế nào?</h2>
+        <p>Khi tán cây hoặc kết cấu thép che tín hiệu vệ tinh, robot dùng camera và LiDAR để lập bản đồ xung quanh. Trên đường đi, robot đối chiếu dữ liệu mới với bản đồ để xác định vị trí.</p>
+        <p>Phần mềm lập bản đồ và định vị chạy ngay trên robot với ROS 2, nên robot vẫn hoạt động khi mất kết nối mạng.</p>
+        <a class="btn lime" href="technology.html">Tìm hiểu công nghệ</a>
       </div>
-      <figure class="hero__figure">
-        <img src="../assets/img/hero-cross-section.svg" width="1600" height="640" alt="Mặt cắt một vùng cảnh quan Việt Nam. Một drone bay dọc đường dây điện trên đồi, một robot mặt đất chạy giữa các hàng cây ăn quả, và một robot dưới nước kiểm tra lồng cá. Mỗi robot để lại một đường chấm đi qua các điểm mốc nó đã lập bản đồ.">
-      </figure>
-      <ul class="hero__legend" aria-hidden="true">
-        <li><strong>Trên không</strong><span>Đường dây điện trên đồi</span></li>
-        <li><strong>Mặt đất</strong><span>Hàng cây ăn quả dưới tán</span></li>
-        <li><strong>Dưới nước</strong><span>Lồng cá ngoài khơi</span></li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="lines-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="lines-title">Ba dòng robot, một hệ thống dẫn đường</h2>
-          <p class="lede">Mọi dòng robot đều chạy cùng một phần mềm lập bản đồ và định vị ngay trên robot, xây dựng trên ROS 2. Đội của bạn chỉ cần học một hệ thống, dù dùng robot nào.</p>
+      <div class="demo">
+        <div class="view-switch" role="group" aria-label="Sơ đồ dẫn đường">
+          <button data-view="signal" aria-pressed="true" aria-controls="signal">Mất tín hiệu</button>
+          <button data-view="map" aria-pressed="false" aria-controls="map">Bản đồ LiDAR</button>
         </div>
-        <div class="lines">
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></div>
-            <header>
-              <h3>Drone</h3>
-              <p class="line__status">Chế tạo theo yêu cầu</p>
-            </header>
-            <div class="line__body">
-              <p>Drone bốn cánh cho nghiên cứu, kiểm tra và lập bản đồ, từ khung nhỏ bay trong nhà đến các mẫu lớn hơn bay ngoài trời.</p>
-              <ul class="line__list">
-                <li>Camera chiều sâu và LiDAR 3D</li>
-                <li>Máy tính NVIDIA Jetson trên drone</li>
-                <li>Điều khiển bay PX4 cùng ROS 2</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#aerial">Xem dòng drone</a>
-          </article>
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></div>
-            <header>
-              <h3>Robot mặt đất</h3>
-              <p class="line__status">Chế tạo theo yêu cầu</p>
-            </header>
-            <div class="line__body">
-              <p>Robot bánh xe cho phòng thí nghiệm, nhà kho, trạm biến áp và hàng cây trong vườn.</p>
-              <ul class="line__list">
-                <li>Khung gầm bánh xe trong nhà và ngoài trời</li>
-                <li>Kết hợp LiDAR, camera và odometry bánh xe</li>
-                <li>Dẫn đường ROS 2, dễ tích hợp mã của bạn</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#ground">Xem dòng robot mặt đất</a>
-          </article>
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></div>
-            <header>
-              <h3>Robot dưới nước</h3>
-              <p class="line__status">Đang phát triển, đang tìm đối tác thí điểm</p>
-            </header>
-            <div class="line__body">
-              <p>Phương tiện kiểm tra có cáp nối lên mặt nước, dùng cho đập, hồ chứa và lồng cá, phát triển cùng các đối tác thí điểm.</p>
-              <ul class="line__list">
-                <li>Sonar và camera chụp trong ánh sáng yếu</li>
-                <li>Giữ độ sâu, cáp nối lên mặt nước</li>
-                <li>Cùng phần mềm lập bản đồ với các dòng khác</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#underwater">Xem dòng robot dưới nước</a>
-          </article>
+        <div id="signal">
+          <svg class="gap-diagram" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 372" width="800" height="372" role="img" aria-label="Robot định vị bằng các mốc trên bản đồ trong vùng mất tín hiệu GPS.">
+ <title>Robot định vị bằng các mốc trên bản đồ trong vùng mất tín hiệu GPS.</title>
+ <defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0V14" stroke="#197aff" stroke-width="1.1" opacity=".25"/></pattern>
+  <pattern id="cells" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32V32" fill="none" stroke="#52bdfd" stroke-width="1.2" opacity=".17"/></pattern>
+  <g id="sat" stroke-width="2.5" stroke="#8beaff" stroke-linejoin="round">
+   <path d="M-35 0H35"/><rect x="-40" y="-9" width="26" height="18" rx="2" fill="#1063fa"/><rect x="14" y="-9" width="26" height="18" rx="2" fill="#1063fa"/>
+   <path d="M-31 -9V9M-23 -9V9M31 -9V9M23 -9V9M-40 0H-14M14 0H40" stroke-width="1.3"/>
+   <rect x="-9" y="-12" width="18" height="23" rx="4" fill="#daf9ff"/><path d="M-10 14Q0 24 10 14M0 19V25" fill="none"/>
+   <g stroke="#00d4ff" stroke-width="2" fill="none"><path d="M-8 26Q0 32 8 26M-14 32Q0 41 14 32"/></g>
+  </g>
+  <g id="landmark"><circle r="5.5" stroke="#bbfbff" fill="#1266e8" stroke-width="2.5"/></g>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#1898ff" stop-opacity=".38"/><stop offset="1" stop-color="#188fff" stop-opacity=".04"/></linearGradient>
+ </defs>
+ <rect width="800" height="372" rx="20" fill="#061a33"/><rect width="800" height="372" rx="20" fill="url(#cells)"/>
+ <path d="M240 0H560V316H240Z" fill="#0a3263" opacity=".67"/><path d="M240 0H560V316H240Z" fill="url(#hatch)"/>
+ <path d="M240 0V317M560 0V317" stroke="#40a2ff" stroke-width="1.8" stroke-dasharray="6 5"/>
+ <path d="M56 67L42 291H128Z" fill="url(#fade)"/><path d="M56 74L85 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(56 55) rotate(-12)"/><path d="M178 53L116 291H202Z" fill="url(#fade)"/><path d="M178 60L159 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(178 41) rotate(14)"/><path d="M620 53L595 291H681Z" fill="url(#fade)"/><path d="M620 60L638 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(620 41) rotate(-14)"/><path d="M748 67L667 291H753Z" fill="url(#fade)"/><path d="M748 74L710 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(748 55) rotate(12)"/>
+ <g data-ray-group="" stroke="#52fbbb" stroke-width="2" stroke-dasharray="5 5" opacity=".9"><line x1="400" y1="272" x2="281" y2="90"/><line x1="400" y1="272" x2="304" y2="149"/><line x1="400" y1="272" x2="383" y2="167"/><line x1="400" y1="272" x2="448" y2="131"/><line x1="400" y1="272" x2="466" y2="204"/><line x1="400" y1="272" x2="516" y2="244"/><line x1="400" y1="272" x2="278" y2="250"/></g>
+ <g data-gps-group="" stroke="#25d6ff" stroke-width="3" stroke-dasharray="6 5" style="display:none"><line x1="400" y1="272" x2="56" y2="80"/><line x1="400" y1="272" x2="178" y2="66"/></g>
+ <use xlink:href="#landmark" x="281" y="90"/><use xlink:href="#landmark" x="355" y="82"/><use xlink:href="#landmark" x="475" y="92"/><use xlink:href="#landmark" x="511" y="142"/><use xlink:href="#landmark" x="304" y="149"/><use xlink:href="#landmark" x="383" y="167"/><use xlink:href="#landmark" x="448" y="131"/><use xlink:href="#landmark" x="327" y="207"/><use xlink:href="#landmark" x="466" y="204"/><use xlink:href="#landmark" x="516" y="244"/><use xlink:href="#landmark" x="278" y="250"/>
+ <path d="M16 295C165 286 169 299 240 287S340 270 400 272S512 294 560 295S650 286 784 278" fill="none" stroke="#0f624e" stroke-width="9" opacity=".44"/>
+ <path data-track="" d="M16 295C165 286 169 299 240 287S340 270 400 272S512 294 560 295S650 286 784 278" fill="none" stroke="#00fc97" stroke-linecap="round" stroke-width="4.4" stroke-dasharray="2 10"/>
+ <g data-position="" transform="translate(400 272)">
+  <circle r="28" fill="#00fc97" opacity=".18"/><circle r="19" fill="#003b42" stroke="#00fc97" stroke-width="2"/>
+  <g fill="#e8fff9"><rect x="-13" y="-11" width="7" height="6" rx="2"/><rect x="6" y="-11" width="7" height="6" rx="2"/><rect x="-13" y="5" width="7" height="6" rx="2"/><rect x="6" y="5" width="7" height="6" rx="2"/></g>
+  <rect x="-12" y="-7" width="24" height="14" rx="3" fill="#00fc97"/><circle r="4" fill="#061a33"/>
+ </g>
+ <path d="M0 317H800" stroke="#296194" stroke-width="1.5"/>
+ <g text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#cdf2ff">
+ <text x="120" y="352" fill="#ace9ff">Có GPS</text><text x="400" y="352" fill="#00fc97">Mất tín hiệu GPS</text><text x="680" y="352" fill="#ace9ff">Có GPS</text>
+ </g>
+</svg>
+          <label class="slider" for="position">Di chuyển robot
+            <input type="range" min="0" max="100" value="50" id="position" aria-describedby="localization">
+          </label>
+          <div id="localization" aria-live="polite">Mất tín hiệu GPS. Robot xác định vị trí dựa vào các mốc trên bản đồ.</div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section--mist" aria-labelledby="signal-title">
-      <div class="container split">
-        <div>
-          <h2 id="signal-title">Làm việc ở nơi không có sóng</h2>
-          <div class="prose signal__text">
-            <p>Định vị vệ tinh mất tác dụng dưới tán cây, cạnh kết cấu thép, dưới gầm cầu và dưới nước. Mạng di động mất sóng ở thung lũng và sau bão. Robot của chúng tôi không phụ thuộc vào định vị vệ tinh, cũng không phụ thuộc vào mạng di động.</p>
-            <p>Robot tự lập bản đồ từ những gì camera và LiDAR nhìn thấy, rồi liên tục xác định vị trí của chính mình trên bản đồ đó. Có GPS và RTK thì robot dùng, nhưng không bắt buộc.</p>
-          </div>
-          <ul class="checklist">
-            <li>Lập bản đồ và định vị chạy ngay trên robot, không cần máy chủ đám mây</li>
-            <li>Bạn chọn robot làm gì khi mất liên lạc vô tuyến, đi tiếp hay quay về</li>
-            <li>Phần mềm mã nguồn mở ROS 2 và PX4, để đội của bạn luôn làm chủ hệ thống</li>
-          </ul>
-        </div>
-        <figure class="split__figure">
-          <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Sơ đồ đường đi của robot. Ở nơi nhìn thấy vệ tinh, vị trí lấy từ vệ tinh. Trong vùng gạch chéo, nơi tín hiệu vệ tinh bị che, robot vẫn xác định được vị trí nhờ đo các điểm mốc đã có trên bản đồ.">
-          <figcaption>Vệ tinh phủ sóng vùng trống trải. Trong vùng gạch chéo, robot (màu cam) tự định vị theo các điểm mốc đã lập bản đồ.</figcaption>
+        <figure id="map" hidden>
+          <img src="../assets/t-lyn/navigation.svg" width="650" height="430" alt="Minh họa robot xác định lộ trình trong tòa nhà đã lập bản đồ." loading="lazy">
+          <figcaption><span>Đường đi</span><span>Bề mặt đã lập bản đồ</span></figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="uses-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="uses-title">Robot làm việc ở đâu tại Việt Nam</h2>
-          <p class="lede">Mười công việc nặng nhọc, ở những nơi sóng yếu và khó tiếp cận.</p>
-        </div>
-        <ul class="index">
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Đường dây điện và trạm biến áp</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--ground">Mặt đất</li></ul>
-            </div>
-            <p class="index__body">Bay lặp lại đúng tuyến dọc đường dây truyền tải qua vùng núi, và tuần tra trạm biến áp bằng robot mặt đất.</p>
-            <p class="index__fact">Một công ty truyền tải điện của EVN không thể bay kiểm tra tự động trên khoảng 3% chiều dài đường dây, vì ở đó không có 4G, 5G hay RTK. <span class="source">Theo <a href="https://en.evn.com.vn/d6/news/Set-up-automatic-flight-paths-improve-efficiency-of-management-and-operation-of-power-transmission-grid-66-163-3941.aspx" rel="noopener">EVN, tháng 2/2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Đập và hồ chứa</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--water">Dưới nước, đang phát triển</li></ul>
-            </div>
-            <p class="index__body">Kiểm tra mặt đập từ trên không và cửa lấy nước dưới mặt nước, trước khi thợ lặn phải xuống.</p>
-            <p class="index__fact">Việt Nam có hơn 7.000 hồ chứa thủy lợi, nhưng chỉ 9% đã được kiểm định an toàn. <span class="source">Theo <a href="https://vietnamnet.vn/en/when-dams-fail-to-protect-floods-reveal-cracks-in-vn-water-infrastructure-2466141.html" rel="noopener">VietNamNet, tháng 11/2025</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Cầu, hầm và nhà máy</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--ground">Mặt đất</li></ul>
-            </div>
-            <p class="index__body">Kiểm tra cận cảnh bên dưới mặt cầu, trong đường hầm và nhà xưởng, nơi tín hiệu vệ tinh không tới được.</p>
-            <p class="index__fact">Sau sự cố sập nhịp cầu Phong Châu tháng 9/2024, Thủ tướng chỉ đạo các địa phương rà soát cầu giao thông, hồ đập và đê điều. <span class="source">Theo <a href="https://nhandan.vn/thu-tuong-chi-dao-tap-trung-khac-phuc-su-co-sap-nhip-cau-phong-chau-hau-qua-mua-lu-sat-lo-dat-do-bao-so-3-post829516.html" rel="noopener">Nhân Dân, tháng 9/2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Ứng phó bão lũ</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li></ul>
-            </div>
-            <p class="index__body">Lập bản đồ thiệt hại và tiếp cận những thôn bản bị cô lập khi mất điện và trạm phát sóng ngừng hoạt động.</p>
-            <p class="index__fact">Năm 2025, Việt Nam hứng chịu 21 cơn bão và áp thấp nhiệt đới, nhiều nhất từ trước đến nay. <span class="source">Theo <a href="https://dtinews.dantri.com.vn/print/20260525170233715.htm" rel="noopener">DTiNews, tháng 5/2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Nông nghiệp đồi dốc và vườn cây ăn quả</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--ground">Mặt đất</li></ul>
-            </div>
-            <p class="index__body">Phun thuốc và lập bản đồ vườn cà phê, cây ăn quả trên sườn dốc, và chạy giữa các hàng cây dưới tán.</p>
-            <p class="index__fact">Ở Điện Biên, phun thuốc thủ công cho một hecta đất dốc mất tới ba ngày công. <span class="source">Theo <a href="https://fpt.com/en/news/fpt-and-ien-bien-province-pioneer-low-altitude-economy-development-with-uavs" rel="noopener">FPT, tháng 4/2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Lồng cá và nuôi biển</h3>
-              <ul class="tags"><li class="tag tag--water">Dưới nước, đang phát triển</li><li class="tag tag--air">Trên không</li></ul>
-            </div>
-            <p class="index__body">Kiểm tra lưới, dây neo và đàn cá mà không cần đội thợ lặn, trước và sau mỗi cơn bão.</p>
-            <p class="index__fact">Bão Yagi đã phá hủy hoặc cuốn trôi 3.269 lồng cá ở Quảng Ninh và Hải Phòng. <span class="source">Theo <a href="https://dtinews.dantri.com.vn/print/20240916195103653.htm" rel="noopener">DTiNews, tháng 9/2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Vận chuyển vùng núi</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li></ul>
-            </div>
-            <p class="index__body">Bổ sung khả năng bám tuyến và hạ cánh chính xác cho drone chở hàng phục vụ vùng cao.</p>
-            <p class="index__fact">Drone của Bưu điện Việt Nam chở cà phê và mắc ca từ Mường Ảng, Điện Biên, 50 kg mỗi chuyến. <span class="source">Theo <a href="https://vietnamnet.vn/en/drones-help-transport-agricultural-produce-from-vietnam-s-mountainous-areas-2579797.html" rel="noopener">VietNamNet, tháng 11/2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Tuần tra an ninh</h3>
-              <ul class="tags"><li class="tag tag--ground">Mặt đất</li><li class="tag tag--air">Trên không</li></ul>
-            </div>
-            <p class="index__body">Tuần tra ban đêm theo lộ trình cố định tại khu công nghiệp, cảng, nhà kho và trang trại điện mặt trời.</p>
-            <p class="index__fact">Từ đầu năm đến đầu tháng 8/2026, Điện lực TP Cần Thơ ghi nhận 148 vụ mất cắp vật tư, thiết bị điện, thiệt hại hơn 1,5 tỷ đồng. <span class="source">Theo <a href="https://tuoitre.vn/hang-tram-vu-trom-cap-cap-dien-gay-thiet-hai-tien-ti-o-can-tho-100260805132621678.htm" rel="noopener">Tuổi Trẻ, tháng 8/2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Quốc phòng, khi GPS bị gây nhiễu</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--ground">Mặt đất</li></ul>
-            </div>
-            <p class="index__body">Robot lập bản đồ, kiểm tra và huấn luyện vẫn làm việc khi tín hiệu vệ tinh bị gây nhiễu.</p>
-            <p class="index__fact">Việt Nam đồng bảo trợ tài liệu ICAO năm 2024 cảnh báo Đông Nam Á đặc biệt dễ bị ảnh hưởng bởi nhiễu tín hiệu GNSS. <span class="source">Theo <a href="https://www.icao.int/sites/default/files/Meetings/2024/AN-CONF-14/WP/wp_118_en.pdf" rel="noopener">ICAO, tháng 6/2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Nghiên cứu và giảng dạy</h3>
-              <ul class="tags"><li class="tag tag--air">Trên không</li><li class="tag tag--ground">Mặt đất</li></ul>
-            </div>
-            <p class="index__body">Robot mở, có tài liệu hướng dẫn, cho phòng thí nghiệm đại học, kèm phần mềm ROS 2 và môi trường mô phỏng.</p>
-            <p class="index__fact">ĐHQGHN đã mở khu bay thử nghiệm UAV cho nhà khoa học và sinh viên tại Hòa Lạc vào tháng 10/2026. <span class="source">Theo <a href="https://cafef.vn/ha-noi-co-khu-thu-nghiem-uav-cho-nha-khoa-hoc-sinh-vien-188261026101653138.chn" rel="noopener">CafeF, tháng 10/2026</a></span></p>
-          </li>
-        </ul>
-        <p class="more"><a class="text-link" href="applications.html">Xem chi tiết mười ứng dụng</a></p>
+    </div>
+  </section>
+  <section class="wrap section split jobs" id="applications">
+    <div>
+      <div class="eyebrow">Ứng dụng</div>
+      <h2>Ứng dụng tại Việt Nam</h2>
+      <p>Từ vườn cây trên đồi đến lồng cá ngoài khơi, địa hình quyết định loại robot và cảm biến phù hợp với từng công việc.</p>
+      <a class="text-link" href="applications.html">Xem tất cả ứng dụng</a>
+    </div>
+    <div class="job-list">
+      <details name="work" open><summary><svg viewBox="0 0 24 24" class="i i-tower" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 22 7-20 7 20M5 7h14M3 12h18M8 13l10 7M16 13 6 20M3 12v3M21 12v3"/></svg><span>Đường dây và trạm biến áp</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Drone bay dọc đường dây trên đồi. Robot mặt đất kiểm tra thiết bị bên trong trạm biến áp.</p><a class="text-link" href="applications.html#power-line">Xem thêm</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-tree" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8m0 2-3-3m3 2 3-3M8 17a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9M6 22h12"/></svg><span>Nông trại và vườn cây trên đồi</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Lập bản đồ sườn đồi từ trên cao, sau đó cho robot đi giữa các hàng cây nơi tán lá có thể che tín hiệu vệ tinh.</p><a class="text-link" href="applications.html#orchard">Xem thêm</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-water" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8q3 3 6.5 0t7 0 6.5 0M2 13q3 3 6.5 0t7 0 6.5 0M2 18q3 3 6.5 0t7 0 6.5 0"/></svg><span>Lồng cá và trang trại trên biển</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Dự án thử nghiệm robot dưới nước tập trung vào kiểm tra lưới và dây neo chìm. Chúng tôi đang tìm trang trại cùng thử nghiệm.</p><a class="text-link" href="applications.html#fish-cage">Xem thêm</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-lab" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M10 3v7L3 20q0 1 1 1h16q1 0 1-1l-7-10V3M7 15h10"/></svg><span>Nghiên cứu và giảng dạy</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Sinh viên có thể thử mã dẫn đường trong mô phỏng rồi chạy trên robot ROS 2 tại phòng thí nghiệm.</p><a class="text-link" href="applications.html#research">Xem thêm</a></div></details>
+    </div>
+  </section>
+  <section id="about" class="about">
+    <div class="wrap section split">
+      <div>
+        <div class="eyebrow">Về T-Lyn</div>
+        <h2>Từ PAIRS Lab đến thực địa</h2>
+        <p>T-Lyn Robotics là doanh nghiệp spin-off từ <a href="https://pairs-lab.github.io/">PAIRS Lab</a>, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Chúng tôi đưa các kết quả nghiên cứu về lập bản đồ và định vị vào robot chế tạo theo yêu cầu.</p>
+        <div class="inline"><a class="text-link" href="about.html">Về đội ngũ</a><a class="text-link" href="technology.html#research">Bài báo và mã nguồn</a></div>
       </div>
-    </section>
-
-    <section class="section section--ink" aria-labelledby="builder-title">
-      <div class="container band">
-        <div class="band__text">
-          <h2 id="builder-title">Cấu hình robot cho hiện trường của bạn</h2>
-          <p class="lede">Chọn nền tảng, cảm biến, máy tính, thiết bị vô tuyến và nguồn điện. Công cụ cấu hình robot kiểm tra các bộ phận có tương thích với nhau không, rồi tạo bảng cấu hình để bạn gửi cho chúng tôi.</p>
-        </div>
-        <a class="btn btn--primary" href="builder.html">Mở công cụ cấu hình robot</a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="research-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="research-title">Nghiên cứu từ PAIRS Lab</h2>
-          <p class="lede">Phần mềm dẫn đường phát triển từ các công trình đã công bố của PAIRS Lab, Trường Đại học Công nghệ, ĐHQGHN. Bài báo và mã nguồn đều công khai.</p>
-        </div>
-        <ul class="pubs">
-          <li class="pub">
-            <p class="pub__venue">IEEE RA-L 2026</p>
-            <div>
-              <p class="pub__title">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</p>
-              <p class="pub__note">Ghép đúng vật thể robot nhìn thấy với vật thể tương ứng trên bản đồ, kể cả khi nhiều vật trông giống nhau.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/lra.2026.3726389" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2606.04618" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/BPDA-SLAM" rel="noopener">Mã nguồn</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">ECMR 2025</p>
-            <div>
-              <p class="pub__title">IRAF-SLAM: An Illumination-Robust and Adaptive Feature-Culling Front-End for Visual SLAM in Challenging Environments</p>
-              <p class="pub__note">Giúp việc bám vết bằng camera luôn ổn định khi ánh sáng thay đổi đột ngột.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/ecmr65884.2025.11163050" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2507.07752" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/IRAF-SLAM" rel="noopener">Mã nguồn</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">IEEE/SICE SII 2024</p>
-            <div>
-              <p class="pub__title">S3M: Semantic Segmentation Sparse Mapping for UAVs with RGB-D Camera</p>
-              <p class="pub__note">Lập bản đồ 3D gọn nhẹ, có gắn nhãn vật thể, ngay trên drone.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/sii58957.2024.10417379" rel="noopener">Bài báo</a><a href="https://arxiv.org/abs/2401.08134" rel="noopener">arXiv</a><a href="https://github.com/thanhnguyencanh/S3M_SLAM" rel="noopener">Mã nguồn</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">ICSSE 2024</p>
-            <div>
-              <p class="pub__title">Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques</p>
-              <p class="pub__note">Làm rõ ảnh dưới nước tối và nhiễu để ước lượng độ sâu chính xác hơn.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">Bài báo</a></p>
-            </div>
-          </li>
-        </ul>
-        <p class="more"><a class="text-link" href="technology.html">Công nghệ hoạt động thế nào</a></p>
-      </div>
-    </section>
-
-    <section class="section section--mist" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="process-title">Quy trình một dự án</h2>
-        </div>
-        <ol class="steps">
-          <li><h3>Cho chúng tôi biết công việc</h3><p>Robot làm việc ở đâu, cần quan sát hay chở gì, và trong bao lâu.</p></li>
-          <li><h3>Thống nhất cấu hình</h3><p>Kỹ sư xem bảng cấu hình của bạn và đề xuất linh kiện cùng phương án thử nghiệm.</p></li>
-          <li><h3>Lắp ráp và thử nghiệm trong phòng thí nghiệm</h3><p>Chúng tôi lắp robot, hiệu chỉnh cảm biến và kiểm tra từng chức năng trong phòng thí nghiệm.</p></li>
-          <li><h3>Thử tại hiện trường</h3><p>Chúng tôi chạy các nhiệm vụ thử cùng đội của bạn, ngay tại nơi robot sẽ làm việc.</p></li>
-          <li><h3>Bàn giao và hỗ trợ</h3><p>Đào tạo, tài liệu và sửa chữa, bằng tiếng Việt hoặc tiếng Anh.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="contact-title">Trao đổi với kỹ sư</h2>
-          <p class="lede">Hãy cho chúng tôi biết về địa điểm và công việc. Chúng tôi trả lời bằng tiếng Việt hoặc tiếng Anh.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-item"><p class="contact-item__label">Email</p><a class="contact-item__value" href="mailto:hello@example.com">hello@example.com</a></div>
-          <div class="contact-item"><p class="contact-item__label">Điện thoại</p><a class="contact-item__value" href="tel:+84000000000">+84 000 000 000</a></div>
-          <div class="contact-item"><p class="contact-item__label">Zalo</p><a class="contact-item__value" href="https://zalo.me/0383737713" rel="noopener">Nhắn tin qua Zalo</a></div>
-          <div class="contact-item"><p class="contact-item__label">Văn phòng</p><p class="contact-item__value">Hà Nội, Việt Nam</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__about">
-          <a class="brand" href="index.html">
-            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
-            <span class="brand__name">Baylan</span>
-          </a>
-          <p>Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Robot bay, robot mặt đất và robot dưới nước tự định vị, không cần GPS.</p>
-        </div>
-        <div>
-          <p class="site-footer__head">Robot</p>
-          <ul class="site-footer__list">
-            <li><a href="platforms.html">Nền tảng</a></li>
-            <li><a href="applications.html">Ứng dụng</a></li>
-            <li><a href="technology.html">Công nghệ</a></li>
-            <li><a href="builder.html">Công cụ cấu hình robot</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Công ty</p>
-          <ul class="site-footer__list">
-            <li><a href="about.html">Giới thiệu</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
-            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Liên hệ</p>
-          <ul class="site-footer__list">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
-            <li><a href="https://zalo.me/0383737713" rel="noopener">Zalo</a></li>
-            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="site-footer__base">
-        <p>© <span data-year>2026</span> Baylan. Không dùng cookie, không theo dõi. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của bạn.</p>
-        <nav class="lang-switch" aria-label="Ngôn ngữ">
-          <a href="../en/index.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
-          <a href="index.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
-        </nav>
+      <div class="process"><h3>Làm việc cùng kỹ sư T-Lyn</h3>
+        <ol><li>Mô tả địa điểm, tải trọng và thời gian vận hành.</li><li>Thống nhất cấu hình và kế hoạch thử với kỹ sư.</li><li>Chúng tôi lắp ráp, hiệu chuẩn và kiểm tra tại phòng thí nghiệm.</li><li>Cùng chạy thử tại địa điểm làm việc.</li><li>Nhận tài liệu, đào tạo và hỗ trợ sửa chữa.</li></ol>
       </div>
     </div>
-  </footer>
+  </section>
+  <section id="contact" class="section contact">
+    <h2>Trao đổi với kỹ sư</h2>
+    <p>Hãy cho biết địa điểm và công việc bạn muốn robot thực hiện. Chúng tôi hỗ trợ bằng tiếng Việt và tiếng Anh.</p>
+    <div class="actions"><a class="btn primary" href="https://zalo.me/0383737713"><svg viewBox="0 0 24 24" class="i i-talk" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a9.2 9.2 0 1 1 4 4l-5 1z"/><path d="M8 10h8M8 14h5"/></svg>Nhắn qua Zalo</a><a class="btn secondary" href="builder.html"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Cấu hình robot</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics-dark.svg" alt="T-Lyn Robotics" width="358" height="64"></a><p><svg viewBox="0 0 24 24" class="i i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Hà Nội, Việt Nam</p></div>
+      <div><strong>Nền tảng</strong><a href="platforms.html#aerial">Robot bay</a><a href="platforms.html#ground">Robot mặt đất</a><a href="platforms.html#underwater">Robot dưới nước</a><a href="builder.html">Cấu hình robot</a></div>
+      <div><strong>T-Lyn Robotics</strong><a href="applications.html">Ứng dụng</a><a href="technology.html">Công nghệ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a></div>
+      <div><strong>Nghiên cứu</strong><a href="https://pairs-lab.github.io/">PAIRS Lab</a><a href="technology.html#research">Bài báo và mã nguồn</a></div>
+    </div>
+    <div class="foot-bottom"><p>© <span data-year>2026</span> T-Lyn Robotics. Không dùng cookie, không theo dõi.</p><div><a lang="en" hreflang="en" data-lang="en" href="../en/index.html">English</a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/index.html" aria-current="page">Tiếng Việt <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a></div></div>
+  </div>
+</footer>
+<dialog id="aerial-info" aria-labelledby="aerial-title">
+ <div class="panel"><button aria-label="Đóng" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability aerial">Chế tạo theo yêu cầu</span><h2 id="aerial-title">Robot bay</h2><p>Lập bản đồ địa hình và kiểm tra đường dây điện bằng drone bốn cánh phù hợp với tải trọng của bạn.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Camera chiều sâu và LiDAR 3D</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Máy tính NVIDIA Jetson trên drone</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Điều khiển bay PX4 tích hợp ROS 2</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="builder.html#d=aerial"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Cấu hình robot này</a><a class="text-link" href="platforms.html#aerial">Xem cả dòng robot</a></div></div></dialog><dialog id="ground-info" aria-labelledby="ground-title">
+ <div class="panel"><button aria-label="Đóng" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability ground">Chế tạo theo yêu cầu</span><h2 id="ground-title">Robot mặt đất</h2><p>Di chuyển giữa các hàng cây, dọc lối đi trong kho hàng và tuần tra trạm biến áp.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>LiDAR, camera và cảm biến hành trình bánh xe</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Khung xe bánh lốp cho trong nhà hoặc ngoài trời</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Hệ dẫn đường ROS 2 cho phép tùy chỉnh mã nguồn</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="builder.html#d=ground"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Cấu hình robot này</a><a class="text-link" href="platforms.html#ground">Xem cả dòng robot</a></div></div></dialog><dialog id="underwater-info" aria-labelledby="underwater-title">
+ <div class="panel"><button aria-label="Đóng" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability underwater">Đang phát triển</span><h2 id="underwater-title">Robot dưới nước</h2><p>Chúng tôi đang phát triển robot có dây để kiểm tra lồng cá, đập và hồ chứa.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Sonar và camera thiếu sáng</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Giữ độ sâu và kết nối có dây lên mặt nước</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Lập bản đồ tại chỗ để kiểm tra dưới nước</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="#contact">Trao đổi về thử nghiệm</a><a class="text-link" href="platforms.html#underwater">Xem cả dòng robot</a></div></div></dialog>
+<dialog id="compare" aria-labelledby="compare-title"><div class="panel">
+ <button aria-label="Đóng" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <h2 id="compare-title">So sánh nền tảng</h2>
+ <div class="comparison"><div><div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Robot bay</h3><span class="availability aerial">Chế tạo theo yêu cầu</span><dl><dt>Môi trường</dt><dd>Phòng thí nghiệm, đường dây điện và đồi núi</dd><dt>Cảm biến</dt><dd>Camera chiều sâu và LiDAR 3D</dd><dt>Phần cứng</dt><dd>Máy tính NVIDIA Jetson trên drone</dd></dl><button class="text-link" data-open="aerial-info">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div><div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Robot mặt đất</h3><span class="availability ground">Chế tạo theo yêu cầu</span><dl><dt>Môi trường</dt><dd>Vườn cây, kho hàng và trạm biến áp</dd><dt>Cảm biến</dt><dd>LiDAR, camera và cảm biến hành trình bánh xe</dd><dt>Phần cứng</dt><dd>Khung xe bánh lốp cho trong nhà hoặc ngoài trời</dd></dl><button class="text-link" data-open="ground-info">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div><div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Robot dưới nước</h3><span class="availability underwater">Đang phát triển</span><dl><dt>Môi trường</dt><dd>Trại nuôi cá, đập và hồ chứa</dd><dt>Cảm biến</dt><dd>Sonar và camera thiếu sáng</dd><dt>Phần cứng</dt><dd>Giữ độ sâu và kết nối có dây lên mặt nước</dd></dl><button class="text-link" data-open="underwater-info">Xem chi tiết<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+</div></dialog>
 </body>
 </html>

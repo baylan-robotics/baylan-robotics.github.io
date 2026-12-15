@@ -303,7 +303,13 @@ function optionEl(name, type, o, info) {
     }),
     h('label', { class: 'b-opt__label', for: id }, h('span', {}, txt(o.name)), info.tag ? [' ', info.tag] : null),
     details.length ? h('div', { class: 'b-opt__body', id: id + '-d' }, details) : null,
-    sourcesEl(info.src));
+    sourcesEl(info.src),
+    o.credit ? creditEl(o.credit) : null);
+}
+
+/* Credit for a part photo: the maker's own product image, linked to the page it came from. */
+function creditEl(c) {
+  return h('p', { class: 'b-credit' }, h('a', { href: c.src, rel: 'noopener' }, tr('imageFrom', { by: c.by })));
 }
 
 function factsEl(facts) {

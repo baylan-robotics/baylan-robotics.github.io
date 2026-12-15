@@ -333,7 +333,7 @@ test('en and vi summary text has no undefined, null, NaN, placeholders or colons
       assert.match(txt, lang === 'vi' ? /Thời gian bay, thời gian hoạt động và giá/ : /Flight time, runtime and price depend on the final build/);
     }
   }
-  assert.match(core.summaryText(core.defaultState('aerial'), 'en', '  '), /^Robot build from the Baylan website/);
+  assert.match(core.summaryText(core.defaultState('aerial'), 'en', '  '), /^Robot build from the T-Lyn Robotics website/);
 });
 
 test('mailto keeps the body near the 1,800 character cap', () => {
@@ -419,11 +419,13 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
     assert.match(html, new RegExp('<html lang="' + lang + '">'));
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, lang + ' one h1');
     assert.match(html, new RegExp('hreflang="' + other + '" href="https://baylan-robotics\\.github\\.io/' + other + '/builder\\.html"'));
-    assert.match(html, new RegExp('<a href="builder.html" data-lang="' + lang + '"[^>]*aria-current="true"'));
-    assert.doesNotMatch(html, /class="site-nav__link"[^>]*aria-current/);
+    assert.match(html, new RegExp('<a lang="' + lang + '" hreflang="' + lang + '" data-lang="' + lang + '" href="\\.\\./' + lang + '/builder\\.html" aria-current="page"'));
+    const navStart = html.indexOf('<nav class="site-nav"');
+    assert.ok(navStart > 0, lang + ' main nav');
+    assert.doesNotMatch(html.slice(navStart, html.indexOf('</nav>', navStart)), /aria-current|is-current/, lang + ' no main nav item is current');
     assert.match(html, /<noscript>[\s\S]*href="contact.html"[\s\S]*<\/noscript>/);
     assert.match(html, /<script type="module" src="..\/assets\/js\/builder-ui.mjs"><\/script>/);
-    assert.match(html, /hello@example.com/);
+    assert.match(html, /class="btn dark desktop-contact" href="contact.html"/, lang + ' header contact link');
     assert.doesNotMatch(html, /no permit needed|không cần giấy phép/i);
     const body = html.slice(html.indexOf('<body>'));
     const text = body.replace(/<[^>]+>/g, ' ');

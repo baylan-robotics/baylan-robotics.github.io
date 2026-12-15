@@ -3,58 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Technology | Baylan</title>
+  <title>Technology | T-Lyn Robotics</title>
   <meta name="description" content="How our robots build a map as they move and keep track of their position without GPS. The sensors, the open software we build on and the PAIRS Lab research behind it.">
   <link rel="canonical" href="https://baylan-robotics.github.io/en/technology.html">
   <link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/technology.html">
   <link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/technology.html">
   <link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Baylan">
-  <meta property="og:title" content="How our robots navigate without GPS | Baylan">
+  <meta property="og:site_name" content="T-Lyn Robotics">
+  <meta property="og:title" content="How our robots navigate without GPS | T-Lyn Robotics">
   <meta property="og:description" content="Onboard mapping and localization from PAIRS Lab research, on ROS 2, PX4 and the MRS UAV System.">
-  <meta property="og:image" content="https://baylan-robotics.github.io/assets/img/og-image.png">
+  <meta property="og:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
-  <meta name="theme-color" content="#0A2342">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/t-lyn/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/t-lyn/mark.png">
   <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script src="../assets/js/site.js" defer></script>
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container site-header__bar">
-      <a class="brand" href="index.html">
-        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
-        <span class="brand__name">Baylan</span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
-          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
-          <li><a class="site-nav__link" href="technology.html" aria-current="page">Technology</a></li>
-          <li><a class="site-nav__link" href="about.html">About</a></li>
-          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
-          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
-        </ul>
-      </nav>
-      <div class="header-tools">
-        <nav class="lang-switch" aria-label="Language">
-          <a href="technology.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
-          <a href="../vi/technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
-        </nav>
-        <a class="btn btn--primary" href="builder.html">Build a robot</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-          <span class="menu-toggle__icon" aria-hidden="true"></span>
-          <span class="menu-toggle__label">Menu</span>
-        </button>
+  <header class="site-top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics.svg" alt="T-Lyn Robotics" width="358" height="64"></a>
+    <nav class="site-nav" id="navigation" aria-label="Main navigation">
+      <div class="drop">
+        <button class="nav-toggle" data-menu="platform-menu" aria-controls="platform-menu" aria-expanded="false">Platforms<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu platforms-menu" id="platform-menu" hidden>
+         <a href="platforms.html#aerial" data-open="aerial-info"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Aerial drones</span></a><a href="platforms.html#ground" data-open="ground-info"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Ground robots</span></a><a href="platforms.html#underwater" data-open="underwater-info"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Underwater robots</span></a>
+         <a class="menu-end" href="platforms.html">All platforms</a>
+        </div>
       </div>
+      <a href="applications.html">Applications</a><a href="technology.html" aria-current="page">Technology</a><a href="about.html">About</a>
+      <a class="mobile-contact" href="contact.html">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <div class="drop">
+        <button class="nav-toggle language" data-menu="language-menu" aria-expanded="false" aria-controls="language-menu" aria-label="Language, English"><svg viewBox="0 0 24 24" class="i i-globe" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>EN<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu language-menu" id="language-menu" hidden><a lang="en" hreflang="en" data-lang="en" href="../en/technology.html" aria-current="page">English <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/technology.html">Tiếng Việt</a></div>
+      </div>
+      <a class="btn dark desktop-contact" href="contact.html">Get in touch</a>
+      <button class="nav-toggle hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" class="i i-menu" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-  </header>
+  </div>
+</header>
 
   <main id="main">
     <section class="page-head page-head--mist" aria-labelledby="page-title">
@@ -92,8 +91,8 @@
             <p>That matters under tree canopy, beside steel towers and bridges, indoors, after a storm takes down the mobile network, and below the waterline, where no satellite signal reaches at all. It also matters where satellite signals are jammed.</p>
           </div>
           <figure class="split__figure">
-            <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Diagram of a robot path. Where satellites are in view, position comes from satellites. In the shaded zone, where they are blocked, the robot tracks its position by measuring landmarks it has mapped.">
-            <figcaption>Satellites cover the open ground. In the shaded zone the robot (orange) localizes against landmarks it has mapped.</figcaption>
+            <img src="../assets/t-lyn/signal-gap-en.svg" width="800" height="372" alt="Diagram of a robot path. Where satellites are in view, position comes from satellites. In the shaded zone, where they are blocked, the robot tracks its position by measuring landmarks it has mapped.">
+            <figcaption>Satellites cover the open ground. In the shaded zone the robot (green) localizes against landmarks it has mapped.</figcaption>
           </figure>
         </div>
       </div>
@@ -229,51 +228,16 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__about">
-          <a class="brand" href="index.html">
-            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
-            <span class="brand__name">Baylan</span>
-          </a>
-          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
-        </div>
-        <div>
-          <p class="site-footer__head">Robots</p>
-          <ul class="site-footer__list">
-            <li><a href="platforms.html">Platforms</a></li>
-            <li><a href="applications.html">Applications</a></li>
-            <li><a href="technology.html">Technology</a></li>
-            <li><a href="builder.html">Robot builder</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Company</p>
-          <ul class="site-footer__list">
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Contact</p>
-          <ul class="site-footer__list">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
-            <li><a href="https://zalo.me/0383737713" rel="noopener">Zalo</a></li>
-            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="site-footer__base">
-        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="technology.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
-          <a href="../vi/technology.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
-        </nav>
-      </div>
+  <footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics-dark.svg" alt="T-Lyn Robotics" width="358" height="64"></a><p><svg viewBox="0 0 24 24" class="i i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Hanoi, Vietnam</p></div>
+      <div><strong>Platforms</strong><a href="platforms.html#aerial">Aerial drones</a><a href="platforms.html#ground">Ground robots</a><a href="platforms.html#underwater">Underwater robots</a><a href="builder.html">Build a robot</a></div>
+      <div><strong>T-Lyn Robotics</strong><a href="applications.html">Applications</a><a href="technology.html">Technology</a><a href="about.html">About</a><a href="contact.html">Get in touch</a></div>
+      <div><strong>Research</strong><a href="https://pairs-lab.github.io/">PAIRS Lab</a><a href="technology.html#research">Papers and code</a></div>
     </div>
-  </footer>
+    <div class="foot-bottom"><p>© <span data-year>2026</span> T-Lyn Robotics. No cookies and no trackers.</p><div><a lang="en" hreflang="en" data-lang="en" href="../en/technology.html" aria-current="page">English <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/technology.html">Tiếng Việt</a></div></div>
+  </div>
+</footer>
 </body>
 </html>

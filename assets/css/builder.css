@@ -91,7 +91,7 @@
   border-radius: 999px;
 }
 .b-rail__btn--warn .b-rail__flag { background: var(--ink); color: var(--paper); }
-.b-rail__btn--block .b-rail__flag { background: var(--signal); color: var(--ink); }
+.b-rail__btn--block .b-rail__flag { background: var(--alert); color: var(--ink); }
 /* Review and send closes the list as an outline pill, so it does not compete with Next */
 .b-rail__btn--send {
   display: flex;
@@ -239,7 +239,7 @@
 }
 .b-type--ground .b-type__art { background-color: var(--ground); }
 .b-type--water .b-type__art { background-color: var(--water); }
-.b-type__art svg { width: 72%; height: auto; aspect-ratio: 120 / 56; }
+.b-type__art .product-image { display: block; width: 56%; }
 .b-type__input {
   grid-column: 1;
   width: 1.125rem;
@@ -280,17 +280,24 @@
   accent-color: var(--ink);
   cursor: pointer;
 }
-/* A part photo, when the catalog gives one, sits on top of the card */
-.b-opt > .b-opt__img {
-  grid-column: 1 / -1;
-  grid-row: 1;
+/* A part photo, when the catalog gives one, is a thumbnail beside the name at every width, so cards
+   with and without a photo keep one shape. Photos are cut to 4:3 on white offline, and multiply blends
+   the white into the card colour. */
+.b-opt--img { grid-template-columns: 1.25rem minmax(0, 1fr) 5rem; }
+.b-opt--img > .b-opt__img {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: var(--mist);
-  border-radius: var(--b-r-sm);
+  mix-blend-mode: multiply;
 }
-.b-opt--img > .b-opt__input { grid-row: 2; }
+.b-opt--img > .b-opt__body, .b-opt--img > .b-src, .b-opt--img > .b-credit { grid-column: 2 / -1; }
+.b-credit { font-size: var(--fs-xs); line-height: 1.45; color: var(--slate); }
+.b-credit a { position: relative; z-index: 1; color: var(--slate); }
+.b-credit a:hover { color: var(--ink); }
 .b-opt__label {
   display: flex;
   flex-wrap: wrap;
@@ -384,9 +391,9 @@
   border-left: 3px solid var(--ink);
   border-radius: var(--b-r-sm);
 }
-.b-review__item--block { border-left-color: var(--signal); }
+.b-review__item--block { border-left-color: var(--alert); }
 .b-review__title { font-size: var(--fs-sm); font-weight: 700; line-height: 1.4; }
-.b-review__item--block .b-check__level { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.b-review__item--block .b-check__level { background: var(--alert); border-color: var(--alert); color: var(--ink); }
 .b-review__item--warn .b-check__level { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .b-review__go, .b-partlink {
   padding: 0.2rem 0;
@@ -491,7 +498,7 @@
   border-radius: 999px;
 }
 .b-jump__pill--warn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.b-jump__pill--block { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.b-jump__pill--block { background: var(--alert); border-color: var(--alert); color: var(--ink); }
 .b-jump:hover .b-jump__pill { text-decoration: underline; }
 .b-jump:hover .b-jump__pill:not(.b-jump__pill--warn, .b-jump__pill--block) { border-color: var(--slate); }
 .b-jump:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -520,7 +527,7 @@
 .b-total .b-src { margin-top: 0.3rem; }
 .b-meter { height: 0.5rem; margin-top: 0.7rem; overflow: hidden; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; }
 .b-meter span { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
-.b-meter--over span { background: var(--signal); }
+.b-meter--over span { background: var(--alert); }
 .b-flag {
   display: inline-flex;
   padding: 0.1rem 0.55rem;
@@ -531,7 +538,7 @@
   border: 1px solid var(--ink);
   border-radius: 999px;
 }
-.b-flag--over { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.b-flag--over { background: var(--alert); border-color: var(--alert); color: var(--ink); }
 .b-uncounted { margin-top: 0.6rem; font-size: var(--fs-sm); line-height: 1.45; }
 .b-uncounted__label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--slate); }
 
@@ -546,7 +553,7 @@
   border-radius: var(--b-r-sm);
 }
 .b-stepchecks .b-check { background: var(--mist); }
-.b-check--block { border-left-color: var(--signal); }
+.b-check--block { border-left-color: var(--alert); }
 .b-check--warn { border-left-color: var(--ink); }
 .b-check__title { font-size: var(--fs-sm); font-weight: 700; letter-spacing: -0.017em; line-height: 1.4; text-wrap: wrap; }
 .b-check__level {
@@ -562,7 +569,7 @@
   border: 1px solid var(--rule);
   border-radius: 999px;
 }
-.b-check--block .b-check__level { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.b-check--block .b-check__level { background: var(--alert); border-color: var(--alert); color: var(--ink); }
 .b-check--warn .b-check__level { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .b-check__text { font-size: var(--fs-sm); line-height: 1.5; }
 /* Notes fold to their title. The whole title row is the click target. */
@@ -703,7 +710,7 @@
   .b-types { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .b-type { grid-template-columns: 6rem 1.25rem minmax(0, 1fr); padding: 0.4rem 0.9rem 0.4rem 0.4rem; }
   .b-type__art { grid-column: 1; aspect-ratio: 4 / 3; }
-  .b-type__art svg { width: 82%; }
+  .b-type__art .product-image { width: 74%; }
   .b-type__input { grid-column: 2; margin-left: 0.2rem; }
   .b-type__label { grid-column: 3; }
   .b-jobs { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }

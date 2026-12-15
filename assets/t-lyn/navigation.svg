@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 650 430" width="650" height="430" fill="none">
+  <defs>
+    <pattern id="grid" x="0" y="15" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M25 0V100M50 0V100M75 0V100M0 25H100M0 50H100M0 75H100" stroke="#3688d9" stroke-opacity=".12" stroke-width=".7"/>
+      <path d="M0 1V100H100" stroke="#328fe7" stroke-opacity=".22" stroke-width="1.5"/>
+      <path d="M46 50H54M50 46V54" stroke="#53b1ff" stroke-opacity=".28"/>
+    </pattern>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="337" cy="218" r="274">
+      <stop stop-color="#0bf6ff" stop-opacity=".58"/>
+      <stop offset=".38" stop-color="#0092ff" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#0755ff" stop-opacity=".03"/>
+    </radialGradient>
+    <radialGradient id="signal">
+      <stop stop-color="#00fc97" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#00fc97" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="waypoint">
+      <circle r="6" fill="#072945" stroke="#00fc97" stroke-width="2.8"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0H34V38H0Z" fill="#0b3968" fill-opacity=".45" stroke="#145ca2"/>
+      <path d="M5 5H29V33H5ZM5 5L29 33M29 5L5 33" stroke="#1774cc" stroke-opacity=".58" stroke-width=".9"/>
+    </g>
+    <g id="long">
+      <use xlink:href="#bay"/><use xlink:href="#bay" x="34"/><use xlink:href="#bay" x="68"/><use xlink:href="#bay" x="102"/>
+    </g>
+    <g id="short">
+      <use xlink:href="#bay"/><use xlink:href="#bay" x="34"/><use xlink:href="#bay" x="68"/>
+    </g>
+    <g id="scene">
+      <use xlink:href="#long" transform="translate(85 117)"/>
+      <use xlink:href="#long" transform="translate(135 213)"/>
+      <use xlink:href="#long" transform="translate(90 309)"/>
+      <use xlink:href="#long" transform="translate(304 317)"/>
+      <use xlink:href="#short" transform="translate(354 68) rotate(90)"/>
+      <use xlink:href="#short" transform="translate(454 68) rotate(90)"/>
+      <use xlink:href="#short" transform="translate(559 97) rotate(90)"/>
+      <use xlink:href="#long" transform="translate(423 243)"/>
+      <use xlink:href="#bay" transform="translate(516 308)"/>
+      <use xlink:href="#bay" transform="translate(482 308)"/>
+    </g>
+    <path id="walls" d="M47 115L47 53L265 53L265 80M262 53L361 53L361 36L471 36L471 53L598 53L598 241L614 241L614 373L479 373M425 373L260 373L260 343M260 373L47 373L47 171M474 134L474 53M596 295L580 295L580 325"/>
+    <path id="outline" d="M85 117H221V155H85ZM135 213H271V251H135ZM90 309H226V347H90ZM304 317H440V355H304ZM316 68H354V170H316ZM416 68H454V170H416ZM521 97H559V199H521ZM423 243H559V281H423ZM516 308H550V346H516ZM482 308H516V346H482Z"/>
+    <g id="returns">
+      <use xlink:href="#walls"/>
+      <use xlink:href="#outline"/>
+    </g>
+    <path id="track" d="M94 85H212C243 85 263 101 263 134C263 168 244 184 212 184H139C110 184 91 203 91 232S110 281 139 281H247C284 281 301 258 337 218"/>
+  </defs>
+  <path d="M0 0H650V430H0Z" fill="#071c36"/>
+  <path d="M0 0H650V430H0Z" fill="url(#grid)"/>
+  <g transform="rotate(-5 325 215)">
+    <g stroke="#3abaff" stroke-width=".9" stroke-opacity=".18">
+      <circle cx="337" cy="218" r="76"/>
+      <circle cx="337" cy="218" r="152"/>
+      <circle cx="337" cy="218" r="228"/>
+    </g>
+    <use xlink:href="#scene"/>
+    <use xlink:href="#returns" stroke="#006dff" opacity=".64" stroke-width="6" filter="url(#glow)"/>
+    <use xlink:href="#walls" stroke="#1776fe" stroke-width="6" opacity=".3"/>
+    <use xlink:href="#returns" stroke="#268aff" stroke-width=".9"/>
+    <g stroke-linecap="round">
+      <use xlink:href="#returns" stroke="#288cff" stroke-width="1.9" stroke-dasharray=".1 8 .1 4 .1 13 .1 5 .1 3" transform="translate(-2 3)" opacity=".85"/>
+      <use xlink:href="#returns" stroke="#459cff" stroke-width="1.6" stroke-dasharray=".1 5 .1 11 .1 4 .1 6" transform="translate(3 -2)" opacity=".75"/>
+      <use xlink:href="#outline" stroke="#27bcff" stroke-width="2.4" stroke-dasharray=".01 4"/>
+      <use xlink:href="#walls" stroke="#41d8ff" stroke-width="3" stroke-dasharray=".01 4"/>
+    </g>
+    <path fill="url(#light)" d="M337 218L323.2 170L326.8 170L330.3 170L330.3 170L330.3 170L330.3 170L330.3 170L333.6 170L337 170L340.4 170L342.4 170L342.4 170L342.4 170L342.4 170L343.3 170L343.3 170L343.3 170L343.3 170L343.7 170L344 170L344 170L344 170L344 170L347.2 170L350.8 170L354 170L354 170L401.5 36L401.5 36L403.2 36L418 36L432.8 36L432.8 36L416 68.1L416 68.1L416 69.4L416 91.6L416 109.3L416 110.7L416 110.7L416 110.7L416 110.7L416 116.7L416 116.7L416 116.8L416 116.8L416 120.7L416 120.7L416 120.8L416 120.8L416 122.8L416 122.9L416 123.9L416 136.2L416 146.9L416 156.3L416 164.7L416 166L416 166L416 166.1L416 166.1L416 168L416 168L416 168.1L416 168.1L416 169.5L416 169.6L416 170L416 170L416 170L416 170L420.1 170L425 170L425 170L425.1 170L425.1 170L435.4 170L453.9 170L453.9 170L521 142.6L521 142.6L521 143.7L521 158.2L521 172.1L521 185.6L521 198.7L521 199L521 199L521.3 199L521.3 199L558.5 199L558.5 199L598 195.7L598 195.7L598 208.9L598 227.1L598 239.6L598 239.6L598 239.7L598 239.7L598 241L598 241L606 241.7L606 241.7L605.5 246.2L605.3 248.2L605.3 248.2L558.7 243L558.7 243L478.8 243L437.3 243Z"/>
+    <path stroke="#46eaff" stroke-opacity=".42" stroke-width=".8" d="M337 218L323.2 170M337 218L326.8 170M337 218L330.3 170M337 218L333.6 170M337 218L337 170M337 218L340.4 170M337 218L343.7 170M337 218L347.2 170M337 218L350.8 170M337 218L403.2 36M337 218L418 36M337 218L416 69.4M337 218L416 91.6M337 218L416 109.3M337 218L416 123.9M337 218L416 136.2M337 218L416 146.9M337 218L416 156.3M337 218L416 164.7M337 218L420.1 170M337 218L435.4 170M337 218L521 143.7M337 218L521 158.2M337 218L521 172.1M337 218L521 185.6M337 218L521 198.7M337 218L598 208.9M337 218L598 227.1M337 218L605.5 246.2M337 218L478.8 243M337 218L437.3 243"/>
+    <path stroke="#acffff" stroke-width="3.2" stroke-linecap="round" d="M323.2 170h.01M326.8 170h.01M330.3 170h.01M333.6 170h.01M337 170h.01M340.4 170h.01M343.7 170h.01M347.2 170h.01M350.8 170h.01M403.2 36h.01M418 36h.01M416 69.4h.01M416 91.6h.01M416 109.3h.01M416 123.9h.01M416 136.2h.01M416 146.9h.01M416 156.3h.01M416 164.7h.01M420.1 170h.01M435.4 170h.01M521 143.7h.01M521 158.2h.01M521 172.1h.01M521 185.6h.01M521 198.7h.01M598 208.9h.01M598 227.1h.01M605.5 246.2h.01M478.8 243h.01M437.3 243h.01"/>
+    <use xlink:href="#track" stroke="#00fc97" stroke-width="5" filter="url(#glow)" opacity=".55"/>
+    <use xlink:href="#track" stroke="#00fc97" stroke-width="3.2"/>
+    <use xlink:href="#waypoint" x="94" y="85"/>
+    <circle cx="94" cy="85" r="11" stroke="#00fc97" stroke-opacity=".53"/>
+    <use xlink:href="#waypoint" x="263" y="134"/>
+    <use xlink:href="#waypoint" x="91" y="232"/>
+    <use xlink:href="#waypoint" x="247" y="281"/>
+    <g transform="translate(337 218) rotate(-48)">
+      <circle r="46" fill="url(#signal)"/>
+      <circle r="32" stroke="#00fc97" stroke-opacity=".68"/>
+      <rect x="-17" y="-10" width="34" height="20" rx="5" fill="#072541" stroke="#00fc97" stroke-width="2.4"/>
+      <path d="M-13-12H-7M7-12H13M-13 12H-7M7 12H13" stroke="#00fc97" stroke-width="5" stroke-linecap="round"/>
+      <circle r="5.6" fill="#00fc97"/>
+      <path d="M12-4V4" stroke="#f8ffff" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

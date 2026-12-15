@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baylan</title>
+  <title>T-Lyn Robotics</title>
   <script>
     /* Send the visitor to a language. Saved choice first, then the browser language, else English.
        file:// has no directory index, so local previews go to index.html directly. */
@@ -20,87 +20,49 @@
       location.replace(lang + (location.protocol === "file:" ? "/index.html" : "/") + location.hash);
     })();
   </script>
-  <meta name="description" content="Baylan builds aerial, ground and underwater robots that map and navigate on board, without GPS. A spinoff of PAIRS Lab, VNU University of Engineering and Technology, Hanoi. Baylan chế tạo robot bay, robot mặt đất và robot dưới nước tự lập bản đồ và dẫn đường ngay trên robot, không cần GPS. Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, ĐHQGHN.">
+  <meta name="description" content="T-Lyn Robotics builds aerial, ground and underwater robots that map and navigate on board, without GPS. A spinoff of PAIRS Lab, VNU University of Engineering and Technology, Hanoi. T-Lyn Robotics chế tạo robot bay, robot mặt đất và robot dưới nước tự lập bản đồ và dẫn đường ngay trên robot, không cần GPS. Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, ĐHQGHN.">
   <link rel="canonical" href="https://baylan-robotics.github.io/">
   <link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/index.html">
   <link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/index.html">
   <link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Baylan">
-  <meta property="og:title" content="Baylan">
+  <meta property="og:site_name" content="T-Lyn Robotics">
+  <meta property="og:title" content="T-Lyn Robotics">
   <meta property="og:description" content="Aerial, ground and underwater robots that map and navigate on board. Robot bay, robot mặt đất và robot dưới nước tự lập bản đồ và dẫn đường ngay trên robot.">
-  <meta property="og:image" content="https://baylan-robotics.github.io/assets/img/og-image.png">
+  <meta property="og:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="vi_VN">
-  <meta name="theme-color" content="#0A2342">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/t-lyn/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/t-lyn/mark.png">
+  <link rel="stylesheet" href="assets/css/base.css">
   <style>
+    body { background: var(--light); }
     .chooser {
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
       place-content: center;
       justify-items: center;
-      gap: 2rem;
-      padding: 3rem var(--gutter);
+      gap: 2.5rem;
+      padding: 3rem 1.5rem;
       text-align: center;
     }
-    .chooser__brand {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: clamp(1.5rem, 1rem + 3vw, var(--fs-2xl));
-      overflow-wrap: anywhere;
-      letter-spacing: 0.01em;
-      line-height: 1;
-    }
-    .chooser__brand img { width: 3rem; height: 3rem; }
-    .chooser__path {
-      width: calc(9px * 13);
-      height: 0.5rem;
-      background: radial-gradient(circle, var(--signal) 0 1.7px, transparent 2.2px) 0 50% / 9px 100% repeat-x;
-    }
-    .chooser__langs {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      width: min(100%, 34rem);
-    }
-    .chooser__langs a {
-      display: block;
-      padding: 1.25rem 1.5rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 2px;
-      font-size: var(--fs-xl);
-      font-weight: 760;
-      line-height: 1.2;
-      text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .chooser__langs a:hover { background: var(--ink); color: var(--paper); }
-    @media (max-width: 29.99rem) {
-      .chooser__langs { grid-template-columns: 1fr; }
-    }
+    .chooser h1 { width: min(100%, 300px); }
+    .chooser h1 img { width: 100%; height: auto; }
+    .chooser ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .chooser .btn { min-width: 11rem; }
   </style>
 </head>
 <body>
   <main class="chooser">
-    <h1 class="chooser__brand">
-      <img src="assets/img/mark.svg" alt="" width="48" height="48">
-      <span>Baylan</span>
-    </h1>
-    <div class="chooser__path" aria-hidden="true"></div>
-    <ul class="chooser__langs">
-      <li><a href="en/index.html" hreflang="en">English</a></li>
-      <li><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+    <h1><img src="assets/t-lyn/t-lyn-robotics.svg" alt="T-Lyn Robotics" width="358" height="64"></h1>
+    <ul>
+      <li><a class="btn primary" href="en/index.html" hreflang="en">English</a></li>
+      <li><a class="btn secondary" href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a></li>
     </ul>
   </main>
 </body>

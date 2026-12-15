@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/img/mark.svg" width="64" alt="">
+<img src="assets/t-lyn/mark.svg" width="72" alt="">
 
-# Baylan
+# T-Lyn Robotics
 
 **Robots that find their way without GPS**
 
-Website and robot builder of Baylan, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
+Website and robot builder of T-Lyn Robotics, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
 
 [Live site](https://baylan-robotics.github.io/) &nbsp;|&nbsp; [English site](en/index.html) &nbsp;|&nbsp; [Trang tiếng Việt](vi/index.html) &nbsp;|&nbsp; [Robot builder](en/builder.html) &nbsp;|&nbsp; [PAIRS Lab](https://pairs-lab.github.io/)
 
-<img src=".github/teaser.png" width="100%" alt="Baylan home page with a cross-section of a drone, a ground robot and an underwater robot">
+<img src=".github/teaser.jpg" width="100%" alt="T-Lyn Robotics home page with a drone, a rover and an underwater robot along a Vietnamese coast">
 
 </div>
 
-Baylan builds aerial, ground and underwater robots that map their surroundings and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. This repository holds the company website. It is a static site in English and Vietnamese with no build step, so it runs for free on GitHub Pages or Cloudflare Pages.
+T-Lyn Robotics builds aerial, ground and underwater robots that map their surroundings and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. This repository holds the company website. It is a static site in English and Vietnamese with no build step, so it runs for free on GitHub Pages or Cloudflare Pages.
 
 <details>
 <summary><b>Contents</b></summary>
@@ -45,8 +45,8 @@ Baylan builds aerial, ground and underwater robots that map their surroundings a
 ## Quick start
 
 ```bash
-git clone <your-repo-url> baylan-site
-cd baylan-site
+git clone <your-repo-url> t-lyn-site
+cd t-lyn-site
 python3 -m http.server 8000
 ```
 
@@ -67,7 +67,7 @@ This repository is the organization site of [baylan-robotics](https://github.com
 
 **Cloudflare Pages.** Connect the repository, leave the build command empty and set the output directory to `/`.
 
-**Custom domain (optional).** Point a domain such as `baylan.biz.vn` at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://baylan-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
+**Custom domain (optional).** Point a domain you own at GitHub Pages and add a `CNAME` file with that domain. Then replace `https://baylan-robotics.github.io/` in the page heads and in `SITE_URL` in `tools/check-site.mjs`.
 
 ## Robot builder
 
@@ -86,7 +86,7 @@ Each check is a must-fix, a warning or a note, and cites its source. The build i
 - Each page exists as `en/<page>.html` and `vi/<page>.html` with the same name. Change both, then run the checks. A new page also needs a canonical link and an entry in `sitemap.xml`.
 - Facts carry a source line with the outlet and month. Keep it when you edit a fact.
 - Replace the contact placeholders before launch (`hello@example.com`, `+84 000 000 000` and the Facebook link). `node tools/check-site.mjs --final` lists every one.
-- Colours, type and spacing are tokens at the top of `assets/css/site.css`.
+- Colours, type and spacing are tokens at the top of `assets/css/base.css` (all pages) and `assets/css/site.css` (inner pages).
 
 ## Checks
 
@@ -104,9 +104,10 @@ GitHub Actions runs the first two on every push to `main` (`.github/workflows/si
 index.html            language chooser (saved choice first, then browser language)
 404.html              bilingual not-found page
 en/  vi/              the pages, same file names in each language
-assets/css/           site.css, builder.css
-assets/js/            site.js and the builder modules
-assets/img/           hero cross-section, figures, logo, icons, share image
+assets/css/           base.css (header, footer, buttons), home.css, site.css, builder.css
+assets/js/            site.js, home.js and the builder modules
+assets/t-lyn/         logo, home images and share images
+assets/img/parts/     builder part photos, the makers' own product images
 assets/fonts/         Manrope (SIL Open Font License)
 tests/                builder unit tests
 tools/                site checker
@@ -118,7 +119,7 @@ tools/                site checker
 - [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, for the navigation research behind the company.
 - Drones fly with the [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) by the Multi-robot Systems Group, Czech Technical University in Prague (BSD 3-Clause), together with [PX4](https://px4.io/) and [ROS 2](https://www.ros.org/).
 - [Manrope](https://github.com/googlefonts/manrope) by The Manrope Project Authors, under the SIL Open Font License 1.1.
-- Part figures in the builder come from maker pages, linked next to each value.
+- Part photos in the builder are the makers' own product images, credited and linked on each card. Maker figures are linked next to each value.
 
 ## Contact
 

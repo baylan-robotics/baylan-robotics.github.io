@@ -1,390 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baylan | Robots that find their way without GPS</title>
-  <meta name="description" content="Baylan builds aerial, ground and underwater robots that map and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. A spinoff of PAIRS Lab, VNU University of Engineering and Technology.">
-  <link rel="canonical" href="https://baylan-robotics.github.io/en/index.html">
-  <link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/index.html">
-  <link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/index.html">
-  <link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Baylan">
-  <meta property="og:title" content="Baylan | Robots that find their way without GPS">
-  <meta property="og:description" content="Aerial, ground and underwater robots that map and navigate on board. A spinoff of PAIRS Lab, VNU University of Engineering and Technology, Hanoi.">
-  <meta property="og:image" content="https://baylan-robotics.github.io/assets/img/og-image.png">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="vi_VN">
-  <meta name="theme-color" content="#0A2342">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script src="../assets/js/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-Lyn Robotics | Drones and robots that navigate without GPS</title>
+<meta name="description" content="Explore T-Lyn Robotics drones, ground robots and underwater projects in Vietnam. Compare sensors, learn how onboard mapping works and configure a robot.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://baylan-robotics.github.io/en/index.html">
+<link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/index.html">
+<link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/index.html">
+<link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
+<link rel="icon" type="image/svg+xml" href="../assets/t-lyn/mark.svg">
+<link rel="apple-touch-icon" href="../assets/t-lyn/mark.png">
+<meta property="og:title" content="T-Lyn Robotics | Drones and robots that navigate without GPS">
+<meta property="og:description" content="Explore T-Lyn Robotics drones, ground robots and underwater projects in Vietnam. Compare sensors, learn how onboard mapping works and configure a robot.">
+<meta property="og:url" content="https://baylan-robotics.github.io/en/index.html">
+<meta property="og:site_name" content="T-Lyn Robotics">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-en.jpg">
+<meta property="og:image:alt" content="A blue and neon-green drone flies over hillside power lines, a rover follows an orchard path, and a tethered underwater robot inspects a fish farm in a Vietnamese bay.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-en.jpg">
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/home.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://baylan-robotics.github.io/#organization","name":"T-Lyn Robotics","alternateName":"T-Lyn","url":"https://baylan-robotics.github.io/","logo":"https://baylan-robotics.github.io/assets/t-lyn/mark.png","address":{"@type":"PostalAddress","addressLocality":"Hanoi","addressCountry":"VN"}},{"@type":"WebSite","@id":"https://baylan-robotics.github.io/#website","url":"https://baylan-robotics.github.io/","name":"T-Lyn Robotics","inLanguage":["en","vi"],"publisher":{"@id":"https://baylan-robotics.github.io/#organization"}},{"@type":"WebPage","url":"https://baylan-robotics.github.io/en/index.html","name":"T-Lyn Robotics | Drones and robots that navigate without GPS","description":"Explore T-Lyn Robotics drones, ground robots and underwater projects in Vietnam. Compare sensors, learn how onboard mapping works and configure a robot.","inLanguage":"en","isPartOf":{"@id":"https://baylan-robotics.github.io/#website"}}]}</script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container site-header__bar">
-      <a class="brand" href="index.html">
-        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
-        <span class="brand__name">Baylan</span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
-          <li><a class="site-nav__link" href="applications.html">Applications</a></li>
-          <li><a class="site-nav__link" href="technology.html">Technology</a></li>
-          <li><a class="site-nav__link" href="about.html">About</a></li>
-          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
-          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Build a robot</a></li>
-        </ul>
-      </nav>
-      <div class="header-tools">
-        <nav class="lang-switch" aria-label="Language">
-          <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
-          <a href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
-        </nav>
-        <a class="btn btn--primary" href="builder.html">Build a robot</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-          <span class="menu-toggle__icon" aria-hidden="true"></span>
-          <span class="menu-toggle__label">Menu</span>
-        </button>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics.svg" alt="T-Lyn Robotics" width="358" height="64"></a>
+    <nav class="site-nav" id="navigation" aria-label="Main navigation">
+      <div class="drop">
+        <button class="nav-toggle" data-menu="platform-menu" aria-controls="platform-menu" aria-expanded="false">Platforms<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu platforms-menu" id="platform-menu" hidden>
+         <a href="platforms.html#aerial" data-open="aerial-info"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Aerial drones</span></a><a href="platforms.html#ground" data-open="ground-info"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Ground robots</span></a><a href="platforms.html#underwater" data-open="underwater-info"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Underwater robots</span></a>
+         <a class="menu-end" href="platforms.html">All platforms</a>
+        </div>
+      </div>
+      <a href="applications.html">Applications</a><a href="technology.html">Technology</a><a href="about.html">About</a>
+      <a class="mobile-contact" href="contact.html">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <div class="drop">
+        <button class="nav-toggle language" data-menu="language-menu" aria-expanded="false" aria-controls="language-menu" aria-label="Language, English"><svg viewBox="0 0 24 24" class="i i-globe" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>EN<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu language-menu" id="language-menu" hidden><a lang="en" hreflang="en" data-lang="en" href="../en/index.html" aria-current="page">English <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/index.html">Tiếng Việt</a></div>
+      </div>
+      <a class="btn dark desktop-contact" href="contact.html">Get in touch</a>
+      <button class="nav-toggle hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" class="i i-menu" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="headline">Robots that navigate<br><span>without GPS<b>.</b></span></h1>
+      <p>We build drones, rovers and underwater robots that map their surroundings and navigate using onboard sensors.</p>
+      <div class="actions">
+        <a class="btn primary" href="#platforms">Explore platforms</a>
+        <a class="btn secondary" href="builder.html"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Build a robot</a>
       </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__text">
-        <div class="hero__main">
-          <h1 id="hero-title" class="hero__title">Robots that find their way without GPS</h1>
-          <p class="hero__lede">Baylan builds aerial, ground and underwater robots that map their surroundings and navigate on board. They keep working under tree canopy, beside steel towers and after a storm takes the network down. Our underwater line is in development.</p>
-          <div class="btn-row hero__actions">
-            <a class="btn btn--primary" href="builder.html">Build a robot</a>
-            <a class="btn btn--secondary" href="contact.html">Talk to an engineer</a>
-          </div>
-          <p class="hero__origin">A spinoff of <a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a> at VNU University of Engineering and Technology, Hanoi.</p>
-        </div>
-        <ul class="hero__key" aria-hidden="true">
-          <li><svg viewBox="0 0 44 10" width="44" height="10"><path d="M2 5H42" stroke="#FF5A1F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 9"/></svg>Robot path</li>
-          <li><svg viewBox="0 0 44 10" width="44" height="10"><circle cx="22" cy="5" r="4" fill="#0A2342" stroke="#fff" stroke-width="1.6"/></svg>Landmark the robot has mapped</li>
-        </ul>
+    <div class="scene">
+      <picture>
+        <source media="(max-width: 680px)" srcset="../assets/t-lyn/coast-mobile.webp" width="1254" height="1254">
+        <img fetchpriority="high" src="../assets/t-lyn/coast.webp" width="2172" height="724" alt="A blue and neon-green drone flies over hillside power lines, a rover follows an orchard path, and a tethered underwater robot inspects a fish farm in a Vietnamese bay.">
+      </picture>
+      <svg class="track" viewBox="0 0 400 180" fill="none" aria-hidden="true"><path d="M-10 12C55 4 144 6 140 58C136 113 55 86 93 53S232 55 241 168" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.5 9" stroke-linecap="round"/><circle cx="86" cy="64" r="6.5" stroke="#fff" stroke-width="2" fill="currentColor"/></svg>
+      <a href="#aerial" class="spot aerial" data-open="aerial-info" aria-label="Aerial drones · View details" aria-haspopup="dialog"><span>Aerial<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a><a href="#ground" class="spot ground" data-open="ground-info" aria-label="Ground robots · View details" aria-haspopup="dialog"><span>Ground<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a><a href="#underwater" class="spot underwater" data-open="underwater-info" aria-label="Underwater robots · View details" aria-haspopup="dialog"><span>Underwater<i><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></span></a>
+    </div>
+  </section>
+  <section class="wrap section fleet" id="platforms">
+    <div class="section-head"><h2>Our platforms</h2>
+      <button data-open="compare" class="text-link compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="i i-compare" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="7" height="16" rx="1.5"/><rect x="14.5" y="4" width="7" height="16" rx="1.5"/></svg>Compare platforms</button>
+    </div>
+    <div class="product-grid">
+      <article id="aerial" class="product">
+         <div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability aerial">Built to order</span>
+         <h3>Aerial drones</h3>
+         <p>Map terrain and inspect power lines with a quadrotor built for your payload.</p>
+         <a class="text-link" href="platforms.html#aerial" data-open="aerial-info" aria-haspopup="dialog" aria-label="View details · Aerial drones">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article><article id="ground" class="product">
+         <div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability ground">Built to order</span>
+         <h3>Ground robots</h3>
+         <p>Follow orchard rows, navigate warehouse aisles and patrol substations on wheels.</p>
+         <a class="text-link" href="platforms.html#ground" data-open="ground-info" aria-haspopup="dialog" aria-label="View details · Ground robots">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article><article id="underwater" class="product">
+         <div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+         <span class="availability underwater">In development</span>
+         <h3>Underwater robots</h3>
+         <p>We’re developing a tethered vehicle for inspecting fish cages, dams and reservoirs.</p>
+         <a class="text-link" href="platforms.html#underwater" data-open="underwater-info" aria-haspopup="dialog" aria-label="View details · Underwater robots">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></a>
+       </article>
+    </div>
+  </section>
+  <section class="technology" id="technology">
+    <div class="wrap section split">
+      <div>
+        <div class="eyebrow">Technology</div>
+        <h2>How do robots find their way?</h2>
+        <p>When trees or steel structures block satellite signals, the robot uses cameras and LiDAR to map nearby features. As it moves, it matches new observations to that map to track its position.</p>
+        <p>The mapping and localization software runs on the robot using ROS 2, so it can work without a network connection.</p>
+        <a class="btn lime" href="technology.html">Explore the technology</a>
       </div>
-      <figure class="hero__figure">
-        <img src="../assets/img/hero-cross-section.svg" width="1600" height="640" alt="Cross-section of a Vietnamese landscape. A drone flies along power lines over the hills, a ground robot drives between orchard trees, and an underwater robot inspects a fish cage. Each one leaves a dotted path past the landmarks it has mapped.">
-      </figure>
-      <ul class="hero__legend" aria-hidden="true">
-        <li><strong>Aerial</strong><span>Power lines in the hills</span></li>
-        <li><strong>Ground</strong><span>Orchard rows under canopy</span></li>
-        <li><strong>Underwater</strong><span>Fish cages offshore</span></li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="lines-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="lines-title">Three robot lines, one navigation system</h2>
-          <p class="lede">Every line runs the same mapping and localization software on board, built on ROS 2. Your team learns one system, whatever the robot.</p>
+      <div class="demo">
+        <div class="view-switch" role="group" aria-label="Navigation diagrams">
+          <button data-view="signal" aria-pressed="true" aria-controls="signal">Signal gap</button>
+          <button data-view="map" aria-pressed="false" aria-controls="map">LiDAR map</button>
         </div>
-        <div class="lines">
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></div>
-            <header>
-              <h3>Aerial drones</h3>
-              <p class="line__status">Built to order</p>
-            </header>
-            <div class="line__body">
-              <p>Quadrotors for research, inspection and mapping, from small indoor frames to larger outdoor builds.</p>
-              <ul class="line__list">
-                <li>Depth cameras and 3D LiDAR</li>
-                <li>NVIDIA Jetson computer on board</li>
-                <li>PX4 flight control with ROS 2</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#aerial">See the aerial line</a>
-          </article>
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></div>
-            <header>
-              <h3>Ground robots</h3>
-              <p class="line__status">Built to order</p>
-            </header>
-            <div class="line__body">
-              <p>Wheeled robots for labs, warehouses, substations and orchard rows.</p>
-              <ul class="line__list">
-                <li>Indoor and outdoor wheeled bases</li>
-                <li>LiDAR, camera and wheel odometry fused</li>
-                <li>ROS 2 navigation, open to your code</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#ground">See the ground line</a>
-          </article>
-          <article class="line">
-            <div class="line__figure"><svg viewBox="0 0 120 56" width="120" height="56" aria-hidden="true" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></div>
-            <header>
-              <h3>Underwater robots</h3>
-              <p class="line__status">In development, pilot partners welcome</p>
-            </header>
-            <div class="line__body">
-              <p>Tethered inspection vehicles for dams, reservoirs and fish cages, developed with pilot partners.</p>
-              <ul class="line__list">
-                <li>Sonar and low-light camera payloads</li>
-                <li>Depth hold and tether to the surface</li>
-                <li>Same mapping software as the other lines</li>
-              </ul>
-            </div>
-            <a class="text-link" href="platforms.html#underwater">See the underwater line</a>
-          </article>
+        <div id="signal">
+          <svg class="gap-diagram" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 372" width="800" height="372" role="img" aria-label="A robot uses mapped landmarks inside the gap in satellite coverage.">
+ <title>A robot uses mapped landmarks inside the gap in satellite coverage.</title>
+ <defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0V14" stroke="#197aff" stroke-width="1.1" opacity=".25"/></pattern>
+  <pattern id="cells" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32V32" fill="none" stroke="#52bdfd" stroke-width="1.2" opacity=".17"/></pattern>
+  <g id="sat" stroke-width="2.5" stroke="#8beaff" stroke-linejoin="round">
+   <path d="M-35 0H35"/><rect x="-40" y="-9" width="26" height="18" rx="2" fill="#1063fa"/><rect x="14" y="-9" width="26" height="18" rx="2" fill="#1063fa"/>
+   <path d="M-31 -9V9M-23 -9V9M31 -9V9M23 -9V9M-40 0H-14M14 0H40" stroke-width="1.3"/>
+   <rect x="-9" y="-12" width="18" height="23" rx="4" fill="#daf9ff"/><path d="M-10 14Q0 24 10 14M0 19V25" fill="none"/>
+   <g stroke="#00d4ff" stroke-width="2" fill="none"><path d="M-8 26Q0 32 8 26M-14 32Q0 41 14 32"/></g>
+  </g>
+  <g id="landmark"><circle r="5.5" stroke="#bbfbff" fill="#1266e8" stroke-width="2.5"/></g>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#1898ff" stop-opacity=".38"/><stop offset="1" stop-color="#188fff" stop-opacity=".04"/></linearGradient>
+ </defs>
+ <rect width="800" height="372" rx="20" fill="#061a33"/><rect width="800" height="372" rx="20" fill="url(#cells)"/>
+ <path d="M240 0H560V316H240Z" fill="#0a3263" opacity=".67"/><path d="M240 0H560V316H240Z" fill="url(#hatch)"/>
+ <path d="M240 0V317M560 0V317" stroke="#40a2ff" stroke-width="1.8" stroke-dasharray="6 5"/>
+ <path d="M56 67L42 291H128Z" fill="url(#fade)"/><path d="M56 74L85 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(56 55) rotate(-12)"/><path d="M178 53L116 291H202Z" fill="url(#fade)"/><path d="M178 60L159 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(178 41) rotate(14)"/><path d="M620 53L595 291H681Z" fill="url(#fade)"/><path d="M620 60L638 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(620 41) rotate(-14)"/><path d="M748 67L667 291H753Z" fill="url(#fade)"/><path d="M748 74L710 291" stroke="#00caff" stroke-width="2.4" stroke-dasharray="5 7"/><use xlink:href="#sat" transform="translate(748 55) rotate(12)"/>
+ <g data-ray-group="" stroke="#52fbbb" stroke-width="2" stroke-dasharray="5 5" opacity=".9"><line x1="400" y1="272" x2="281" y2="90"/><line x1="400" y1="272" x2="304" y2="149"/><line x1="400" y1="272" x2="383" y2="167"/><line x1="400" y1="272" x2="448" y2="131"/><line x1="400" y1="272" x2="466" y2="204"/><line x1="400" y1="272" x2="516" y2="244"/><line x1="400" y1="272" x2="278" y2="250"/></g>
+ <g data-gps-group="" stroke="#25d6ff" stroke-width="3" stroke-dasharray="6 5" style="display:none"><line x1="400" y1="272" x2="56" y2="80"/><line x1="400" y1="272" x2="178" y2="66"/></g>
+ <use xlink:href="#landmark" x="281" y="90"/><use xlink:href="#landmark" x="355" y="82"/><use xlink:href="#landmark" x="475" y="92"/><use xlink:href="#landmark" x="511" y="142"/><use xlink:href="#landmark" x="304" y="149"/><use xlink:href="#landmark" x="383" y="167"/><use xlink:href="#landmark" x="448" y="131"/><use xlink:href="#landmark" x="327" y="207"/><use xlink:href="#landmark" x="466" y="204"/><use xlink:href="#landmark" x="516" y="244"/><use xlink:href="#landmark" x="278" y="250"/>
+ <path d="M16 295C165 286 169 299 240 287S340 270 400 272S512 294 560 295S650 286 784 278" fill="none" stroke="#0f624e" stroke-width="9" opacity=".44"/>
+ <path data-track="" d="M16 295C165 286 169 299 240 287S340 270 400 272S512 294 560 295S650 286 784 278" fill="none" stroke="#00fc97" stroke-linecap="round" stroke-width="4.4" stroke-dasharray="2 10"/>
+ <g data-position="" transform="translate(400 272)">
+  <circle r="28" fill="#00fc97" opacity=".18"/><circle r="19" fill="#003b42" stroke="#00fc97" stroke-width="2"/>
+  <g fill="#e8fff9"><rect x="-13" y="-11" width="7" height="6" rx="2"/><rect x="6" y="-11" width="7" height="6" rx="2"/><rect x="-13" y="5" width="7" height="6" rx="2"/><rect x="6" y="5" width="7" height="6" rx="2"/></g>
+  <rect x="-12" y="-7" width="24" height="14" rx="3" fill="#00fc97"/><circle r="4" fill="#061a33"/>
+ </g>
+ <path d="M0 317H800" stroke="#296194" stroke-width="1.5"/>
+ <g text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#cdf2ff">
+ <text x="120" y="352" fill="#ace9ff">GPS available</text><text x="400" y="352" fill="#00fc97">GPS signal gap</text><text x="680" y="352" fill="#ace9ff">GPS available</text>
+ </g>
+</svg>
+          <label class="slider" for="position">Move the robot
+            <input type="range" min="0" max="100" value="50" id="position" aria-describedby="localization">
+          </label>
+          <div id="localization" aria-live="polite">GPS unavailable. The robot uses mapped landmarks to find its position.</div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section--mist" aria-labelledby="signal-title">
-      <div class="container split">
-        <div>
-          <h2 id="signal-title">Built for places without signal</h2>
-          <div class="prose signal__text">
-            <p>Satellite positioning fails under canopy, beside steel structures, under bridges and below water. The mobile network fails in mountain valleys and after storms. Our robots do not depend on either.</p>
-            <p>They build a map of what their cameras and LiDAR see, and track their own position against it. GPS and RTK help when they are there. They are not required.</p>
-          </div>
-          <ul class="checklist">
-            <li>Mapping and localization run on the robot, not in the cloud</li>
-            <li>You set what happens when the radio link drops, continue or return</li>
-            <li>Open software, ROS 2 and PX4, so your team keeps control</li>
-          </ul>
-        </div>
-        <figure class="split__figure">
-          <img src="../assets/img/signal-gap.svg" width="800" height="290" alt="Diagram of a robot path. Where satellites are in view, position comes from satellites. In the shaded zone, where they are blocked, the robot tracks its position by measuring landmarks it has mapped.">
-          <figcaption>Satellites cover the open ground. In the shaded zone the robot (orange) localizes against landmarks it has mapped.</figcaption>
+        <figure id="map" hidden>
+          <img src="../assets/t-lyn/navigation.svg" width="650" height="430" alt="Illustration of a robot tracking its route through a mapped building." loading="lazy">
+          <figcaption><span>Robot path</span><span>Mapped surfaces</span></figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="uses-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="uses-title">Where it works in Vietnam</h2>
-          <p class="lede">Ten jobs where signal is weak, sites are hard to reach and the work is hard on people.</p>
-        </div>
-        <ul class="index">
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Power lines and substations</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
-            </div>
-            <p class="index__body">Fly repeatable routes along transmission lines in mountain corridors, and patrol substations on the ground.</p>
-            <p class="index__fact">One EVN transmission company cannot fly automatic routes on about 3% of its lines, because there is no 4G, 5G or RTK there. <span class="source">Reported by <a href="https://en.evn.com.vn/d6/news/Set-up-automatic-flight-paths-improve-efficiency-of-management-and-operation-of-power-transmission-grid-66-163-3941.aspx" rel="noopener">EVN, February 2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Dams and reservoirs</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--water">Underwater, in development</li></ul>
-            </div>
-            <p class="index__body">Inspect dam faces from the air and intake structures below the waterline, before a diver goes in.</p>
-            <p class="index__fact">Vietnam has more than 7,000 irrigation reservoirs, and only 9% have had a safety inspection. <span class="source">Reported by <a href="https://vietnamnet.vn/en/when-dams-fail-to-protect-floods-reveal-cracks-in-vn-water-infrastructure-2466141.html" rel="noopener">VietNamNet, November 2025</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Bridges, tunnels and plants</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
-            </div>
-            <p class="index__body">Close inspection under bridge decks and inside tunnels and plant halls, where satellite signals do not reach.</p>
-            <p class="index__fact">After spans of the Phong Chau bridge collapsed in September 2024, the Prime Minister told provinces to review bridges, dams and dykes. <span class="source">Reported by <a href="https://nhandan.vn/thu-tuong-chi-dao-tap-trung-khac-phuc-su-co-sap-nhip-cau-phong-chau-hau-qua-mua-lu-sat-lo-dat-do-bao-so-3-post829516.html" rel="noopener">Nhan Dan, September 2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Storm and flood response</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li></ul>
-            </div>
-            <p class="index__body">Map damage and reach cut-off villages when power and base stations are down.</p>
-            <p class="index__fact">Vietnam had 21 storms and tropical depressions in 2025, a record. <span class="source">Reported by <a href="https://dtinews.dantri.com.vn/print/20260525170233715.htm" rel="noopener">DTiNews, May 2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Hill farms and orchards</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
-            </div>
-            <p class="index__body">Spray and map coffee and fruit on steep slopes, and drive orchard rows under the canopy.</p>
-            <p class="index__fact">In Dien Bien, spraying one hectare of sloped land by hand takes up to three working days. <span class="source">Reported by <a href="https://fpt.com/en/news/fpt-and-ien-bien-province-pioneer-low-altitude-economy-development-with-uavs" rel="noopener">FPT, April 2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Fish cages and sea farms</h3>
-              <ul class="tags"><li class="tag tag--water">Underwater, in development</li><li class="tag tag--air">Aerial</li></ul>
-            </div>
-            <p class="index__body">Check nets, moorings and stock without a dive team, before and after storms.</p>
-            <p class="index__fact">Typhoon Yagi destroyed or swept away 3,269 fish cages in Quang Ninh and Hai Phong. <span class="source">Reported by <a href="https://dtinews.dantri.com.vn/print/20240916195103653.htm" rel="noopener">DTiNews, September 2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Mountain logistics</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li></ul>
-            </div>
-            <p class="index__body">Add route following and precise landing to cargo drones that serve hill districts.</p>
-            <p class="index__fact">Vietnam Post drones carry coffee and macadamia out of Muong Ang, Dien Bien, 50 kg per flight. <span class="source">Reported by <a href="https://vietnamnet.vn/en/drones-help-transport-agricultural-produce-from-vietnam-s-mountainous-areas-2579797.html" rel="noopener">VietNamNet, November 2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Site security patrol</h3>
-              <ul class="tags"><li class="tag tag--ground">Ground</li><li class="tag tag--air">Aerial</li></ul>
-            </div>
-            <p class="index__body">Night patrols on fixed routes at industrial parks, ports, warehouses and solar farms.</p>
-            <p class="index__fact">Can Tho's power company counted 148 thefts of grid equipment from January to early August 2026, with losses above VND 1.5 billion. <span class="source">Reported by <a href="https://tuoitre.vn/hang-tram-vu-trom-cap-cap-dien-gay-thiet-hai-tien-ti-o-can-tho-100260805132621678.htm" rel="noopener">Tuoi Tre, August 2026</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Defence, when GPS is jammed</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
-            </div>
-            <p class="index__body">Mapping, inspection and training robots that keep working when satellite signals are jammed.</p>
-            <p class="index__fact">Vietnam co-sponsored a 2024 ICAO paper warning that South East Asia is particularly vulnerable to GNSS interference. <span class="source">Reported by <a href="https://www.icao.int/sites/default/files/Meetings/2024/AN-CONF-14/WP/wp_118_en.pdf" rel="noopener">ICAO, June 2024</a></span></p>
-          </li>
-          <li class="index__row">
-            <div class="index__head">
-              <h3 class="index__title">Research and teaching</h3>
-              <ul class="tags"><li class="tag tag--air">Aerial</li><li class="tag tag--ground">Ground</li></ul>
-            </div>
-            <p class="index__body">Open, documented robots for university labs, with ROS 2 software and simulation.</p>
-            <p class="index__fact">VNU opened a UAV flight-test area for scientists and students at Hoa Lac in October 2026. <span class="source">Reported by <a href="https://cafef.vn/ha-noi-co-khu-thu-nghiem-uav-cho-nha-khoa-hoc-sinh-vien-188261026101653138.chn" rel="noopener">CafeF, October 2026</a></span></p>
-          </li>
-        </ul>
-        <p class="more"><a class="text-link" href="applications.html">All ten applications in detail</a></p>
+    </div>
+  </section>
+  <section class="wrap section split jobs" id="applications">
+    <div>
+      <div class="eyebrow">Applications</div>
+      <h2>Field work in Vietnam</h2>
+      <p>From hillside orchards to offshore fish farms, the terrain determines which robot and sensors fit the job.</p>
+      <a class="text-link" href="applications.html">View all applications</a>
+    </div>
+    <div class="job-list">
+      <details name="work" open><summary><svg viewBox="0 0 24 24" class="i i-tower" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 22 7-20 7 20M5 7h14M3 12h18M8 13l10 7M16 13 6 20M3 12v3M21 12v3"/></svg><span>Power lines and substations</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>A drone follows the transmission line over the hills. A rover covers the equipment at ground level inside the substation.</p><a class="text-link" href="applications.html#power-line">Read more</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-tree" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-8m0 2-3-3m3 2 3-3M8 17a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9M6 22h12"/></svg><span>Hill farms and orchards</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Map a hillside from above, then send a rover between the trees where foliage can block satellite signals.</p><a class="text-link" href="applications.html#orchard">Read more</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-water" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8q3 3 6.5 0t7 0 6.5 0M2 13q3 3 6.5 0t7 0 6.5 0M2 18q3 3 6.5 0t7 0 6.5 0"/></svg><span>Fish cages and sea farms</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Our underwater pilot focuses on inspecting submerged nets and moorings. We’re looking for farms to test it with us.</p><a class="text-link" href="applications.html#fish-cage">Read more</a></div></details><details name="work" ><summary><svg viewBox="0 0 24 24" class="i i-lab" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M10 3v7L3 20q0 1 1 1h16q1 0 1-1l-7-10V3M7 15h10"/></svg><span>Research and teaching</span><svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><div><p>Students can test navigation code in simulation and run it on a ROS 2 robot in the lab.</p><a class="text-link" href="applications.html#research">Read more</a></div></details>
+    </div>
+  </section>
+  <section id="about" class="about">
+    <div class="wrap section split">
+      <div>
+        <div class="eyebrow">About T-Lyn</div>
+        <h2>From PAIRS Lab to the field</h2>
+        <p>T-Lyn Robotics is a spinoff of <a href="https://pairs-lab.github.io/">PAIRS Lab</a> at VNU University of Engineering and Technology in Hanoi. We bring the lab’s research on mapping and localization to custom robots.</p>
+        <div class="inline"><a class="text-link" href="about.html">About the team</a><a class="text-link" href="technology.html#research">Papers and code</a></div>
       </div>
-    </section>
-
-    <section class="section section--ink" aria-labelledby="builder-title">
-      <div class="container band">
-        <div class="band__text">
-          <h2 id="builder-title">Configure a robot for your site</h2>
-          <p class="lede">Choose the platform, sensors, computer, radio and power. The builder checks that the parts work together and turns your choices into a build sheet you can send us.</p>
-        </div>
-        <a class="btn btn--primary" href="builder.html">Open the robot builder</a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="research-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="research-title">Research from PAIRS Lab</h2>
-          <p class="lede">The navigation software grows out of published work at PAIRS Lab, VNU University of Engineering and Technology. Papers and code are open.</p>
-        </div>
-        <ul class="pubs">
-          <li class="pub">
-            <p class="pub__venue">IEEE RA-L 2026</p>
-            <div>
-              <p class="pub__title">BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM</p>
-              <p class="pub__note">Matches what the robot sees to the right object in its map, even when many objects look alike.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/lra.2026.3726389" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2606.04618" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/BPDA-SLAM" rel="noopener">Code</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">ECMR 2025</p>
-            <div>
-              <p class="pub__title">IRAF-SLAM: An Illumination-Robust and Adaptive Feature-Culling Front-End for Visual SLAM in Challenging Environments</p>
-              <p class="pub__note">Keeps visual tracking stable when the light changes suddenly.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/ecmr65884.2025.11163050" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2507.07752" rel="noopener">arXiv</a><a href="https://github.com/pairs-lab/IRAF-SLAM" rel="noopener">Code</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">IEEE/SICE SII 2024</p>
-            <div>
-              <p class="pub__title">S3M: Semantic Segmentation Sparse Mapping for UAVs with RGB-D Camera</p>
-              <p class="pub__note">Builds a compact 3D map with object labels on board a drone.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/sii58957.2024.10417379" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2401.08134" rel="noopener">arXiv</a><a href="https://github.com/thanhnguyencanh/S3M_SLAM" rel="noopener">Code</a></p>
-            </div>
-          </li>
-          <li class="pub">
-            <p class="pub__venue">ICSSE 2024</p>
-            <div>
-              <p class="pub__title">Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques</p>
-              <p class="pub__note">Cleans up dark, noisy underwater images so that depth estimation works better.</p>
-              <p class="pub__links"><a href="https://doi.org/10.1109/icsse61472.2024.10608973" rel="noopener">Paper</a></p>
-            </div>
-          </li>
-        </ul>
-        <p class="more"><a class="text-link" href="technology.html">How the technology works</a></p>
-      </div>
-    </section>
-
-    <section class="section section--mist" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="process-title">How a project runs</h2>
-        </div>
-        <ol class="steps">
-          <li><h3>Tell us the job</h3><p>Where the robot works, what it must see or carry, and for how long.</p></li>
-          <li><h3>Agree the build</h3><p>An engineer reviews your build sheet and proposes parts and tests.</p></li>
-          <li><h3>Build and bench test</h3><p>We assemble the robot, calibrate the sensors and test each function in the lab.</p></li>
-          <li><h3>Test at your site</h3><p>We run trial missions with your team where the robot will work.</p></li>
-          <li><h3>Hand over and support</h3><p>Training, documentation and repairs, in English or Vietnamese.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="contact-title">Talk to an engineer</h2>
-          <p class="lede">Tell us about the site and the job. We reply in English or Vietnamese.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-item"><p class="contact-item__label">Email</p><a class="contact-item__value" href="mailto:hello@example.com">hello@example.com</a></div>
-          <div class="contact-item"><p class="contact-item__label">Phone</p><a class="contact-item__value" href="tel:+84000000000">+84 000 000 000</a></div>
-          <div class="contact-item"><p class="contact-item__label">Zalo</p><a class="contact-item__value" href="https://zalo.me/0383737713" rel="noopener">Chat on Zalo</a></div>
-          <div class="contact-item"><p class="contact-item__label">Office</p><p class="contact-item__value">Hanoi, Vietnam</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__about">
-          <a class="brand" href="index.html">
-            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
-            <span class="brand__name">Baylan</span>
-          </a>
-          <p>A spinoff of PAIRS Lab at VNU University of Engineering and Technology, Hanoi. Aerial, ground and underwater robots that navigate without GPS.</p>
-        </div>
-        <div>
-          <p class="site-footer__head">Robots</p>
-          <ul class="site-footer__list">
-            <li><a href="platforms.html">Platforms</a></li>
-            <li><a href="applications.html">Applications</a></li>
-            <li><a href="technology.html">Technology</a></li>
-            <li><a href="builder.html">Robot builder</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Company</p>
-          <ul class="site-footer__list">
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Contact</p>
-          <ul class="site-footer__list">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
-            <li><a href="https://zalo.me/0383737713" rel="noopener">Zalo</a></li>
-            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="site-footer__base">
-        <p>© <span data-year>2026</span> Baylan. No cookies and no trackers. Your language choice stays in your browser.</p>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="index.html" data-lang="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a>
-          <a href="../vi/index.html" data-lang="vi" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
-        </nav>
+      <div class="process"><h3>Working with our engineers</h3>
+        <ol><li>Describe your site, payload and operating time.</li><li>Review the proposed build and test plan with an engineer.</li><li>We assemble, calibrate and test the robot in the lab.</li><li>Run trial missions together at your site.</li><li>Get documentation, training and repair support.</li></ol>
       </div>
     </div>
-  </footer>
+  </section>
+  <section id="contact" class="section contact">
+    <h2>Talk to an engineer</h2>
+    <p>Tell us where the robot will work and what it needs to do. We can help in English or Vietnamese.</p>
+    <div class="actions"><a class="btn primary" href="https://zalo.me/0383737713"><svg viewBox="0 0 24 24" class="i i-talk" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a9.2 9.2 0 1 1 4 4l-5 1z"/><path d="M8 10h8M8 14h5"/></svg>Chat on Zalo</a><a class="btn secondary" href="builder.html"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Build a robot</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics-dark.svg" alt="T-Lyn Robotics" width="358" height="64"></a><p><svg viewBox="0 0 24 24" class="i i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Hanoi, Vietnam</p></div>
+      <div><strong>Platforms</strong><a href="platforms.html#aerial">Aerial drones</a><a href="platforms.html#ground">Ground robots</a><a href="platforms.html#underwater">Underwater robots</a><a href="builder.html">Build a robot</a></div>
+      <div><strong>T-Lyn Robotics</strong><a href="applications.html">Applications</a><a href="technology.html">Technology</a><a href="about.html">About</a><a href="contact.html">Get in touch</a></div>
+      <div><strong>Research</strong><a href="https://pairs-lab.github.io/">PAIRS Lab</a><a href="technology.html#research">Papers and code</a></div>
+    </div>
+    <div class="foot-bottom"><p>© <span data-year>2026</span> T-Lyn Robotics. No cookies and no trackers.</p><div><a lang="en" hreflang="en" data-lang="en" href="../en/index.html" aria-current="page">English <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/index.html">Tiếng Việt</a></div></div>
+  </div>
+</footer>
+<dialog id="aerial-info" aria-labelledby="aerial-title">
+ <div class="panel"><button aria-label="Close" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability aerial">Built to order</span><h2 id="aerial-title">Aerial drones</h2><p>Map terrain and inspect power lines with a quadrotor built for your payload.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Depth cameras and 3D LiDAR</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>NVIDIA Jetson onboard computer</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>PX4 flight control with ROS 2</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="builder.html#d=aerial"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Configure this robot</a><a class="text-link" href="platforms.html#aerial">Explore the full line</a></div></div></dialog><dialog id="ground-info" aria-labelledby="ground-title">
+ <div class="panel"><button aria-label="Close" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability ground">Built to order</span><h2 id="ground-title">Ground robots</h2><p>Follow orchard rows, navigate warehouse aisles and patrol substations on wheels.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>LiDAR, cameras and wheel odometry</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Wheeled bases for indoor or outdoor use</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>ROS 2 navigation with access to the code</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="builder.html#d=ground"><svg viewBox="0 0 24 24" class="i i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.35 6.8v10.4L12 22l8.65-4.8V6.8zM3.35 6.8 12 12l8.65-5.2M12 12v10m-4.4-17.6 8.7 5.1"/></svg>Configure this robot</a><a class="text-link" href="platforms.html#ground">Explore the full line</a></div></div></dialog><dialog id="underwater-info" aria-labelledby="underwater-title">
+ <div class="panel"><button aria-label="Close" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div>
+ <span class="availability underwater">In development</span><h2 id="underwater-title">Underwater robots</h2><p>We’re developing a tethered vehicle for inspecting fish cages, dams and reservoirs.</p>
+ <ul><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Sonar and low-light cameras</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Depth hold and a surface tether</li><li><svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Onboard mapping for underwater inspection</li></ul>
+ <div class="panel-actions"><a class="btn primary" href="#contact">Discuss a pilot</a><a class="text-link" href="platforms.html#underwater">Explore the full line</a></div></div></dialog>
+<dialog id="compare" aria-labelledby="compare-title"><div class="panel">
+ <button aria-label="Close" class="close" data-close><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <h2 id="compare-title">Compare platforms</h2>
+ <div class="comparison"><div><div class="product-art"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Aerial drones</h3><span class="availability aerial">Built to order</span><dl><dt>Operating environment</dt><dd>Indoor labs, power lines and hilly terrain</dd><dt>Sensors</dt><dd>Depth cameras and 3D LiDAR</dd><dt>Hardware</dt><dd>NVIDIA Jetson onboard computer</dd></dl><button class="text-link" data-open="aerial-info">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div><div class="product-art"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Ground robots</h3><span class="availability ground">Built to order</span><dl><dt>Operating environment</dt><dd>Orchards, warehouses and substations</dd><dt>Sensors</dt><dd>LiDAR, cameras and wheel odometry</dd><dt>Hardware</dt><dd>Wheeled bases for indoor or outdoor use</dd></dl><button class="text-link" data-open="ground-info">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div><div class="product-art"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div></div><h3>Underwater robots</h3><span class="availability underwater">In development</span><dl><dt>Operating environment</dt><dd>Fish farms, dams and reservoirs</dd><dt>Sensors</dt><dd>Sonar and low-light cameras</dd><dt>Hardware</dt><dd>Depth hold and a surface tether</dd></dl><button class="text-link" data-open="underwater-info">View details<svg viewBox="0 0 24 24" class="i i-plus" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+</div></dialog>
 </body>
 </html>

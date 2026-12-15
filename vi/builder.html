@@ -3,60 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cấu hình robot | Baylan</title>
+  <title>Cấu hình robot | T-Lyn Robotics</title>
   <meta name="description" content="Cấu hình robot bay, robot mặt đất hoặc robot dưới nước theo từng bộ phận. Bảng cấu hình đối chiếu tải trọng, công suất và độ sâu với số liệu nhà sản xuất, đồng thời lưu ý các quy định về vô tuyến và drone tại Việt Nam. Gửi qua email hoặc Zalo khi bạn sẵn sàng.">
   <link rel="canonical" href="https://baylan-robotics.github.io/vi/builder.html">
   <link rel="alternate" hreflang="vi" href="https://baylan-robotics.github.io/vi/builder.html">
   <link rel="alternate" hreflang="en" href="https://baylan-robotics.github.io/en/builder.html">
   <link rel="alternate" hreflang="x-default" href="https://baylan-robotics.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Baylan">
-  <meta property="og:title" content="Cấu hình robot | Baylan">
+  <meta property="og:site_name" content="T-Lyn Robotics">
+  <meta property="og:title" content="Cấu hình robot | T-Lyn Robotics">
   <meta property="og:description" content="Chọn loại robot hoặc công việc, điều chỉnh từng bộ phận và gửi bảng cấu hình cho kỹ sư.">
-  <meta property="og:image" content="https://baylan-robotics.github.io/assets/img/og-image.png">
+  <meta property="og:image" content="https://baylan-robotics.github.io/assets/t-lyn/social-vi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta name="theme-color" content="#0A2342">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/t-lyn/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/t-lyn/mark.png">
   <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/builder.css">
   <script src="../assets/js/site.js" defer></script>
   <script type="module" src="../assets/js/builder-ui.mjs"></script>
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <a class="skip-link" href="#main">Chuyển đến nội dung</a>
+  <a class="skip" href="#main">Chuyển đến nội dung</a>
 
-  <header class="site-header">
-    <div class="container site-header__bar">
-      <a class="brand" href="index.html">
-        <img class="brand__mark" src="../assets/img/mark.svg" alt="" width="32" height="32">
-        <span class="brand__name">Baylan</span>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="Điều hướng chính">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="platforms.html">Nền tảng</a></li>
-          <li><a class="site-nav__link" href="applications.html">Ứng dụng</a></li>
-          <li><a class="site-nav__link" href="technology.html">Công nghệ</a></li>
-          <li><a class="site-nav__link" href="about.html">Giới thiệu</a></li>
-          <li><a class="site-nav__link" href="contact.html">Liên hệ</a></li>
-          <li class="site-nav__item--cta"><a class="btn btn--primary" href="builder.html">Cấu hình robot</a></li>
-        </ul>
-      </nav>
-      <div class="header-tools">
-        <nav class="lang-switch" aria-label="Ngôn ngữ">
-          <a href="../en/builder.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
-          <a href="builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
-        </nav>
-        <a class="btn btn--primary" href="builder.html">Cấu hình robot</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-          <span class="menu-toggle__icon" aria-hidden="true"></span>
-          <span class="menu-toggle__label">Menu</span>
-        </button>
+  <header class="site-top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics.svg" alt="T-Lyn Robotics" width="358" height="64"></a>
+    <nav class="site-nav" id="navigation" aria-label="Điều hướng chính">
+      <div class="drop">
+        <button class="nav-toggle" data-menu="platform-menu" aria-controls="platform-menu" aria-expanded="false">Nền tảng<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu platforms-menu" id="platform-menu" hidden>
+         <a href="platforms.html#aerial" data-open="aerial-info"><div class="product-image aerial" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot bay</span></a><a href="platforms.html#ground" data-open="ground-info"><div class="product-image ground" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot mặt đất</span></a><a href="platforms.html#underwater" data-open="underwater-info"><div class="product-image underwater" aria-hidden="true"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" loading="lazy" alt=""></div><span>Robot dưới nước</span></a>
+         <a class="menu-end" href="platforms.html">Tất cả nền tảng</a>
+        </div>
       </div>
+      <a href="applications.html">Ứng dụng</a><a href="technology.html">Công nghệ</a><a href="about.html">Giới thiệu</a>
+      <a class="mobile-contact" href="contact.html">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="drop">
+        <button class="nav-toggle language" data-menu="language-menu" aria-expanded="false" aria-controls="language-menu" aria-label="Ngôn ngữ, Tiếng Việt"><svg viewBox="0 0 24 24" class="i i-globe" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>VI<svg viewBox="0 0 24 24" class="i i-chevron" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu language-menu" id="language-menu" hidden><a lang="en" hreflang="en" data-lang="en" href="../en/builder.html">English</a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/builder.html" aria-current="page">Tiếng Việt <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a></div>
+      </div>
+      <a class="btn dark desktop-contact" href="contact.html">Liên hệ</a>
+      <button class="nav-toggle hamburger" aria-label="Trình đơn" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" class="i i-menu" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg viewBox="0 0 24 24" class="i i-close" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-  </header>
+  </div>
+</header>
 
   <main id="main">
     <section class="page-head b-head" aria-labelledby="page-title">
@@ -102,17 +101,17 @@
               <legend class="b-sub__legend"><h3 class="b-sub__title">Loại robot</h3></legend>
               <div class="b-types">
                 <div class="b-type b-type--air">
-                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#drone"/></svg></span>
+                  <span class="b-type__art" aria-hidden="true"><span class="product-image aerial"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" alt=""></span></span>
                   <input class="b-type__input" type="radio" name="d" id="b-d-aerial" value="aerial">
                   <label class="b-type__label" for="b-d-aerial"><span class="b-type__name">Trên không</span></label>
                 </div>
                 <div class="b-type b-type--ground">
-                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rover"/></svg></span>
+                  <span class="b-type__art" aria-hidden="true"><span class="product-image ground"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" alt=""></span></span>
                   <input class="b-type__input" type="radio" name="d" id="b-d-ground" value="ground">
                   <label class="b-type__label" for="b-d-ground"><span class="b-type__name">Mặt đất</span></label>
                 </div>
                 <div class="b-type b-type--water">
-                  <span class="b-type__art" aria-hidden="true"><svg viewBox="0 0 120 56" focusable="false"><use href="../assets/img/robots.svg#rov"/></svg></span>
+                  <span class="b-type__art" aria-hidden="true"><span class="product-image underwater"><img src="../assets/t-lyn/platforms.webp" width="2172" height="724" alt=""></span></span>
                   <input class="b-type__input" type="radio" name="d" id="b-d-underwater" value="underwater">
                   <label class="b-type__label" for="b-d-underwater"><span class="b-type__name">Dưới nước <span class="tag tag--water">Đang phát triển</span></span></label>
                 </div>
@@ -126,51 +125,16 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        <div class="site-footer__about">
-          <a class="brand" href="index.html">
-            <img class="brand__mark" src="../assets/img/mark-light.svg" alt="" width="32" height="32">
-            <span class="brand__name">Baylan</span>
-          </a>
-          <p>Doanh nghiệp spin-off của PAIRS Lab, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Robot bay, robot mặt đất và robot dưới nước tự định vị, không cần GPS.</p>
-        </div>
-        <div>
-          <p class="site-footer__head">Robot</p>
-          <ul class="site-footer__list">
-            <li><a href="platforms.html">Nền tảng</a></li>
-            <li><a href="applications.html">Ứng dụng</a></li>
-            <li><a href="technology.html">Công nghệ</a></li>
-            <li><a href="builder.html">Công cụ cấu hình robot</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Công ty</p>
-          <ul class="site-footer__list">
-            <li><a href="about.html">Giới thiệu</a></li>
-            <li><a href="contact.html">Liên hệ</a></li>
-            <li><a href="https://pairs-lab.github.io/" rel="noopener">PAIRS Lab</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="site-footer__head">Liên hệ</p>
-          <ul class="site-footer__list">
-            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
-            <li><a href="tel:+84000000000">+84 000 000 000</a></li>
-            <li><a href="https://zalo.me/0383737713" rel="noopener">Zalo</a></li>
-            <li><a href="https://www.facebook.com/" rel="noopener">Facebook</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="site-footer__base">
-        <p>© <span data-year>2026</span> Baylan. Không dùng cookie, không theo dõi. Lựa chọn ngôn ngữ chỉ lưu trong trình duyệt của bạn.</p>
-        <nav class="lang-switch" aria-label="Ngôn ngữ">
-          <a href="../en/builder.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
-          <a href="builder.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true" aria-label="Tiếng Việt">VI</a>
-        </nav>
-      </div>
+  <footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><a href="index.html" class="brand"><img src="../assets/t-lyn/t-lyn-robotics-dark.svg" alt="T-Lyn Robotics" width="358" height="64"></a><p><svg viewBox="0 0 24 24" class="i i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Hà Nội, Việt Nam</p></div>
+      <div><strong>Nền tảng</strong><a href="platforms.html#aerial">Robot bay</a><a href="platforms.html#ground">Robot mặt đất</a><a href="platforms.html#underwater">Robot dưới nước</a><a href="builder.html">Cấu hình robot</a></div>
+      <div><strong>T-Lyn Robotics</strong><a href="applications.html">Ứng dụng</a><a href="technology.html">Công nghệ</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a></div>
+      <div><strong>Nghiên cứu</strong><a href="https://pairs-lab.github.io/">PAIRS Lab</a><a href="technology.html#research">Bài báo và mã nguồn</a></div>
     </div>
-  </footer>
+    <div class="foot-bottom"><p>© <span data-year>2026</span> T-Lyn Robotics. Không dùng cookie, không theo dõi.</p><div><a lang="en" hreflang="en" data-lang="en" href="../en/builder.html">English</a><a lang="vi" hreflang="vi" data-lang="vi" href="../vi/builder.html" aria-current="page">Tiếng Việt <svg viewBox="0 0 24 24" class="i i-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></a></div></div>
+  </div>
+</footer>
 </body>
 </html>

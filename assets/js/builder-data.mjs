@@ -66,21 +66,21 @@ export const S = {
   roadLaw: 'https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/55-vbhn-vpqh.pdf'
 };
 
-export const BRAND = 'Baylan';
+export const BRAND = 'T-Lyn Robotics';
 export const CONTACT = { email: 'hello@example.com', zalo: 'https://zalo.me/0383737713' };
 
 export const DOMAINS = ['aerial', 'ground', 'underwater'];
 
-/* symbol = id in assets/img/robots.svg, tag = domain tag class in site.css.
+/* tag = domain tag class in site.css. The robot images are the T-Lyn sprite, by domain key.
    name matches the domain tags on the other pages, phrase is used inside sentences. */
 export const DOMAIN_INFO = {
   aerial: { name: { en: 'Aerial', vi: 'Trên không' }, phrase: { en: 'an aerial robot', vi: 'robot bay' },
-    symbol: 'drone', tag: 'air' },
+    tag: 'air' },
   ground: { name: { en: 'Ground', vi: 'Mặt đất' }, phrase: { en: 'a ground robot', vi: 'robot mặt đất' },
-    symbol: 'rover', tag: 'ground' },
+    tag: 'ground' },
   underwater: {
     name: { en: 'Underwater', vi: 'Dưới nước' }, phrase: { en: 'an underwater robot', vi: 'robot dưới nước' },
-    symbol: 'rov', tag: 'water',
+    tag: 'water',
     status: { en: 'In development', vi: 'Đang phát triển' }
   }
 };
@@ -236,6 +236,10 @@ const AG = ['aerial', 'ground'];
    vin       input voltage range of the computer carrier, volts (6S regulator rule)
    radio     licence check for this radio in Vietnam (rule R18)
    src       source of every number shown for the item */
+/* A part photo is the maker's own product image, cut to 4:3 in assets/img/parts, credited with a link
+   to the page it came from. Only parts that are one exact maker product get a photo. */
+const photo = (id, by, src) => ({ img: 'parts/' + id + '.webp', credit: { by, src } });
+
 export const ITEMS = [
   /* 2 Onboard computer */
   { id: 'nx16', step: 'c', domains: ['aerial'], mass_g: 175, power_w: 25, power_q: Q.mode, vin: [7, 21],
@@ -257,6 +261,7 @@ export const ITEMS = [
     desc: { en: 'The computer of the indoor reference base (TurtleBot 4). Mass is not published.',
             vi: 'Máy tính của đế tham khảo trong nhà (TurtleBot 4). Khối lượng chưa được công bố.' } },
   { id: 'rpi4nav', step: 'c', domains: ['underwater'], inGuide: true, power_w: 5.07, power_q: Q.sum, src: [S.tb4Power, S.navigator],
+    ...photo('rpi4nav', 'Blue Robotics', S.navigator),
     name: { en: 'Raspberry Pi 4 with Navigator flight controller', vi: 'Raspberry Pi 4 với bộ điều khiển Navigator' },
     desc: { en: 'The electronics of the reference vehicle, inside the housing. Power is 4 W nominal for the Pi 4B plus 1.07 W typical for the Navigator.',
             vi: 'Bộ điện tử của xe tham khảo, đặt trong vỏ chịu áp. Công suất gồm 4 W danh định của Pi 4B cộng 1,07 W điển hình của Navigator.' } },
@@ -267,6 +272,7 @@ export const ITEMS = [
 
   /* 3 Navigation sensors */
   { id: 'd435i', step: 's', domains: AG, nav: true, mass_g: 75, power_w: 3.46, power_q: Q.max, src: [S.d435i, S.d400],
+    ...photo('d435i', 'RealSense', S.d435i),
     name: { en: 'RealSense D435i depth camera', vi: 'Camera chiều sâu RealSense D435i' },
     desc: { en: 'Stereo depth with a built-in IMU for visual-inertial odometry. Best from 0.3 to 3 m.',
             vi: 'Đo chiều sâu stereo, có IMU tích hợp cho định vị thị giác quán tính. Tốt nhất trong khoảng 0,3 đến 3 m.' } },
@@ -274,14 +280,17 @@ export const ITEMS = [
     name: { en: 'RealSense D455 depth camera', vi: 'Camera chiều sâu RealSense D455' },
     desc: { en: 'Larger stereo depth camera, 124 mm wide.', vi: 'Camera chiều sâu stereo cỡ lớn hơn, rộng 124 mm.' } },
   { id: 'oakd', step: 's', domains: AG, nav: true, mass_g: null, power_w: 6, power_q: Q.typ, src: [S.oakDSheet, S.oakD],
+    ...photo('oakd', 'Luxonis', 'https://shop.luxonis.com/products/oak-d'),
     name: { en: 'Luxonis OAK-D depth camera with AI', vi: 'Camera chiều sâu Luxonis OAK-D có AI' },
     desc: { en: 'Stereo depth and neural networks on the camera, 4 TOPS. Mass is not published.',
             vi: 'Đo chiều sâu stereo và chạy mạng nơ-ron ngay trên camera, 4 TOPS. Khối lượng chưa được công bố.' } },
   { id: 'oakdpro', step: 's', domains: ['ground'], nav: true, mass_g: null, power_w: 5, power_q: Q.nom, src: [S.tb4Power, S.oakDPro],
+    ...photo('oakdpro', 'Luxonis', 'https://shop.luxonis.com/products/oak-d-pro'),
     name: { en: 'Luxonis OAK-D Pro depth camera', vi: 'Camera chiều sâu Luxonis OAK-D Pro' },
     desc: { en: 'The camera of the indoor reference base, with an infrared dot projector and flood light. Mass is not published.',
             vi: 'Camera của đế tham khảo trong nhà, có máy chiếu điểm hồng ngoại và đèn chiếu hồng ngoại. Khối lượng chưa được công bố.' } },
   { id: 'mid360', step: 's', domains: AG, nav: true, mass_g: 265, power_w: 6.5, power_q: Q.avg, src: [S.mid360],
+    ...photo('mid360', 'Livox', 'https://www.livoxtech.com/mid-360'),
     name: { en: 'Livox Mid-360 3D LiDAR', vi: 'LiDAR 3D Livox Mid-360' },
     desc: { en: '360° 3D scans, 40 m range at 10% reflectivity. Rated IP67.',
             vi: 'Quét 3D 360°, tầm 40 m ở độ phản xạ 10%. Đạt chuẩn IP67.' } },
@@ -299,11 +308,11 @@ export const ITEMS = [
     desc: { en: 'Measures speed over the bottom from 0.05 to 50 m altitude, for dead reckoning and holding distance to a net.',
             vi: 'Đo vận tốc so với đáy ở độ cao từ 0,05 đến 50 m, dùng để tự định vị và giữ khoảng cách tới lưới.' } },
   { id: 'ping2', step: 's', domains: ['underwater'], wetted: true, mass_g: 187, mass_water_g: 100, power_w: 0.5, power_q: Q.typ,
-    depth_m: 300, src: [S.ping2],
+    depth_m: 300, src: [S.ping2], ...photo('ping2', 'Blue Robotics', S.ping2),
     name: { en: 'Ping2 echosounder (altimeter)', vi: 'Máy đo hồi âm Ping2 (đo độ cao so với đáy)' },
     desc: { en: 'Measures distance to the bottom from 0.3 to 100 m.', vi: 'Đo khoảng cách tới đáy từ 0,3 đến 100 m.' } },
   { id: 'ping360', step: 's', domains: ['underwater'], nav: true, wetted: true, mass_g: 510, mass_water_g: 175, power_w: 5, power_q: Q.max,
-    depth_m: 300, src: [S.ping360],
+    depth_m: 300, src: [S.ping360], ...photo('ping360', 'Blue Robotics', S.ping360),
     name: { en: 'Ping360 scanning imaging sonar', vi: 'Sonar quét ảnh Ping360' },
     desc: { en: 'Sees nets and structures in murky water, from 0.75 to 50 m.', vi: 'Nhìn thấy lưới và công trình trong nước đục, từ 0,75 đến 50 m.' } },
   { id: 'usbl', step: 's', domains: ['underwater'], nav: true, wetted: true, depth_m: null,
@@ -533,6 +542,7 @@ export const UI = {
                vi: 'Các mục cần sửa không ngăn bạn gửi cấu hình. Kỹ sư sẽ cùng bạn xử lý.' },
   sources: { en: 'Sources', vi: 'Nguồn' },
   sitePage: { en: 'our platforms page', vi: 'trang nền tảng của chúng tôi' },
+  imageFrom: { en: 'Image from {by}', vi: 'Ảnh từ {by}' },
   mass: { en: 'Mass', vi: 'Khối lượng' },
   inWater: { en: 'In water', vi: 'Trong nước' },
   power: { en: 'Power', vi: 'Công suất' },
