@@ -4,7 +4,7 @@
 
 # T-Lyn Robotics
 
-**Robots that find their way without GPS**
+**Safe robots that find their way without GPS**
 
 Website and robot builder of T-Lyn Robotics, a robotics spinoff of [PAIRS Lab](https://pairs-lab.github.io/), VNU University of Engineering and Technology, Hanoi
 
@@ -14,7 +14,7 @@ Website and robot builder of T-Lyn Robotics, a robotics spinoff of [PAIRS Lab](h
 
 </div>
 
-T-Lyn Robotics builds aerial, ground and underwater robots that map their surroundings and navigate on board, for inspection, farming, disaster response, security and research in Vietnam. This repository holds the company website. It is a static site in English and Vietnamese with no build step, so it runs for free on GitHub Pages or Cloudflare Pages.
+T-Lyn Robotics builds aerial, ground and underwater robots that map their surroundings, navigate on board and work safely beside people, for inspection, farming, disaster response, security and research in Vietnam. This repository holds the company website. It is a static site in English and Vietnamese with no build step, so it runs for free on GitHub Pages or Cloudflare Pages.
 
 <details>
 <summary><b>Contents</b></summary>

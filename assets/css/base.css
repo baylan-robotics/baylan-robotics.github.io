@@ -155,6 +155,8 @@ button { padding:0; border:0; background:transparent; }
 .site-nav > a[aria-current="page"], .site-nav .nav-toggle.is-current { color: var(--blue); }
 .site-nav > a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--blue); }
 .foot-bottom p { margin: 0; color: inherit; }
+/* Key words under the footer logo (safety and navigation without GPS) */
+.foot-main .foot-tag { display: block; margin-top: 10px; color: #fff; font-weight: 700; max-width: 22ch; line-height: 1.45; text-wrap: balance; }
 /* Five nav items since "Build a robot" joined the menu: keep labels on one line, tighten narrow desktops */
 .site-nav > a { white-space: nowrap; }
 @media (min-width: 991px) and (max-width: 1060px) {
