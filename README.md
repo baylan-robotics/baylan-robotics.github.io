@@ -37,7 +37,7 @@ T-Lyn Robotics builds aerial, ground and underwater robots that map their surrou
 |---|---|
 | Pages | Home, Platforms, Applications, Technology, About, Contact and Robot builder |
 | Languages | English and Vietnamese, with a switch on every page |
-| Applications | Ten jobs in Vietnam, each with sourced facts and a ready-made build |
+| Applications | Twelve jobs in Vietnam, each with sourced facts and a ready-made build |
 | Robot builder | Pick parts, see checks with sources, then share the build as a link, PDF, email or Zalo message |
 | Privacy | No cookies, no trackers and no forms. The language choice stays in the browser |
 | Cost | Zero. Plain HTML, CSS and JavaScript, a self-hosted font and no paid service |

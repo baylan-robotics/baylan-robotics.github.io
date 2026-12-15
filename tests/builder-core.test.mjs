@@ -70,7 +70,7 @@ test('short hash forms', () => {
 /* ---------- Presets and state helpers ---------- */
 
 test('each preset gives a valid state that keeps every listed part', () => {
-  assert.equal(PRESETS.length, 10);
+  assert.equal(PRESETS.length, 12);
   for (const p of PRESETS) {
     const st = core.applyPreset(p.id);
     assert.deepEqual(core.normalize(st), st, p.id);

@@ -464,6 +464,14 @@ export const PRESETS = [
   { id: 'structures', name: { en: 'Bridges, tunnels and plants', vi: 'Cầu, hầm và nhà máy' },
     d: 'aerial', p: 'quad-500', c: 'nx16', s: ['d435i', 'mid360'], m: ['rgb', 'rec'],
     r: ['sik100', 'ip24'], k: ['batt', 'charger', 'gcs'], w: ['slam', 'train', 'support'] },
+  /* Close, no-contact survey of old buildings. GNSS helps outside, the map carries the flight under eaves and in halls. */
+  { id: 'heritage', name: { en: 'Historic buildings and heritage sites', vi: 'Di tích và công trình lịch sử' },
+    d: 'aerial', p: 'quad-500', c: 'nx16', s: ['d435i', 'mid360', 'gnss'], m: ['rgb', 'rec'],
+    r: ['sik100', 'ip24'], k: ['batt', 'charger', 'gcs', 'case'], w: ['slam', 'train', 'support'] },
+  /* Indoor rounds between racks, no satellite signal at all. */
+  { id: 'warehouse', name: { en: 'Warehouses and logistics hubs', vi: 'Kho hàng và trung tâm logistics' },
+    d: 'ground', p: 'base-indoor', c: 'nx16g', s: ['oakdpro', 'rplidar'], m: ['rgb', 'thermal', 'rec'],
+    r: ['ip24'], k: ['charger', 'gcs'], w: ['slam', 'train', 'support'] },
   { id: 'patrol', name: { en: 'Site security patrol', vi: 'Tuần tra an ninh' },
     d: 'ground', p: 'base-outdoor', c: 'nx16g', s: ['mid360'], m: ['rgb', 'thermal', 'rec'],
     r: ['cell', 'ip24'], k: ['bigbatt', 'charger', 'gcs'], w: ['slam', 'train', 'support'] },
