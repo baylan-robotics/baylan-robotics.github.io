@@ -115,7 +115,7 @@ export const STEPS = [
   { key: 's', multi: true, name: { en: 'Navigation sensors', vi: 'Cảm biến định vị' },
     hint: { en: 'Choose any. The robot localizes against what these sensors map.',
             vi: 'Chọn tùy ý. Robot tự định vị dựa trên bản đồ do các cảm biến này tạo ra.' } },
-  { key: 'm', multi: true, name: { en: 'Mission payload', vi: 'Thiết bị nhiệm vụ' },
+  { key: 'm', multi: true, optional: true, name: { en: 'Mission payload', vi: 'Thiết bị nhiệm vụ' },
     hint: { en: 'Choose any. What the robot must see, carry or do at the site.',
             vi: 'Chọn tùy ý. Những gì robot cần quan sát, mang theo hoặc thực hiện tại hiện trường.' } },
   { key: 'r', multi: true, name: { en: 'Communication', vi: 'Liên lạc' },
@@ -139,14 +139,14 @@ export const KINDS = {
     { key: 'fc', name: { en: 'Flight controller', vi: 'Bộ điều khiển bay' } },
     { key: 'rx', name: { en: 'Remote control receiver', vi: 'Bộ thu điều khiển từ xa' } },
     { key: 'tx', name: { en: 'Remote control transmitter', vi: 'Tay điều khiển từ xa' } },
-    { key: 'power', name: { en: 'Power regulator', vi: 'Bộ ổn áp' } },
-    { key: 'safety', name: { en: 'Parachute', vi: 'Dù an toàn' } }
+    { key: 'power', optional: true, name: { en: 'Power regulator', vi: 'Bộ ổn áp' } },
+    { key: 'safety', optional: true, name: { en: 'Parachute', vi: 'Dù an toàn' } }
   ],
   s: [
     { key: 'cam', name: { en: 'Depth cameras', vi: 'Camera chiều sâu' } },
     { key: 'lidar', name: { en: 'LiDAR', vi: 'LiDAR' } },
-    { key: 'near', name: { en: 'Height above ground', vi: 'Độ cao so với mặt đất' } },
-    { key: 'pos', name: { en: 'Satellite position', vi: 'Định vị vệ tinh' } },
+    { key: 'near', optional: true, name: { en: 'Height above ground', vi: 'Độ cao so với mặt đất' } },
+    { key: 'pos', optional: true, name: { en: 'Satellite position', vi: 'Định vị vệ tinh' } },
     { key: 'sound', name: { en: 'Sonar and acoustics', vi: 'Sonar và âm học' } }
   ],
   m: [
@@ -160,14 +160,14 @@ export const KINDS = {
   r: [
     { key: 'telem', name: { en: 'Telemetry radios', vi: 'Radio telemetry' } },
     { key: 'link', name: { en: 'Video and data links', vi: 'Đường truyền video và dữ liệu' } },
-    { key: 'mobile', name: { en: 'Mobile network', vi: 'Mạng di động' } },
-    { key: 'sat', name: { en: 'Satellite', vi: 'Vệ tinh' } },
+    { key: 'mobile', optional: true, name: { en: 'Mobile network', vi: 'Mạng di động' } },
+    { key: 'sat', optional: true, name: { en: 'Satellite', vi: 'Vệ tinh' } },
     { key: 'topside', name: { en: 'Topside interface', vi: 'Giao tiếp trên bờ' } }
   ],
   k: [
     { key: 'pack', name: { en: 'Batteries', vi: 'Pin' } },
     { key: 'base', name: { en: 'Charging and ground station', vi: 'Sạc và trạm mặt đất' } },
-    { key: 'tool', name: { en: 'Cables and tools', vi: 'Dây cáp và dụng cụ' } }
+    { key: 'tool', optional: true, name: { en: 'Cables and tools', vi: 'Dây cáp và dụng cụ' } }
   ]
 };
 
@@ -180,7 +180,7 @@ export const PLATFORMS = [
     desc: { en: 'The PAIRS Lab design with a 3D-printed frame, an NVIDIA Jetson computer and a RealSense depth camera. Payload is confirmed per build.',
             vi: 'Thiết kế của PAIRS Lab với khung in 3D, máy tính NVIDIA Jetson và camera chiều sâu RealSense. Tải trọng được xác nhận theo từng cấu hình.' },
     guide: null },
-  { id: 'quad-500', domain: 'aerial', pack: '4S',
+  { id: 'quad-500', domain: 'aerial', pack: '4S', kit: ['fr-x500'],
     name: { en: 'Standard quadrotor, 500 mm class', vi: 'Quadrotor tiêu chuẩn, cỡ 500 mm' },
     desc: { en: 'Outdoor mapping and inspection with a depth camera or a compact LiDAR.',
             vi: 'Lập bản đồ và kiểm tra ngoài trời với camera chiều sâu hoặc LiDAR gọn nhẹ.' },
@@ -602,6 +602,7 @@ export const UI = {
   openStep: { en: 'Open step {step}', vi: 'Mở bước {step}' },
   change: { en: 'change', vi: 'thay đổi' },
   housing: { en: 'Housing', vi: 'Vỏ chịu áp' },
+  optional: { en: '(optional)', vi: '(tùy chọn)' },
   tether: { en: 'Tether', vi: 'Cáp' },
   tetherLength: { en: 'Tether length', vi: 'Chiều dài cáp' },
   tetherHint: { en: 'Underwater robots talk to the surface over the tether. Radio does not reach below the surface.',

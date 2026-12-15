@@ -407,6 +407,13 @@ test('every item of a grouped step sits in one known group, and every group is u
   }
 });
 
+test('transmitters and tools stay on the ground, and the drone itself stays out of the module totals', () => {
+  for (const it of ITEMS) {
+    if (it.kind === 'tx' || it.kind === 'tool') assert.equal(it.onboard, false, it.id);
+    if (it.step === 'f' && ['frame', 'motor', 'esc', 'prop', 'fc', 'rx'].includes(it.kind)) assert.equal(it.airframe, true, it.id);
+  }
+});
+
 test('item ids survive a share link, which lowercases them', () => {
   for (const it of ITEMS) assert.match(it.id, /^[a-z0-9-]+$/, it.id);
   const ids = ITEMS.map((it) => it.id);
@@ -483,7 +490,8 @@ test('builder pages keep the shared chrome, one h1 and no colons in visible text
 });
 
 test('every option a visitor can pick shows a real photo with a credit', () => {
-  const opts = [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS.filter((x) => !x.hidden)];
+  /* Parts still waiting for a photo are hidden and cannot be picked (tested above). */
+  const opts = [...PLATFORMS, ...HOUSINGS, ...TETHERS, ...ITEMS.filter((x) => !x.hidden && !x.pending)];
   for (const o of opts) {
     assert.ok(o.img, o.id + ' has a photo');
     assert.ok(existsSync(new URL('../assets/img/' + o.img, import.meta.url)), o.id + ' photo file exists');

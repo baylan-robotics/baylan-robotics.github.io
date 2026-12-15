@@ -262,13 +262,13 @@ function stepEl(step) {
      drone shop. A group with nothing for this robot type is left out. */
   const opts = KINDS[step.key]
     ? KINDS[step.key].map((k) => [k, list.filter((o) => o.kind === k.key)]).filter(([, l]) => l.length)
-      .map(([k, l]) => subGroup(txt(k.name), l.map(card)))
+      .map(([k, l]) => subGroup([txt(k.name), optionalTag(k)], l.map(card)))
     : h('div', { class: 'b-opts' }, list.map(card));
   return h('section', { class: 'b-view b-view--step', id, 'data-view': step.key, 'aria-labelledby': id + '-title' },
     h('fieldset', { class: 'b-step', 'aria-describedby': id + '-hint' },
       h('legend', { class: 'b-step__legend' },
         h('h2', { class: 'b-view__title', id: id + '-title', tabindex: '-1' },
-          h('span', { class: 'b-view__n' }, String(step.n)), ' ', txt(step.name))),
+          h('span', { class: 'b-view__n' }, String(step.n)), ' ', txt(step.name), optionalTag(step))),
       h('p', { class: 'b-view__hint', id: id + '-hint' }, hint),
       h('div', { class: 'b-stepchecks', 'data-step-checks': step.key }),
       water && step.key === 'p' ? inDevNotice() : null,
@@ -279,6 +279,9 @@ function stepEl(step) {
       water && step.key === 'r' ? tetherGroup() : null),
     pagerEl(step.key));
 }
+
+/* A step or group a working robot can do without carries a quiet (optional) after its name. */
+const optionalTag = (x) => (x.optional ? [' ', h('span', { class: 'b-optional' }, tr('optional'))] : null);
 
 function subGroup(title, kids, extra) {
   return h('fieldset', { class: 'b-sub' },

@@ -1,0 +1,2903 @@
+[
+ {
+  "id": "fr-f450",
+  "step": "f",
+  "kind": "frame",
+  "by": "DJI",
+  "page": "https://www-v1.dji.com/flame-wheel-arf.html",
+  "name": {
+   "en": "DJI Flame Wheel F450 frame, 450 mm quad",
+   "vi": "Khung DJI Flame Wheel F450, quad 450 mm"
+  },
+  "desc": {
+   "en": "A small four-arm frame for take-off weights of 800 to 1600 g on 3S or 4S packs. Mass is the frame alone.",
+   "vi": "Khung bốn tay cỡ nhỏ cho khối lượng cất cánh 800 đến 1600 g với pin 3S hoặc 4S. Khối lượng là riêng phần khung."
+  },
+  "mass_g": 282,
+  "src": [
+   "https://www-v1.dji.com/flame-wheel-arf/spec.html"
+  ],
+  "group": "frame",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fr-x500",
+  "step": "f",
+  "kind": "frame",
+  "by": "Holybro",
+  "page": "https://holybro.com/products/x500-v2-kits",
+  "name": {
+   "en": "Holybro X500 V2 frame, 500 mm quad",
+   "vi": "Khung Holybro X500 V2, quad 500 mm"
+  },
+  "desc": {
+   "en": "A 500 mm quad frame kit. Holybro gives a payload of about 1 kg with a 4S 5000 mAh pack at 70% throttle.",
+   "vi": "Bộ khung quad 500 mm. Holybro công bố tải khoảng 1 kg với pin 4S 5000 mAh ở 70% ga."
+  },
+  "mass_g": 610,
+  "src": [
+   "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2"
+  ],
+  "group": "frame",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fr-t650",
+  "step": "f",
+  "kind": "frame",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "Tarot Iron Man 650 foldable frame, 650 mm quad",
+   "vi": "Khung gập Tarot Iron Man 650, quad 650 mm"
+  },
+  "desc": {
+   "en": "A foldable 650 mm quad frame for larger payloads. Mass and payload are confirmed with the maker before a quote.",
+   "vi": "Khung quad gập 650 mm cho tải lớn hơn. Khối lượng và tải trọng được xác nhận với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "src": [],
+  "group": "frame",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fr-t18",
+  "step": "f",
+  "kind": "frame",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "Tarot T18 foldable frame, eight arms",
+   "vi": "Khung gập Tarot T18, tám tay"
+  },
+  "desc": {
+   "en": "A large foldable eight-arm frame for heavy payloads. Availability and figures are checked with the maker before a quote.",
+   "vi": "Khung tám tay gập cỡ lớn cho tải nặng. Tình trạng hàng và số liệu được kiểm tra với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "src": [],
+  "group": "frame",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-air2216",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=1220",
+  "name": {
+   "en": "T-Motor AIR2216 II motor, 920 KV",
+   "vi": "Động cơ T-Motor AIR2216 II, 920 KV"
+  },
+  "desc": {
+   "en": "For 10 inch propellers on 4S. T-Motor measures 1332 g of thrust at full throttle with a T1045 propeller. Sold as the Air Gear 450 II set.",
+   "vi": "Cho cánh 10 inch với pin 4S. T-Motor đo được lực đẩy 1332 g ở mức ga tối đa với cánh T1045. Bán theo bộ Air Gear 450 II."
+  },
+  "mass_g": 64,
+  "power_w": 272,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods.php?id=1220"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-mn2212",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods-388-MN2212-V20.html",
+  "name": {
+   "en": "T-Motor MN2212 V2.0 motor, 920 KV",
+   "vi": "Động cơ T-Motor MN2212 V2.0, 920 KV"
+  },
+  "desc": {
+   "en": "For 2S to 4S packs. T-Motor measures 617 g of thrust on 3S with a 9.5 inch propeller. Mass includes the cables.",
+   "vi": "Cho pin 2S đến 4S. T-Motor đo được lực đẩy 617 g với pin 3S và cánh 9,5 inch. Khối lượng gồm cả dây."
+  },
+  "mass_g": 65,
+  "power_w": 220,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods-388-MN2212-V20.html"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-mn3510",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=337",
+  "name": {
+   "en": "T-Motor MN3510 motor, 700 KV",
+   "vi": "Động cơ T-Motor MN3510, 700 KV"
+  },
+  "desc": {
+   "en": "For 3S and 4S packs. T-Motor measures 1800 g of thrust on 4S with a 13 inch propeller. Mass includes the cables.",
+   "vi": "Cho pin 3S và 4S. T-Motor đo được lực đẩy 1800 g với pin 4S và cánh 13 inch. Khối lượng gồm cả dây."
+  },
+  "mass_g": 118,
+  "power_w": 555,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods.php?id=337"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-mn4112",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/product/mn4112-motor-navigator-type.html",
+  "name": {
+   "en": "T-Motor MN4112 motor, 320 KV",
+   "vi": "Động cơ T-Motor MN4112, 320 KV"
+  },
+  "desc": {
+   "en": "For 6S packs. T-Motor measures 3639 g of thrust with a 17 inch propeller. Mass includes the cable.",
+   "vi": "Cho pin 6S. T-Motor đo được lực đẩy 3639 g với cánh 17 inch. Khối lượng gồm cả dây."
+  },
+  "mass_g": 172,
+  "power_w": 910,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/product/mn4112-motor-navigator-type.html"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-mn4116",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=1205",
+  "name": {
+   "en": "T-Motor MN4116 motor, 450 KV",
+   "vi": "Động cơ T-Motor MN4116, 450 KV"
+  },
+  "desc": {
+   "en": "For 6S packs, with 5.1 kg of maximum thrust from T-Motor. Mass includes the cable.",
+   "vi": "Cho pin 6S, lực đẩy tối đa 5,1 kg theo T-Motor. Khối lượng gồm cả dây."
+  },
+  "mass_g": 212,
+  "power_w": 1210,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods.php?id=1205"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-mn501",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=695",
+  "name": {
+   "en": "T-Motor MN501-S motor, 360 KV",
+   "vi": "Động cơ T-Motor MN501-S, 360 KV"
+  },
+  "desc": {
+   "en": "For 6S packs, rated IP45. T-Motor measures 4644 g of thrust with an 18 inch propeller.",
+   "vi": "Cho pin 6S, đạt chuẩn IP45. T-Motor đo được lực đẩy 4644 g với cánh 18 inch."
+  },
+  "mass_g": 175,
+  "power_w": 1000,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods.php?id=695"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-u12",
+  "step": "f",
+  "kind": "motor",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=1070",
+  "name": {
+   "en": "T-Motor U12 II motor, 120 KV",
+   "vi": "Động cơ T-Motor U12 II, 120 KV"
+  },
+  "desc": {
+   "en": "For heavy drones on 10S to 14S packs. T-Motor measures 20.4 kg of thrust at 48 V with a 30 inch propeller.",
+   "vi": "Cho drone tải nặng với pin 10S đến 14S. T-Motor đo được lực đẩy 20,4 kg ở 48 V với cánh 30 inch."
+  },
+  "mass_g": 778,
+  "power_w": 1080,
+  "power_q": "max",
+  "src": [
+   "https://store.tmotor.com/goods.php?id=1070"
+  ],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "mo-tarot4114",
+  "step": "f",
+  "kind": "motor",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "Tarot 4114 motor, 320 KV",
+   "vi": "Động cơ Tarot 4114, 320 KV"
+  },
+  "desc": {
+   "en": "A 320 KV motor for 6S packs. Mass and thrust are confirmed with the maker before a quote.",
+   "vi": "Động cơ 320 KV cho pin 6S. Khối lượng và lực đẩy được xác nhận với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [],
+  "group": "motor",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "esc-41a",
+  "step": "f",
+  "kind": "esc",
+  "by": "Turnigy",
+  "page": "https://hobbyking.com/en_us/turnigy-multistar-32bit-41a-race-spec-esc-2-5s-opto.html",
+  "name": {
+   "en": "Turnigy MultiStar BLHeli_32 speed controller, 41 A",
+   "vi": "Bộ điều tốc Turnigy MultiStar BLHeli_32, 41 A"
+  },
+  "desc": {
+   "en": "41 A speed controller for 2S to 5S packs. Opto type, so it has no BEC.",
+   "vi": "Bộ điều tốc 41 A cho pin 2S đến 5S. Loại opto nên không có BEC."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://hobbyking.com/en_us/turnigy-multistar-32bit-41a-race-spec-esc-2-5s-opto.html"
+  ],
+  "group": "esc",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "esc-51a",
+  "step": "f",
+  "kind": "esc",
+  "by": "Turnigy",
+  "page": "https://hobbyking.com/en_us/turnigy-multistar-32bit-51a-race-spec-esc-2-6s-opto.html",
+  "name": {
+   "en": "Turnigy MultiStar BLHeli_32 speed controller, 51 A",
+   "vi": "Bộ điều tốc Turnigy MultiStar BLHeli_32, 51 A"
+  },
+  "desc": {
+   "en": "51 A speed controller for 2S to 6S packs. Opto type, so it has no BEC.",
+   "vi": "Bộ điều tốc 51 A cho pin 2S đến 6S. Loại opto nên không có BEC."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://hobbyking.com/en_us/turnigy-multistar-32bit-51a-race-spec-esc-2-6s-opto.html"
+  ],
+  "group": "esc",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-1045",
+  "step": "f",
+  "kind": "prop",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "Tarot 1045 propellers, 10 inch",
+   "vi": "Cánh quạt Tarot 1045, 10 inch"
+  },
+  "desc": {
+   "en": "10 by 4.5 inch propellers for small quads.",
+   "vi": "Cánh quạt 10 x 4,5 inch cho quad cỡ nhỏ."
+  },
+  "mass_g": null,
+  "src": [],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-1555",
+  "step": "f",
+  "kind": "prop",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "Tarot 1555 carbon propellers, 15 inch",
+   "vi": "Cánh quạt carbon Tarot 1555, 15 inch"
+  },
+  "desc": {
+   "en": "15 by 5.5 inch carbon propellers.",
+   "vi": "Cánh quạt carbon 15 x 5,5 inch."
+  },
+  "mass_g": null,
+  "src": [],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-9450",
+  "step": "f",
+  "kind": "prop",
+  "by": "DJI",
+  "page": "https://www.dji.com/e310",
+  "name": {
+   "en": "DJI 9450 propellers, 9.4 inch",
+   "vi": "Cánh quạt DJI 9450, 9,4 inch"
+  },
+  "desc": {
+   "en": "9.4 by 5.0 inch propellers from the DJI E310 power system. Mass is one propeller.",
+   "vi": "Cánh quạt 9,4 x 5,0 inch của hệ động lực DJI E310. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 13,
+  "src": [
+   "https://www-v1.dji.com/e310/spec.html"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-p13",
+  "step": "f",
+  "kind": "prop",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=379",
+  "name": {
+   "en": "T-Motor P13x4.4 carbon propellers",
+   "vi": "Cánh quạt carbon T-Motor P13x4.4"
+  },
+  "desc": {
+   "en": "13 by 4.4 inch carbon propellers, rated up to 4.5 kg of thrust. Mass is one propeller.",
+   "vi": "Cánh quạt carbon 13 x 4,4 inch, chịu lực đẩy tới 4,5 kg. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 14.2,
+  "src": [
+   "https://store.tmotor.com/goods.php?id=379"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-p15",
+  "step": "f",
+  "kind": "prop",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=381",
+  "name": {
+   "en": "T-Motor P15x5 carbon propellers",
+   "vi": "Cánh quạt carbon T-Motor P15x5"
+  },
+  "desc": {
+   "en": "15 by 5 inch carbon propellers, rated up to 6 kg of thrust. Mass is one propeller.",
+   "vi": "Cánh quạt carbon 15 x 5 inch, chịu lực đẩy tới 6 kg. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 21,
+  "src": [
+   "https://store.tmotor.com/goods.php?id=381"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-p16",
+  "step": "f",
+  "kind": "prop",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=382",
+  "name": {
+   "en": "T-Motor P16x5.4 carbon propellers",
+   "vi": "Cánh quạt carbon T-Motor P16x5.4"
+  },
+  "desc": {
+   "en": "16 by 5.4 inch carbon propellers, rated up to 7 kg of thrust. Mass is one propeller.",
+   "vi": "Cánh quạt carbon 16 x 5,4 inch, chịu lực đẩy tới 7 kg. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 25,
+  "src": [
+   "https://store.tmotor.com/goods.php?id=382"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-p18",
+  "step": "f",
+  "kind": "prop",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=384",
+  "name": {
+   "en": "T-Motor P18x6.1 carbon propellers",
+   "vi": "Cánh quạt carbon T-Motor P18x6.1"
+  },
+  "desc": {
+   "en": "18 by 6.1 inch carbon propellers, rated up to 8.2 kg of thrust. Mass is one propeller.",
+   "vi": "Cánh quạt carbon 18 x 6,1 inch, chịu lực đẩy tới 8,2 kg. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 31.5,
+  "src": [
+   "https://store.tmotor.com/goods.php?id=384"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "pr-g30",
+  "step": "f",
+  "kind": "prop",
+  "by": "T-Motor",
+  "page": "https://store.tmotor.com/goods.php?id=411",
+  "name": {
+   "en": "T-Motor G30x10.5 carbon propellers",
+   "vi": "Cánh quạt carbon T-Motor G30x10.5"
+  },
+  "desc": {
+   "en": "30 by 10.5 inch carbon propellers for very large drones, rated up to 33 kg of thrust. Mass is one propeller.",
+   "vi": "Cánh quạt carbon 30 x 10,5 inch cho drone rất lớn, chịu lực đẩy tới 33 kg. Khối lượng tính cho một cánh."
+  },
+  "mass_g": 97,
+  "src": [
+   "https://store.tmotor.com/goods.php?id=411"
+  ],
+  "group": "prop",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fc-6c",
+  "step": "f",
+  "kind": "fc",
+  "by": "Holybro",
+  "page": "https://holybro.com/products/pixhawk-6c",
+  "name": {
+   "en": "Holybro Pixhawk 6C flight controller",
+   "vi": "Bộ điều khiển bay Holybro Pixhawk 6C"
+  },
+  "desc": {
+   "en": "Flight controller with an STM32H743 processor and a separate IO processor. Mass is the aluminium case version, the plastic case weighs 34.6 g.",
+   "vi": "Bộ điều khiển bay với vi xử lý STM32H743 và vi xử lý IO riêng. Khối lượng là bản vỏ nhôm, bản vỏ nhựa nặng 34,6 g."
+  },
+  "mass_g": 59.3,
+  "power_w": null,
+  "src": [
+   "https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification"
+  ],
+  "group": "fc",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fc-6x",
+  "step": "f",
+  "kind": "fc",
+  "by": "Holybro",
+  "page": "https://holybro.com/products/pixhawk-6x",
+  "name": {
+   "en": "Holybro Pixhawk 6X flight controller",
+   "vi": "Bộ điều khiển bay Holybro Pixhawk 6X"
+  },
+  "desc": {
+   "en": "Flight controller module with an STM32H753 processor on a baseboard. The module weighs 23 g and the standard baseboard 51 g.",
+   "vi": "Mô-đun điều khiển bay với vi xử lý STM32H753 gắn trên bo nền. Mô-đun nặng 23 g, bo nền tiêu chuẩn nặng 51 g."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.holybro.com/autopilot/pixhawk-6x/technical-specification"
+  ],
+  "group": "fc",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "fc-cube",
+  "step": "f",
+  "kind": "fc",
+  "by": "CubePilot",
+  "page": "https://docs.cubepilot.org",
+  "name": {
+   "en": "CubePilot Cube Orange+ flight controller",
+   "vi": "Bộ điều khiển bay CubePilot Cube Orange+"
+  },
+  "desc": {
+   "en": "Flight controller cube that plugs into a carrier board. Mass is confirmed with the maker before a quote.",
+   "vi": "Bộ điều khiển bay dạng khối cắm vào bo mang. Khối lượng được xác nhận với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.cubepilot.org"
+  ],
+  "group": "fc",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "rx-rxsr",
+  "step": "f",
+  "kind": "rx",
+  "by": "FrSky",
+  "page": "https://www.frsky-rc.com/product/r-xsr/",
+  "name": {
+   "en": "FrSky R-XSR receiver, 2.4 GHz",
+   "vi": "Bộ thu FrSky R-XSR, 2,4 GHz"
+  },
+  "desc": {
+   "en": "16 channel receiver for FrSky ACCST D16 and ACCESS radios. Draws 70 mA at 5 V.",
+   "vi": "Bộ thu 16 kênh cho tay điều khiển FrSky ACCST D16 và ACCESS. Dòng tiêu thụ 70 mA ở 5 V."
+  },
+  "mass_g": 1.5,
+  "power_w": 0.35,
+  "power_q": "nom",
+  "src": [
+   "https://www.frsky-rc.com/product/r-xsr/"
+  ],
+  "group": "rx",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "rx-ep2",
+  "step": "f",
+  "kind": "rx",
+  "by": "Happymodel",
+  "page": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
+  "name": {
+   "en": "Happymodel EP2 ExpressLRS receiver, 2.4 GHz",
+   "vi": "Bộ thu Happymodel EP2 ExpressLRS, 2,4 GHz"
+  },
+  "desc": {
+   "en": "Tiny ExpressLRS receiver with a built-in ceramic antenna and refresh rates up to 500 Hz.",
+   "vi": "Bộ thu ExpressLRS siêu nhỏ có ăng-ten gốm tích hợp, tốc độ làm mới tới 500 Hz."
+  },
+  "mass_g": 0.44,
+  "power_w": null,
+  "src": [
+   "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/"
+  ],
+  "group": "rx",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "rx-es900",
+  "step": "f",
+  "kind": "rx",
+  "by": "Happymodel",
+  "page": "https://www.happymodel.cn/index.php/2021/02/19/expresslrs-module-es915tx-long-range-915mhz-transmitter-and-es915rx-receiver/",
+  "name": {
+   "en": "Happymodel ES900RX ExpressLRS receiver, 868 or 915 MHz",
+   "vi": "Bộ thu Happymodel ES900RX ExpressLRS, 868 hoặc 915 MHz"
+  },
+  "desc": {
+   "en": "Long range ExpressLRS receiver that also sends telemetry. Mass excludes the antenna, current is about 100 mA at 5 V.",
+   "vi": "Bộ thu ExpressLRS tầm xa, có phát telemetry. Khối lượng chưa gồm ăng-ten, dòng khoảng 100 mA ở 5 V."
+  },
+  "mass_g": 0.6,
+  "power_w": 0.5,
+  "power_q": "nom",
+  "src": [
+   "https://www.happymodel.cn/index.php/2021/02/19/expresslrs-module-es915tx-long-range-915mhz-transmitter-and-es915rx-receiver/"
+  ],
+  "group": "rx",
+  "radio": {
+   "level": "block",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "An 868 or 915 MHz radio link needs a licence in Vietnam",
+    "vi": "Đường truyền radio 868 hoặc 915 MHz cần giấy phép tại Việt Nam"
+   },
+   "text": {
+    "en": "Vietnam does not exempt 863 to 870 MHz, and exempts only 918.4 to 923 MHz at 25 mW ERP with listen before talk or a duty cycle of 1% or less. Get a radio licence before use, or choose a 2.4 GHz link.",
+    "vi": "Việt Nam không miễn giấy phép cho băng 863 đến 870 MHz, và chỉ miễn băng 918,4 đến 923 MHz ở 25 mW ERP khi có nghe trước khi phát hoặc chu kỳ phát từ 1% trở xuống. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn đường truyền 2,4 GHz."
+   }
+  },
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "rx-r81",
+  "step": "f",
+  "kind": "rx",
+  "by": "RadioMaster",
+  "page": "https://www.radiomasterrc.com/products/r81-receiver",
+  "name": {
+   "en": "RadioMaster R81 receiver, 2.4 GHz",
+   "vi": "Bộ thu RadioMaster R81, 2,4 GHz"
+  },
+  "desc": {
+   "en": "Small receiver for FrSky D8 and D16 compatible radios.",
+   "vi": "Bộ thu nhỏ cho tay điều khiển tương thích FrSky D8 và D16."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.radiomasterrc.com/products/r81-receiver"
+  ],
+  "group": "rx",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "rx-rp3",
+  "step": "f",
+  "kind": "rx",
+  "by": "RadioMaster",
+  "page": "https://www.radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver",
+  "name": {
+   "en": "RadioMaster RP3 ExpressLRS receiver, 2.4 GHz",
+   "vi": "Bộ thu RadioMaster RP3 ExpressLRS, 2,4 GHz"
+  },
+  "desc": {
+   "en": "Nano ExpressLRS receiver for 2.4 GHz links.",
+   "vi": "Bộ thu ExpressLRS cỡ nano cho đường truyền 2,4 GHz."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver"
+  ],
+  "group": "rx",
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "tx-crossfire",
+  "step": "f",
+  "kind": "tx",
+  "by": "Team BlackSheep",
+  "page": "https://www.team-blacksheep.com/products/prod:crossfire_micro_tx",
+  "name": {
+   "en": "TBS Crossfire Micro TX V2 module, 868 or 915 MHz",
+   "vi": "Mô-đun TBS Crossfire Micro TX V2, 868 hoặc 915 MHz"
+  },
+  "desc": {
+   "en": "Long range module that plugs into the bay of a hand transmitter, with output set from 25 mW to 1 W.",
+   "vi": "Mô-đun tầm xa cắm vào khe của tay điều khiển, công suất đặt từ 25 mW đến 1 W."
+  },
+  "mass_g": 48,
+  "power_w": 2,
+  "power_q": "max",
+  "src": [
+   "https://www.team-blacksheep.com/products/prod:crossfire_micro_tx"
+  ],
+  "domains": [
+   "aerial"
+  ],
+  "onboard": false,
+  "radio": {
+   "level": "block",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "An 868 or 915 MHz radio link needs a licence in Vietnam",
+    "vi": "Đường truyền radio 868 hoặc 915 MHz cần giấy phép tại Việt Nam"
+   },
+   "text": {
+    "en": "Vietnam does not exempt 863 to 870 MHz, and exempts only 918.4 to 923 MHz at 25 mW ERP with listen before talk or a duty cycle of 1% or less. Get a radio licence before use, or choose a 2.4 GHz link.",
+    "vi": "Việt Nam không miễn giấy phép cho băng 863 đến 870 MHz, và chỉ miễn băng 918,4 đến 923 MHz ở 25 mW ERP khi có nghe trước khi phát hoặc chu kỳ phát từ 1% trở xuống. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn đường truyền 2,4 GHz."
+   }
+  }
+ },
+ {
+  "id": "tx-x20",
+  "step": "f",
+  "kind": "tx",
+  "by": "FrSky",
+  "page": "https://www.frsky-rc.com/product/tandem-x20-hd/",
+  "name": {
+   "en": "FrSky Tandem X20 HD transmitter",
+   "vi": "Tay điều khiển FrSky Tandem X20 HD"
+  },
+  "desc": {
+   "en": "24 channel hand transmitter with 2.4 GHz and 900 MHz radios and a touch screen that also shows HD video. Mass is without battery.",
+   "vi": "Tay điều khiển 24 kênh có radio 2,4 GHz và 900 MHz, màn hình cảm ứng hiển thị được video HD. Khối lượng chưa gồm pin."
+  },
+  "mass_g": 833,
+  "power_w": null,
+  "src": [
+   "https://www.frsky-rc.com/product/tandem-x20-hd/"
+  ],
+  "group": "tx",
+  "domains": [
+   "aerial"
+  ],
+  "onboard": false,
+  "radio": {
+   "level": "info",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "Remote control at 2.4 GHz within licence-exempt power",
+    "vi": "Điều khiển từ xa 2,4 GHz trong mức miễn giấy phép"
+   },
+   "text": {
+    "en": "Vietnam exempts remote control links in 2400 to 2483.5 MHz up to 100 mW EIRP. Many transmitters can send more, so the output is locked at or below this level before use. Its 900 MHz radio is exempt only in 918.4 to 923 MHz at 25 mW ERP with listen before talk or a 1% duty cycle, so it stays off unless set that way or licensed.",
+    "vi": "Việt Nam miễn giấy phép cho điều khiển từ xa ở băng 2400 đến 2483,5 MHz tới 100 mW EIRP. Nhiều tay điều khiển có thể phát mạnh hơn, nên công suất được khóa ở mức này hoặc thấp hơn trước khi dùng. Radio 900 MHz của thiết bị chỉ được miễn ở băng 918,4 đến 923 MHz với 25 mW ERP, có nghe trước khi phát hoặc chu kỳ phát 1%, nên được tắt nếu không đặt như vậy hoặc không có giấy phép."
+   }
+  }
+ },
+ {
+  "id": "tx-t12",
+  "step": "f",
+  "kind": "tx",
+  "by": "Jumper",
+  "page": "https://www.jumper-rc.com/transmitters/t12-max/",
+  "name": {
+   "en": "Jumper T12 MAX transmitter, ExpressLRS 2.4 GHz",
+   "vi": "Tay điều khiển Jumper T12 MAX, ExpressLRS 2,4 GHz"
+  },
+  "desc": {
+   "en": "Hand transmitter with built-in ExpressLRS, Hall sensor sticks and a module bay.",
+   "vi": "Tay điều khiển tích hợp ExpressLRS, cần gạt cảm biến Hall và khe mô-đun."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.jumper-rc.com/transmitters/t12-max/"
+  ],
+  "group": "tx",
+  "domains": [
+   "aerial"
+  ],
+  "onboard": false,
+  "radio": {
+   "level": "info",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "Remote control at 2.4 GHz within licence-exempt power",
+    "vi": "Điều khiển từ xa 2,4 GHz trong mức miễn giấy phép"
+   },
+   "text": {
+    "en": "Vietnam exempts remote control links in 2400 to 2483.5 MHz up to 100 mW EIRP. Many transmitters can send more, so the output is locked at or below this level before use.",
+    "vi": "Việt Nam miễn giấy phép cho điều khiển từ xa ở băng 2400 đến 2483,5 MHz tới 100 mW EIRP. Nhiều tay điều khiển có thể phát mạnh hơn, nên công suất được khóa ở mức này hoặc thấp hơn trước khi dùng."
+   }
+  }
+ },
+ {
+  "id": "tx-tx16s",
+  "step": "f",
+  "kind": "tx",
+  "by": "RadioMaster",
+  "page": "https://radiomasterrc.com/products/tx16s-mark-ii-radio-controller",
+  "name": {
+   "en": "RadioMaster TX16S Mark II transmitter, ExpressLRS 2.4 GHz",
+   "vi": "Tay điều khiển RadioMaster TX16S Mark II, ExpressLRS 2,4 GHz"
+  },
+  "desc": {
+   "en": "Hand transmitter with a touch screen and EdgeTX, here with 2.4 GHz ExpressLRS.",
+   "vi": "Tay điều khiển có màn hình cảm ứng và EdgeTX, bản dùng ExpressLRS 2,4 GHz."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://radiomasterrc.com/products/tx16s-mark-ii-radio-controller"
+  ],
+  "group": "tx",
+  "domains": [
+   "aerial"
+  ],
+  "onboard": false,
+  "radio": {
+   "level": "info",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "Remote control at 2.4 GHz within licence-exempt power",
+    "vi": "Điều khiển từ xa 2,4 GHz trong mức miễn giấy phép"
+   },
+   "text": {
+    "en": "Vietnam exempts remote control links in 2400 to 2483.5 MHz up to 100 mW EIRP. Many transmitters can send more, so the output is locked at or below this level before use.",
+    "vi": "Việt Nam miễn giấy phép cho điều khiển từ xa ở băng 2400 đến 2483,5 MHz tới 100 mW EIRP. Nhiều tay điều khiển có thể phát mạnh hơn, nên công suất được khóa ở mức này hoặc thấp hơn trước khi dùng."
+   }
+  }
+ },
+ {
+  "id": "tx-mk15",
+  "step": "f",
+  "kind": "tx",
+  "by": "SIYI",
+  "page": "https://siyi.biz/en/product/hand-gcs/mk15-industry/",
+  "name": {
+   "en": "SIYI MK15 Enterprise hand ground station",
+   "vi": "Trạm mặt đất cầm tay SIYI MK15 Enterprise"
+  },
+  "desc": {
+   "en": "Hand controller with a 5.5 inch screen and a video and control link of up to 15 km, rated IP53. Mass is the ground unit with its battery.",
+   "vi": "Tay điều khiển màn hình 5,5 inch với đường truyền video và điều khiển tới 15 km, đạt chuẩn IP53. Khối lượng là bộ mặt đất kèm pin."
+  },
+  "mass_g": 850,
+  "power_w": null,
+  "src": [
+   "https://siyi.biz/en/product/hand-gcs/mk15-industry/spec/"
+  ],
+  "group": "tx",
+  "domains": [
+   "aerial"
+  ],
+  "onboard": false,
+  "radio": {
+   "level": "warn",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "Radio band of this link to be confirmed",
+    "vi": "Băng tần của đường truyền này cần được xác nhận"
+   },
+   "text": {
+    "en": "SIYI does not publish the band and power of this link. An engineer checks them against the licence-exempt rows in Vietnam before use.",
+    "vi": "SIYI không công bố băng tần và công suất của đường truyền này. Kỹ sư sẽ đối chiếu với danh mục miễn giấy phép tại Việt Nam trước khi dùng."
+   }
+  }
+ },
+ {
+  "id": "ax-sbec",
+  "step": "f",
+  "kind": "power",
+  "by": "Turnigy",
+  "page": "https://hobbyking.com/en_us/turnigy-multistar-twin-output-5-10-amp-6-50v-sbec-for-lipoly.html",
+  "name": {
+   "en": "Turnigy MultiStar twin output regulator, 5 V and 12 V",
+   "vi": "Bộ ổn áp hai đầu ra Turnigy MultiStar, 5 V và 12 V"
+  },
+  "desc": {
+   "en": "Regulator for 6 to 50 V packs with a 5 V 5 A output and a 12 V 10 A output, for the computer and payload.",
+   "vi": "Bộ ổn áp cho pin 6 đến 50 V với đầu ra 5 V 5 A và 12 V 10 A, cấp điện cho máy tính và thiết bị."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://hobbyking.com/en_us/turnigy-multistar-twin-output-5-10-amp-6-50v-sbec-for-lipoly.html"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "pa-st80",
+  "step": "f",
+  "kind": "safety",
+  "by": "Opale Parachutes",
+  "page": "https://www.opale-parachutes.com/gb/kits/229-kit-safetech-st80-3760245322356.html",
+  "name": {
+   "en": "Opale Safetech ST80 parachute kit",
+   "vi": "Bộ dù an toàn Opale Safetech ST80"
+  },
+  "desc": {
+   "en": "Ejected 3 m² parachute for drones up to 5.5 kg. Mass is the tube and parachute, without the trigger battery.",
+   "vi": "Dù 3 m² được bắn ra, cho drone tới 5,5 kg. Khối lượng gồm ống phóng và dù, chưa gồm pin kích hoạt."
+  },
+  "mass_g": 315,
+  "power_w": null,
+  "src": [
+   "https://www.opale-parachutes.com/gb/kits/229-kit-safetech-st80-3760245322356.html"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "gn-f9p",
+  "step": "s",
+  "kind": "pos",
+  "by": "Holybro",
+  "page": "https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/standard-f9p-uart/f9p-rover-lite",
+  "name": {
+   "en": "RTK GNSS receiver in one puck (Holybro H-RTK F9P Rover Lite)",
+   "vi": "Bộ thu GNSS RTK dạng một khối (Holybro H-RTK F9P Rover Lite)"
+  },
+  "desc": {
+   "en": "Multi-band RTK receiver for L1 and L2 with a built-in safety switch. Current is about 250 mA at 5 V.",
+   "vi": "Bộ thu RTK đa băng L1 và L2 có công tắc an toàn tích hợp. Dòng khoảng 250 mA ở 5 V."
+  },
+  "mass_g": 106,
+  "power_w": 1.25,
+  "power_q": "nom",
+  "src": [
+   "https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/standard-f9p-uart/specification-and-comparison"
+  ],
+  "group": "gnss",
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "gn-hrtk",
+  "step": "s",
+  "kind": "pos",
+  "by": "Holybro",
+  "page": "https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/dronecan-f9p/specification",
+  "name": {
+   "en": "RTK GNSS receiver on DroneCAN (Holybro H-RTK F9P Rover)",
+   "vi": "Bộ thu GNSS RTK qua DroneCAN (Holybro H-RTK F9P Rover)"
+  },
+  "desc": {
+   "en": "Multi-band RTK receiver on the DroneCAN bus, with 0.01 m RTK accuracy from Holybro. Current is about 250 mA at 5 V.",
+   "vi": "Bộ thu RTK đa băng trên bus DroneCAN, độ chính xác RTK 0,01 m theo Holybro. Dòng khoảng 250 mA ở 5 V."
+  },
+  "mass_g": 123,
+  "power_w": 1.25,
+  "power_q": "nom",
+  "src": [
+   "https://docs.holybro.com/gps-and-rtk-system/f9p-h-rtk-series/dronecan-f9p/specification"
+  ],
+  "group": "gnss",
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "gn-reach",
+  "step": "s",
+  "kind": "pos",
+  "by": "Emlid",
+  "page": "https://emlid.com/reach/",
+  "name": {
+   "en": "RTK GNSS module for mapping (Emlid Reach M2)",
+   "vi": "Mô-đun GNSS RTK cho lập bản đồ (Emlid Reach M2)"
+  },
+  "desc": {
+   "en": "Multi-band RTK module for mapping drones, 7 mm plus 1 ppm horizontal accuracy in kinematic mode. Current is 300 mA at 5 V.",
+   "vi": "Mô-đun RTK đa băng cho drone lập bản đồ, độ chính xác ngang 7 mm cộng 1 ppm ở chế độ động. Dòng 300 mA ở 5 V."
+  },
+  "mass_g": 35,
+  "power_w": 1.5,
+  "power_q": "typ",
+  "src": [
+   "https://emlid.com/reach/"
+  ],
+  "group": "gnss",
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-d555",
+  "step": "s",
+  "kind": "cam",
+  "by": "RealSense",
+  "page": "https://realsenseai.com/products/d555-poe/",
+  "name": {
+   "en": "Depth camera with PoE (RealSense D555)",
+   "vi": "Camera chiều sâu PoE (RealSense D555)"
+  },
+  "desc": {
+   "en": "Global shutter depth camera with power and data on one Ethernet cable, 87° by 58° depth view, rated IP65.",
+   "vi": "Camera chiều sâu màn trập toàn cục, cấp nguồn và dữ liệu qua một cáp Ethernet, góc nhìn chiều sâu 87° x 58°, đạt chuẩn IP65."
+  },
+  "mass_g": null,
+  "power_w": 5.5,
+  "power_q": "typ",
+  "src": [
+   "https://realsenseai.com/products/d555-poe/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-lr",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-lr",
+  "name": {
+   "en": "Long range stereo camera (Luxonis OAK-D LR)",
+   "vi": "Camera stereo tầm xa (Luxonis OAK-D LR)"
+  },
+  "desc": {
+   "en": "Stereo camera with a 15 cm baseline for depth up to about 30 m, rated IP65.",
+   "vi": "Camera stereo với khoảng cách hai ống kính 15 cm, đo sâu tới khoảng 30 m, đạt chuẩn IP65."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20LR",
+   "https://shop.luxonis.com/products/oak-d-lr"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-pro-poe",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-pro-poe",
+  "name": {
+   "en": "Stereo camera with infrared, PoE (Luxonis OAK-D Pro PoE)",
+   "vi": "Camera stereo hồng ngoại, PoE (Luxonis OAK-D Pro PoE)"
+  },
+  "desc": {
+   "en": "Active stereo camera with an infrared dot projector and flood light, power over Ethernet, depth from about 0.8 to 12 m, rated IP65.",
+   "vi": "Camera stereo chủ động có máy chiếu chấm hồng ngoại và đèn hồng ngoại, cấp nguồn qua Ethernet, đo sâu từ khoảng 0,8 đến 12 m, đạt chuẩn IP65."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20Pro%20PoE"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-pro-w",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-pro-w",
+  "name": {
+   "en": "Wide stereo camera with infrared (Luxonis OAK-D Pro W)",
+   "vi": "Camera stereo góc rộng hồng ngoại (Luxonis OAK-D Pro W)"
+  },
+  "desc": {
+   "en": "Active stereo camera with a 150° view, infrared dot projector and flood light, USB, rated IP66.",
+   "vi": "Camera stereo chủ động góc nhìn 150°, có máy chiếu chấm và đèn hồng ngoại, cổng USB, đạt chuẩn IP66."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20Pro%20W"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-pro-w-poe",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-pro-w-poe",
+  "name": {
+   "en": "Wide stereo camera with infrared, PoE (Luxonis OAK-D Pro W PoE)",
+   "vi": "Camera stereo góc rộng hồng ngoại, PoE (Luxonis OAK-D Pro W PoE)"
+  },
+  "desc": {
+   "en": "Active stereo camera with a 150° view, infrared dot projector and flood light, power over Ethernet, rated IP65.",
+   "vi": "Camera stereo chủ động góc nhìn 150°, có máy chiếu chấm và đèn hồng ngoại, cấp nguồn qua Ethernet, đạt chuẩn IP65."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20Pro%20W%20PoE"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-s2",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-s2",
+  "name": {
+   "en": "Stereo camera (Luxonis OAK-D S2)",
+   "vi": "Camera stereo (Luxonis OAK-D S2)"
+  },
+  "desc": {
+   "en": "Stereo depth camera with a 7.5 cm baseline and USB, depth from about 0.8 to 12 m.",
+   "vi": "Camera stereo đo sâu với khoảng cách hai ống kính 7,5 cm, cổng USB, đo sâu từ khoảng 0,8 đến 12 m."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20S2"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-oak-w",
+  "step": "s",
+  "kind": "cam",
+  "by": "Luxonis",
+  "page": "https://shop.luxonis.com/products/oak-d-w",
+  "name": {
+   "en": "Wide stereo camera (Luxonis OAK-D W)",
+   "vi": "Camera stereo góc rộng (Luxonis OAK-D W)"
+  },
+  "desc": {
+   "en": "Stereo depth camera with a 150° view and USB, rated IP66.",
+   "vi": "Camera stereo đo sâu góc nhìn 150°, cổng USB, đạt chuẩn IP66."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.luxonis.com/hardware/products/OAK-D%20W"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "ca-zedx",
+  "step": "s",
+  "kind": "cam",
+  "by": "Stereolabs",
+  "page": "https://www.stereolabs.com/products/zed-x",
+  "name": {
+   "en": "Stereo camera on GMSL2 (Stereolabs ZED X)",
+   "vi": "Camera stereo GMSL2 (Stereolabs ZED X)"
+  },
+  "desc": {
+   "en": "Global shutter stereo camera with a 12 cm baseline and depth from 0.3 to 20 m, rated IP67. Power is 1.48 W at most.",
+   "vi": "Camera stereo màn trập toàn cục, khoảng cách hai ống kính 12 cm, đo sâu từ 0,3 đến 20 m, đạt chuẩn IP67. Công suất tối đa 1,48 W."
+  },
+  "mass_g": 240,
+  "power_w": 1.48,
+  "power_q": "max",
+  "src": [
+   "https://www.stereolabs.com/store/products/zed-x-stereo-camera",
+   "https://docs.stereolabs.com/docs/products/embedded/zed-link-capture-card/gmsl-2-power-requirements"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-odin1",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Manifold Tech",
+  "page": "https://www.manifoldtech.cn/products/odin1",
+  "name": {
+   "en": "Depth sensor with onboard SLAM (Manifold Tech Odin1)",
+   "vi": "Cảm biến chiều sâu có SLAM tích hợp (Manifold Tech Odin1)"
+  },
+  "desc": {
+   "en": "Depth sensor, colour camera and IMU in one unit that runs SLAM itself. Depth 0.2 to 70 m, rated IP66.",
+   "vi": "Cảm biến chiều sâu, camera màu và IMU trong một khối, tự chạy SLAM. Đo sâu từ 0,2 đến 70 m, đạt chuẩn IP66."
+  },
+  "mass_g": 280,
+  "power_w": 11,
+  "power_q": "nom",
+  "src": [
+   "https://manifoldtechltd.github.io/wiki/en/odin_series/odin1/14.%20Technical%20Specifications_.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-jt128",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Hesai",
+  "page": "https://www.hesaitech.com/product/JT128/",
+  "name": {
+   "en": "Compact 3D LiDAR, 128 channels (Hesai JT128)",
+   "vi": "LiDAR 3D gọn, 128 kênh (Hesai JT128)"
+  },
+  "desc": {
+   "en": "Hemispherical 3D LiDAR with a 360° by 189° view and 40 m range at 10% reflectivity, rated IPX7.",
+   "vi": "LiDAR 3D bán cầu, góc nhìn 360° x 189°, tầm 40 m ở độ phản xạ 10%, đạt chuẩn IPX7."
+  },
+  "mass_g": 265,
+  "power_w": null,
+  "src": [
+   "https://www.hesaitech.com/product/JT128/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-os0",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Ouster",
+  "page": "https://ouster.com/products/hardware/os0-lidar-sensor",
+  "name": {
+   "en": "Ultra wide 3D LiDAR (Ouster OS0)",
+   "vi": "LiDAR 3D siêu rộng (Ouster OS0)"
+  },
+  "desc": {
+   "en": "3D LiDAR with a 90° vertical view and 35 m range at 10% reflectivity, rated IP68 and IP69K.",
+   "vi": "LiDAR 3D góc nhìn đứng 90°, tầm 35 m ở độ phản xạ 10%, đạt chuẩn IP68 và IP69K."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://ouster.com/products/hardware/os0-lidar-sensor",
+   "https://ouster.com/products/hardware/os0"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-os2",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Ouster",
+  "page": "https://ouster.com/products/hardware/os2-lidar-sensor",
+  "name": {
+   "en": "Long range 3D LiDAR (Ouster OS2)",
+   "vi": "LiDAR 3D tầm xa (Ouster OS2)"
+  },
+  "desc": {
+   "en": "3D LiDAR with a 22.5° vertical view and 200 m range at 10% reflectivity, rated IP69K.",
+   "vi": "LiDAR 3D góc nhìn đứng 22,5°, tầm 200 m ở độ phản xạ 10%, đạt chuẩn IP69K."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://ouster.com/products/hardware/os2-lidar-sensor"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-airy",
+  "step": "s",
+  "kind": "lidar",
+  "by": "RoboSense",
+  "page": "https://www.robosense.ai/en/rslidar/Airy",
+  "name": {
+   "en": "Hemispherical 3D LiDAR (RoboSense Airy)",
+   "vi": "LiDAR 3D bán cầu (RoboSense Airy)"
+  },
+  "desc": {
+   "en": "3D LiDAR with a 360° by 90° view and 30 m range at 10% reflectivity. Mass is under 240 g and power under 8 W, counted at those limits.",
+   "vi": "LiDAR 3D góc nhìn 360° x 90°, tầm 30 m ở độ phản xạ 10%. Khối lượng dưới 240 g và công suất dưới 8 W, được tính ở các mức này."
+  },
+  "mass_g": 240,
+  "power_w": 8,
+  "power_q": "max",
+  "src": [
+   "https://www.robosense.ai/en/rslidar/Airy"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-a3",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Slamtec",
+  "page": "https://www.slamtec.com/en/Lidar/A3",
+  "name": {
+   "en": "2D scanning LiDAR (Slamtec RPLIDAR A3)",
+   "vi": "LiDAR quét 2D (Slamtec RPLIDAR A3)"
+  },
+  "desc": {
+   "en": "Planar 360° LiDAR, 25 m on white and 10 m on dark surfaces, Class 1 laser.",
+   "vi": "LiDAR quét phẳng 360°, tầm 25 m trên bề mặt trắng và 10 m trên bề mặt tối, laser Class 1."
+  },
+  "mass_g": 190,
+  "power_w": 3,
+  "power_q": "max",
+  "src": [
+   "http://www.slamtec.com/en/lidar/a3spec",
+   "https://www.slamtec.com/en/Lidar/A3"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "li-vlp16",
+  "step": "s",
+  "kind": "lidar",
+  "by": "Ouster",
+  "page": "https://ouster.com/products/hardware/vlp-16",
+  "name": {
+   "en": "16 beam 3D LiDAR (Velodyne Puck VLP-16)",
+   "vi": "LiDAR 3D 16 tia (Velodyne Puck VLP-16)"
+  },
+  "desc": {
+   "en": "3D LiDAR with a 360° by 40° view and a Class 1 laser, now sold by Ouster. Mass excludes the cable and interface box.",
+   "vi": "LiDAR 3D góc nhìn 360° x 40°, laser Class 1, nay do Ouster bán. Khối lượng chưa gồm cáp và hộp giao tiếp."
+  },
+  "mass_g": 590,
+  "power_w": null,
+  "src": [
+   "https://ouster.com/products/hardware/vlp-16"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "nav": true
+ },
+ {
+  "id": "rf-ll3",
+  "step": "s",
+  "kind": "near",
+  "by": "Garmin",
+  "page": "https://www.garmin.com/en-US/p/557294",
+  "name": {
+   "en": "Laser rangefinder (Garmin LIDAR-Lite v3)",
+   "vi": "Máy đo khoảng cách laser (Garmin LIDAR-Lite v3)"
+  },
+  "desc": {
+   "en": "Small laser rangefinder for height above ground. Figures are confirmed with the maker before a quote.",
+   "vi": "Máy đo khoảng cách laser nhỏ để đo độ cao so với mặt đất. Số liệu được xác nhận với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.garmin.com/en-US/p/557294"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "rf-mb1340",
+  "step": "s",
+  "kind": "near",
+  "by": "MaxBotix",
+  "page": "https://maxbotix.com/products/mb1340",
+  "name": {
+   "en": "Ultrasonic rangefinder (MaxBotix MB1340 XL-MaxSonar-AE4)",
+   "vi": "Cảm biến siêu âm đo khoảng cách (MaxBotix MB1340 XL-MaxSonar-AE4)"
+  },
+  "desc": {
+   "en": "Ultrasonic rangefinder for height above ground and nearby obstacles.",
+   "vi": "Cảm biến siêu âm đo độ cao so với mặt đất và vật cản ở gần."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://maxbotix.com/products/mb1340"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ca-minipix",
+  "step": "m",
+  "kind": "cams",
+  "by": "ADVACAM",
+  "page": "https://advacam.com/camera/minipix-tpx3",
+  "name": {
+   "en": "Radiation imaging camera (ADVACAM MiniPIX MAGIC)",
+   "vi": "Camera chụp ảnh bức xạ (ADVACAM MiniPIX MAGIC)"
+  },
+  "desc": {
+   "en": "Radiation camera with a 256 by 256 pixel sensor on USB, formerly sold as MiniPIX TPX3.",
+   "vi": "Camera bức xạ với cảm biến 256 x 256 điểm ảnh, cổng USB, trước đây bán với tên MiniPIX TPX3."
+  },
+  "mass_g": 40,
+  "power_w": null,
+  "src": [
+   "https://advacam.com/camera/minipix-tpx3"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-imx296",
+  "step": "m",
+  "kind": "cams",
+  "by": "Arducam",
+  "page": "https://www.arducam.com/product/1-58mp-imx296-color-global-shutter-camera-module-with-m12-lens-for-raspberry-pi/",
+  "name": {
+   "en": "Colour global shutter camera module, 1.6 MP (Arducam IMX296)",
+   "vi": "Mô-đun camera màu màn trập toàn cục 1,6 MP (Arducam IMX296)"
+  },
+  "desc": {
+   "en": "Camera module with 1440 by 1080 pixels at 60 fps over MIPI CSI-2 and an M12 lens.",
+   "vi": "Mô-đun camera 1440 x 1080 điểm ảnh ở 60 khung hình mỗi giây qua MIPI CSI-2, ống kính M12."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/Global-Shutter/1.58MP-IMX296/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-ov9281",
+  "step": "m",
+  "kind": "cams",
+  "by": "Arducam",
+  "page": "https://www.arducam.com/product/arducam-ov9281-1mp-global-shutter-noir-mono-mipi-camera-with-130deg-m12-mount-for-raspberry-pi/",
+  "name": {
+   "en": "Mono global shutter camera, 130° (Arducam OV9281)",
+   "vi": "Camera đơn sắc màn trập toàn cục, 130° (Arducam OV9281)"
+  },
+  "desc": {
+   "en": "1 MP monochrome camera with 1280 by 800 pixels, a 130° lens and no infrared filter.",
+   "vi": "Camera đơn sắc 1 MP, 1280 x 800 điểm ảnh, ống kính 130° và không có kính lọc hồng ngoại."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/Global-Shutter/1MP-OV9281-OV9282/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-bas1600",
+  "step": "m",
+  "kind": "cams",
+  "by": "Basler",
+  "page": "https://www.baslerweb.com/en/shop/daa1600-60uc-s-mount/",
+  "name": {
+   "en": "Colour board camera, 2 MP (Basler dart daA1600-60uc)",
+   "vi": "Camera bo mạch màu 2 MP (Basler dart daA1600-60uc)"
+  },
+  "desc": {
+   "en": "Global shutter camera with 1600 by 1200 pixels at 60 fps on USB 3.0. Mass is under 15 g without lens, counted at 15 g.",
+   "vi": "Camera màn trập toàn cục 1600 x 1200 điểm ảnh ở 60 khung hình mỗi giây qua USB 3.0. Khối lượng dưới 15 g chưa gồm ống kính, được tính là 15 g."
+  },
+  "mass_g": 15,
+  "power_w": 1.3,
+  "power_q": "typ",
+  "src": [
+   "https://docs.baslerweb.com/daa1600-60uc"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-bas1920",
+  "step": "m",
+  "kind": "cams",
+  "by": "Basler",
+  "page": "https://www.baslerweb.com/en/shop/daa1920-160uc-s-mount/",
+  "name": {
+   "en": "Colour board camera, 2.3 MP (Basler dart daA1920-160uc)",
+   "vi": "Camera bo mạch màu 2,3 MP (Basler dart daA1920-160uc)"
+  },
+  "desc": {
+   "en": "Global shutter camera with 1920 by 1200 pixels at 67 fps by default on USB 3.0. Mass is under 15 g without lens, counted at 15 g.",
+   "vi": "Camera màn trập toàn cục 1920 x 1200 điểm ảnh, mặc định 67 khung hình mỗi giây qua USB 3.0. Khối lượng dưới 15 g chưa gồm ống kính, được tính là 15 g."
+  },
+  "mass_g": 15,
+  "power_w": 2.3,
+  "power_q": "typ",
+  "src": [
+   "https://docs.baslerweb.com/daa1920-160uc"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-blackfly",
+  "step": "m",
+  "kind": "cams",
+  "by": "Teledyne FLIR",
+  "page": "https://www.teledynevisionsolutions.com/products/blackfly-s-usb3/?model=BFS-U3-16S2C-CS&vertical=machine%20vision&segment=iis",
+  "name": {
+   "en": "Colour machine vision camera, 1.6 MP (FLIR Blackfly S)",
+   "vi": "Camera công nghiệp màu 1,6 MP (FLIR Blackfly S)"
+  },
+  "desc": {
+   "en": "Global shutter camera with 1440 by 1080 pixels at up to 226 fps on USB 3. Mass is the body without lens.",
+   "vi": "Camera màn trập toàn cục 1440 x 1080 điểm ảnh, tới 226 khung hình mỗi giây qua USB 3. Khối lượng là thân máy chưa gồm ống kính."
+  },
+  "mass_g": 36,
+  "power_w": 3,
+  "power_q": "max",
+  "src": [
+   "https://www.teledynevisionsolutions.com/products/blackfly-s-usb3/?model=BFS-U3-16S2C-CS&vertical=machine%20vision&segment=iis"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-hadron",
+  "step": "m",
+  "kind": "cams",
+  "by": "Teledyne FLIR",
+  "page": "https://oem.flir.com/en-ca/products/hadron-640/?model=70640AS32-6PMRXX",
+  "name": {
+   "en": "Thermal and visible camera module (FLIR Hadron 640R)",
+   "vi": "Mô-đun camera nhiệt và camera thường (FLIR Hadron 640R)"
+  },
+  "desc": {
+   "en": "A 640 by 512 radiometric thermal camera and a 64 MP visible camera in one module, rated IP54. The 60 Hz version is export controlled under US rules.",
+   "vi": "Camera nhiệt đo nhiệt độ 640 x 512 và camera thường 64 MP trong một mô-đun, đạt chuẩn IP54. Bản 60 Hz thuộc diện kiểm soát xuất khẩu của Hoa Kỳ."
+  },
+  "mass_g": 56,
+  "power_w": 1.8,
+  "power_q": "typ",
+  "src": [
+   "https://oem.flir.com/en-ca/products/hadron-640/?model=70640AS32-6PMRXX"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-lepton",
+  "step": "m",
+  "kind": "cams",
+  "by": "Teledyne FLIR",
+  "page": "https://oem.flir.com/en-ca/products/lepton/?model=500-0771-01",
+  "name": {
+   "en": "Tiny thermal camera core (FLIR Lepton 3.5)",
+   "vi": "Lõi camera nhiệt siêu nhỏ (FLIR Lepton 3.5)"
+  },
+  "desc": {
+   "en": "160 by 120 thermal core for 8 to 14 µm. It needs a carrier board such as PureThermal 2.",
+   "vi": "Lõi camera nhiệt 160 x 120 cho dải 8 đến 14 µm. Cần bo mang, ví dụ PureThermal 2."
+  },
+  "mass_g": 0.9,
+  "power_w": 0.15,
+  "power_q": "nom",
+  "src": [
+   "https://oem.flir.com/en-ca/products/lepton/?model=500-0771-01"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-foxeer",
+  "step": "m",
+  "kind": "cams",
+  "by": "Foxeer",
+  "page": "https://www.foxeer.com/foxeer-digisight-3-micro-digital-720p-60fps-3ms-latency-hdzero-fpv-mipi-camera-g-377",
+  "name": {
+   "en": "Digital FPV camera, 720p (Foxeer Digisight 3 Micro)",
+   "vi": "Camera FPV kỹ thuật số 720p (Foxeer Digisight 3 Micro)"
+  },
+  "desc": {
+   "en": "Small 720p 60 fps camera for HDZero digital video systems.",
+   "vi": "Camera nhỏ 720p 60 khung hình mỗi giây cho hệ thống video số HDZero."
+  },
+  "mass_g": 9.8,
+  "power_w": null,
+  "src": [
+   "https://www.foxeer.com/foxeer-digisight-3-micro-digital-720p-60fps-3ms-latency-hdzero-fpv-mipi-camera-g-377"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-gopro",
+  "step": "m",
+  "kind": "cams",
+  "by": "GoPro",
+  "page": "https://gopro.com/en/us/shop/cameras/hero10-black/CHDHX-101-master.html",
+  "name": {
+   "en": "Action camera (GoPro HERO10 Black)",
+   "vi": "Camera hành trình (GoPro HERO10 Black)"
+  },
+  "desc": {
+   "en": "Records 5.3K at 60 fps or 4K at 120 fps, waterproof to 10 m.",
+   "vi": "Quay 5,3K ở 60 khung hình mỗi giây hoặc 4K ở 120 khung hình mỗi giây, chống nước tới 10 m."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://gopro.com/en/us/shop/cameras/hero10-black/CHDHX-101-master.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-openmv",
+  "step": "m",
+  "kind": "cams",
+  "by": "OpenMV",
+  "page": "https://openmv.io/products/openmv-cam-h7-plus",
+  "name": {
+   "en": "Programmable camera board (OpenMV Cam H7 Plus)",
+   "vi": "Bo camera lập trình được (OpenMV Cam H7 Plus)"
+  },
+  "desc": {
+   "en": "Small camera board with a 5 MP sensor that runs vision programs on board.",
+   "vi": "Bo camera nhỏ với cảm biến 5 MP, chạy chương trình thị giác ngay trên bo."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://openmv.io/products/openmv-cam-h7-plus"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-wiris",
+  "step": "m",
+  "kind": "cams",
+  "by": "Workswell",
+  "page": "https://workswell.eu/thermal-drone-camera-inspection-wiris-pro/",
+  "name": {
+   "en": "Thermal inspection camera (Workswell WIRIS Pro)",
+   "vi": "Camera nhiệt kiểm tra (Workswell WIRIS Pro)"
+  },
+  "desc": {
+   "en": "A 640 by 512 thermal sensor with a Full HD camera with 10x zoom. Mass is under 430 g, counted at 430 g.",
+   "vi": "Cảm biến nhiệt 640 x 512 cùng camera Full HD zoom 10x. Khối lượng dưới 430 g, được tính là 430 g."
+  },
+  "mass_g": 430,
+  "power_w": null,
+  "src": [
+   "https://www.drone-thermal-camera.com/products/wiris-pro/",
+   "https://workswell.eu/thermal-drone-camera-inspection-wiris-pro/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ca-a8",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "SIYI",
+  "page": "https://siyi.biz/en/product/tri-axis-single-camera-gimbal/a8-mini/",
+  "name": {
+   "en": "Gimbal camera, 4K (SIYI A8 mini)",
+   "vi": "Camera gimbal 4K (SIYI A8 mini)"
+  },
+  "desc": {
+   "en": "3-axis gimbal camera with 4K video and 6x digital zoom, rated IP4X.",
+   "vi": "Camera gimbal 3 trục quay 4K, zoom số 6x, đạt chuẩn IP4X."
+  },
+  "mass_g": 95,
+  "power_w": 5,
+  "power_q": "avg",
+  "src": [
+   "https://siyi.biz/en/product/tri-axis-single-camera-gimbal/a8-mini/spec/"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ca-zr30",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "SIYI",
+  "page": "https://siyi.biz/en/product/tri-axis-single-camera-gimbal/zr30/",
+  "name": {
+   "en": "Zoom gimbal camera, 30x optical (SIYI ZR30)",
+   "vi": "Camera gimbal zoom quang 30x (SIYI ZR30)"
+  },
+  "desc": {
+   "en": "3-axis gimbal camera with 30x optical zoom and 4K video, rated IP4X. Mass includes the quick release plate.",
+   "vi": "Camera gimbal 3 trục zoom quang 30x, quay 4K, đạt chuẩn IP4X. Khối lượng gồm tấm tháo nhanh."
+  },
+  "mass_g": 668,
+  "power_w": 5,
+  "power_q": "avg",
+  "src": [
+   "https://siyi.biz/en/product/tri-axis-single-camera-gimbal/zr30/spec/"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ca-zt30",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "SIYI",
+  "page": "https://siyi.biz/en/product/tri-axis-multi-sensor-gimbal-pod/zt30/",
+  "name": {
+   "en": "Four sensor gimbal pod (SIYI ZT30)",
+   "vi": "Gimbal bốn cảm biến (SIYI ZT30)"
+  },
+  "desc": {
+   "en": "30x zoom camera, 640 by 512 thermal camera, wide camera and a laser rangefinder to 1200 m in one pod. SIYI does not publish the laser class.",
+   "vi": "Camera zoom 30x, camera nhiệt 640 x 512, camera góc rộng và máy đo xa laser tới 1200 m trong một khối. SIYI không công bố cấp laser."
+  },
+  "mass_g": 854,
+  "power_w": 9,
+  "power_q": "avg",
+  "src": [
+   "https://siyi.biz/en/product/tri-axis-multi-sensor-gimbal-pod/zt30/spec/"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-bf-gimbal",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Copterlab",
+  "page": "https://copterlab.com/2-axis-flir-blackfly-pan-tilt-brushless-gimbal",
+  "name": {
+   "en": "Pan and tilt gimbal for FLIR Blackfly (Copterlab)",
+   "vi": "Gimbal xoay và nghiêng cho FLIR Blackfly (Copterlab)"
+  },
+  "desc": {
+   "en": "Two axis gimbal for a FLIR Blackfly camera, built to order. Mass is without the camera.",
+   "vi": "Gimbal hai trục cho camera FLIR Blackfly, sản xuất theo đơn. Khối lượng chưa gồm camera."
+  },
+  "mass_g": 190,
+  "power_w": 0.67,
+  "power_q": "nom",
+  "src": [
+   "https://copterlab.com/2-axis-flir-blackfly-pan-tilt-brushless-gimbal"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-pixy-u",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Gremsy",
+  "page": "https://gremsy.com/products/pixy-u",
+  "name": {
+   "en": "3-axis gimbal (Gremsy Pixy U)",
+   "vi": "Gimbal 3 trục (Gremsy Pixy U)"
+  },
+  "desc": {
+   "en": "Gimbal for cameras up to 100 mm wide, with 330° pan. Mass is without the camera, power is 800 mA at 12 V while moving.",
+   "vi": "Gimbal cho camera rộng tới 100 mm, xoay ngang 330°. Khối lượng chưa gồm camera, công suất 800 mA ở 12 V khi chuyển động."
+  },
+  "mass_g": 465,
+  "power_w": 9.6,
+  "power_q": "typ",
+  "src": [
+   "https://docs.gremsy.com/gimbals/pixy-u/general"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-mio",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Gremsy",
+  "page": "https://gremsy.com/products/mio",
+  "name": {
+   "en": "Light 3-axis gimbal (Gremsy Mio)",
+   "vi": "Gimbal 3 trục nhẹ (Gremsy Mio)"
+  },
+  "desc": {
+   "en": "Gimbal for cameras up to 400 g. Mass is without the camera.",
+   "vi": "Gimbal cho camera tới 400 g. Khối lượng chưa gồm camera."
+  },
+  "mass_g": 240,
+  "power_w": null,
+  "src": [
+   "https://docs.gremsy.com/gimbals/mio/getting-started/specification"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-mio-damp",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Gremsy",
+  "page": "https://docs.gremsy.com/accessories/damping/damping-plate-specification/pixy-mio-damping",
+  "name": {
+   "en": "Damping plate for the Mio gimbal (Gremsy)",
+   "vi": "Tấm giảm chấn cho gimbal Mio (Gremsy)"
+  },
+  "desc": {
+   "en": "Vibration damping mount with eight rubber balls for 12 mm tubes.",
+   "vi": "Giá giảm rung với tám bi cao su cho ống 12 mm."
+  },
+  "mass_g": 120,
+  "src": [
+   "https://docs.gremsy.com/accessories/damping/damping-plate-specification/pixy-mio-damping"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-pixy-wp",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Gremsy",
+  "page": "https://docs.gremsy.com/discontinued-products/pixy-series-gimbal/pixy-we/troubleshooting/check-communication-with-the-workswell-cameras.md",
+  "name": {
+   "en": "Gimbal for the WIRIS Pro camera (Gremsy Pixy WP)",
+   "vi": "Gimbal cho camera WIRIS Pro (Gremsy Pixy WP)"
+  },
+  "desc": {
+   "en": "Gimbal made for the Workswell WIRIS Pro. Gremsy lists it as discontinued, so availability is checked before a quote.",
+   "vi": "Gimbal dành cho Workswell WIRIS Pro. Gremsy xếp sản phẩm này vào nhóm ngừng sản xuất, nên tình trạng hàng được kiểm tra trước khi báo giá."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://docs.gremsy.com/discontinued-products/pixy-series-gimbal/pixy-we/troubleshooting/check-communication-with-the-workswell-cameras.md"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-t4",
+  "step": "m",
+  "kind": "gimbal",
+  "by": "Tarot",
+  "page": null,
+  "name": {
+   "en": "3-axis gimbal for GoPro (Tarot T4-3D)",
+   "vi": "Gimbal 3 trục cho GoPro (Tarot T4-3D)"
+  },
+  "desc": {
+   "en": "Gimbal for GoPro HERO3 size cameras on 3S to 6S power. Availability is checked before a quote.",
+   "vi": "Gimbal cho camera cỡ GoPro HERO3, nguồn 3S đến 6S. Tình trạng hàng được kiểm tra trước khi báo giá."
+  },
+  "mass_g": 178,
+  "power_w": null,
+  "src": [
+   "https://manualzilla.com/doc/5730355/t4-3d---abc"
+  ],
+  "domains": [
+   "aerial"
+  ]
+ },
+ {
+  "id": "ac-bam029",
+  "step": "m",
+  "kind": "optics",
+  "by": "Balluff",
+  "page": "https://www.balluff.com/en-us/products/BAM029R",
+  "name": {
+   "en": "6 mm C-mount lens (Balluff BAM029R)",
+   "vi": "Ống kính ngàm C 6 mm (Balluff BAM029R)"
+  },
+  "desc": {
+   "en": "Lens for 2/3 inch sensors with a 57.4° horizontal view.",
+   "vi": "Ống kính cho cảm biến 2/3 inch, góc nhìn ngang 57,4°."
+  },
+  "mass_g": 58,
+  "src": [
+   "https://automatyka24.pl/file/77876,BAM029R_karta_katalogowa.pdf"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ac-eo16",
+  "step": "m",
+  "kind": "optics",
+  "by": "Edmund Optics",
+  "page": "https://www.edmundoptics.com/p/16mm-focal-length-hp-series-fixed-focal-length-lens/28990/",
+  "name": {
+   "en": "16 mm C-mount lens (Edmund Optics HP series)",
+   "vi": "Ống kính ngàm C 16 mm (Edmund Optics dòng HP)"
+  },
+  "desc": {
+   "en": "f/1.8 lens for sensors up to 1.1 inch.",
+   "vi": "Ống kính f/1.8 cho cảm biến tới 1,1 inch."
+  },
+  "mass_g": 175,
+  "src": [
+   "http://www.edmundoptics.eu/p/16mm-focal-length-hp-series-fixed-focal-length-lens/28990"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ac-pt2",
+  "step": "m",
+  "kind": "optics",
+  "by": "GroupGets",
+  "page": "https://groupgets.com/products/purethermal-2",
+  "name": {
+   "en": "USB board for FLIR Lepton (PureThermal 2)",
+   "vi": "Bo USB cho FLIR Lepton (PureThermal 2)"
+  },
+  "desc": {
+   "en": "Carrier board that connects Lepton 2.x and 3.x thermal cores over USB.",
+   "vi": "Bo mang kết nối lõi nhiệt Lepton 2.x và 3.x qua USB."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://groupgets.com/products/purethermal-2"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ac-bp365",
+  "step": "m",
+  "kind": "optics",
+  "by": "MidOpt",
+  "page": "https://midopt.com/filters/bp365/",
+  "name": {
+   "en": "Near ultraviolet filter (MidOpt BP365)",
+   "vi": "Kính lọc cận tử ngoại (MidOpt BP365)"
+  },
+  "desc": {
+   "en": "Bandpass filter for 335 to 385 nm, as used for ultraviolet marker tracking between drones.",
+   "vi": "Kính lọc thông dải 335 đến 385 nm, dùng cho theo dõi đèn đánh dấu tử ngoại giữa các drone."
+  },
+  "mass_g": null,
+  "src": [
+   "https://midopt.com/filters/bp365/",
+   "https://github.com/ctu-mrs/uvdar_core"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ac-dsl215",
+  "step": "m",
+  "kind": "optics",
+  "by": "Sunex",
+  "page": null,
+  "name": {
+   "en": "Fisheye M12 lens, 185° (Sunex DSL215)",
+   "vi": "Ống kính mắt cá M12, 185° (Sunex DSL215)"
+  },
+  "desc": {
+   "en": "1.55 mm f/2.0 lens with a 185° view.",
+   "vi": "Ống kính 1,55 mm f/2.0 góc nhìn 185°."
+  },
+  "mass_g": null,
+  "src": [
+   "https://www.optics-online.com/OOL/DSL/DSL215.PDF"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "lt-aputure",
+  "step": "m",
+  "kind": "light",
+  "by": "Aputure",
+  "page": "https://store.aputure.com/products/hr-672/",
+  "name": {
+   "en": "Daylight LED panel (Aputure Amaran HR672W)",
+   "vi": "Đèn LED ánh sáng ban ngày (Aputure Amaran HR672W)"
+  },
+  "desc": {
+   "en": "LED panel with 672 daylight LEDs. Figures are confirmed with the maker before a quote.",
+   "vi": "Đèn LED với 672 bóng ánh sáng ban ngày. Số liệu được xác nhận với nhà sản xuất trước khi báo giá."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://store.aputure.com/products/hr-672/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "lt-strip",
+  "step": "m",
+  "kind": "light",
+  "by": "Lucky Light",
+  "page": null,
+  "name": {
+   "en": "LED strip, 12 V (Lucky Light LS-2835W120RN)",
+   "vi": "Dải LED 12 V (Lucky Light LS-2835W120RN)"
+  },
+  "desc": {
+   "en": "120 LEDs per metre, 30 W per 5 m roll, rated IP20 for indoor use.",
+   "vi": "120 bóng LED mỗi mét, 30 W cho cuộn 5 m, đạt chuẩn IP20 nên dùng trong nhà."
+  },
+  "mass_g": null,
+  "power_w": 30,
+  "power_q": "nom",
+  "src": [
+   "https://www.tme.eu/Document/62427e0dd3286f0c07ad00e256b6d403/LS-2835XX120RN-DCT002.pdf"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "lt-uv",
+  "step": "m",
+  "kind": "light",
+  "by": "ProLight Opto",
+  "page": "https://www.prolightopto.com/en/product/21/48/123",
+  "name": {
+   "en": "Ultraviolet power LED, 1 W (ProLight PM2E-1LLE)",
+   "vi": "LED tử ngoại công suất 1 W (ProLight PM2E-1LLE)"
+  },
+  "desc": {
+   "en": "Power LED with a 400 nm peak, driven at up to 350 mA.",
+   "vi": "LED công suất có đỉnh 400 nm, dòng tới 350 mA."
+  },
+  "mass_g": null,
+  "power_w": 1.19,
+  "power_q": "typ",
+  "src": [
+   "https://www.prolightopto.com/storage/ftp/DS-0037.pdf",
+   "https://www.prolightopto.com/en/product/21/48/123"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cc-ram",
+  "step": "m",
+  "kind": "data",
+  "by": "Crucial",
+  "page": "https://www.crucial.com/memory/ddr4/ct2k8g4sfra32a",
+  "name": {
+   "en": "Memory kit, 16 GB DDR4 (Crucial)",
+   "vi": "Bộ nhớ RAM 16 GB DDR4 (Crucial)"
+  },
+  "desc": {
+   "en": "Two 8 GB DDR4-3200 modules for computers with SODIMM slots.",
+   "vi": "Hai thanh 8 GB DDR4-3200 cho máy tính có khe SODIMM."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.crucial.com/memory/ddr4/ct2k8g4sfra32a"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cc-ssd660",
+  "step": "m",
+  "kind": "data",
+  "by": "Solidigm",
+  "page": "https://www.solidigm.com/products/client/660p.html",
+  "name": {
+   "en": "M.2 SSD, 512 GB (Intel 660p)",
+   "vi": "Ổ SSD M.2 512 GB (Intel 660p)"
+  },
+  "desc": {
+   "en": "NVMe drive for logs and maps. Solidigm lists it as discontinued, so a current drive of the same size may be used.",
+   "vi": "Ổ NVMe để lưu log và bản đồ. Solidigm xếp sản phẩm này vào nhóm ngừng sản xuất, nên có thể dùng ổ cùng dung lượng đang bán."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.solidigm.com/products/discontinued-products.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cc-p300",
+  "step": "m",
+  "kind": "data",
+  "by": "Patriot Memory",
+  "page": "https://www.patriotmemory.com/en/products/p300-pcie-m-2-internal-ssd",
+  "name": {
+   "en": "M.2 SSD, 1 TB (Patriot P300)",
+   "vi": "Ổ SSD M.2 1 TB (Patriot P300)"
+  },
+  "desc": {
+   "en": "NVMe drive on PCIe Gen3 x4 for logs and maps.",
+   "vi": "Ổ NVMe PCIe Gen3 x4 để lưu log và bản đồ."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.patriotmemory.com/en/products/p300-pcie-m-2-internal-ssd"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cp-nuc",
+  "step": "c",
+  "by": "ASUS",
+  "page": "https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-13-pro/techspec/",
+  "name": {
+   "en": "Intel Core i7 board (ASUS NUC 13 Pro)",
+   "vi": "Bo mạch Intel Core i7 (ASUS NUC 13 Pro)"
+  },
+  "desc": {
+   "en": "Compact board with a Core i7-1360P processor for heavy processing on larger robots.",
+   "vi": "Bo mạch nhỏ gọn với vi xử lý Core i7-1360P cho tác vụ nặng trên robot cỡ lớn."
+  },
+  "mass_g": 225,
+  "power_w": null,
+  "src": [
+   "https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-13-pro/techspec/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cp-xavier",
+  "step": "c",
+  "by": "NVIDIA",
+  "page": "https://developer.nvidia.com/embedded/learn/get-started-jetson-xavier-nx-devkit",
+  "name": {
+   "en": "NVIDIA Jetson Xavier NX developer kit",
+   "vi": "Bộ phát triển NVIDIA Jetson Xavier NX"
+  },
+  "desc": {
+   "en": "Older board with up to 21 TOPS. NVIDIA has ended this developer kit, so Jetson Orin NX is the choice for new builds.",
+   "vi": "Bo mạch đời cũ, tới 21 TOPS. NVIDIA đã ngừng bộ phát triển này, nên Jetson Orin NX là lựa chọn cho cấu hình mới."
+  },
+  "mass_g": null,
+  "power_w": 20,
+  "power_q": "mode",
+  "src": [
+   "https://developer.nvidia.com/embedded/learn/get-started-jetson-xavier-nx-devkit",
+   "https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-xavier-series/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "cp-upx",
+  "step": "c",
+  "by": "AAEON",
+  "page": "https://up-board.org/up-xtreme-i12/",
+  "name": {
+   "en": "Intel Core i7 board (AAEON UP Xtreme i12)",
+   "vi": "Bo mạch Intel Core i7 (AAEON UP Xtreme i12)"
+  },
+  "desc": {
+   "en": "Board with 12 to 36 V input. AAEON gives 5.86 A at 12 V for the Core i7-1270PE version with 16 GB.",
+   "vi": "Bo mạch nhận nguồn 12 đến 36 V. AAEON công bố 5,86 A ở 12 V cho bản Core i7-1270PE với 16 GB."
+  },
+  "mass_g": null,
+  "power_w": 70.3,
+  "power_q": "typ",
+  "src": [
+   "https://up-board.org/up-xtreme-i12/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "sik500",
+  "step": "r",
+  "kind": "telem",
+  "by": "Holybro",
+  "page": "https://holybro.com/products/sik-telemetry-radio-v3",
+  "name": {
+   "en": "Telemetry radio, 500 mW at 433 MHz (Holybro SiK V3)",
+   "vi": "Radio telemetry 500 mW ở 433 MHz (Holybro SiK V3)"
+  },
+  "desc": {
+   "en": "Telemetry radio with up to 27 dBm output. Mass includes the antenna.",
+   "vi": "Radio telemetry công suất phát tới 27 dBm. Khối lượng gồm cả ăng-ten."
+  },
+  "mass_g": 23.5,
+  "power_w": null,
+  "src": [
+   "https://docs.holybro.com/radio/sik-telemetry-radio-v3"
+  ],
+  "group": "telemetry",
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "radio": {
+   "level": "block",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html",
+    "https://docs.holybro.com/radio/sik-telemetry-radio-v3"
+   ],
+   "title": {
+    "en": "A 500 mW 433 MHz radio needs a licence in Vietnam",
+    "vi": "Radio 433 MHz 500 mW cần giấy phép tại Việt Nam"
+   },
+   "text": {
+    "en": "Vietnam exempts 433.05 to 434.79 MHz only up to 10 mW ERP for remote control and telemetry. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
+    "vi": "Việt Nam chỉ miễn giấy phép cho băng 433,05 đến 434,79 MHz tới 10 mW ERP với điều khiển từ xa và telemetry. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
+   }
+  }
+ },
+ {
+  "id": "te-rfd900",
+  "step": "r",
+  "kind": "telem",
+  "by": "RFDesign",
+  "page": "https://store.rfdesign.com.au/rfd-900x-us-modem-fcc-approved/",
+  "name": {
+   "en": "Long range telemetry modem, 900 MHz (RFDesign RFD900x-US)",
+   "vi": "Modem telemetry tầm xa 900 MHz (RFDesign RFD900x-US)"
+  },
+  "desc": {
+   "en": "Modem with up to 1 W output across 902 to 928 MHz and a range above 40 km with suitable antennas.",
+   "vi": "Modem công suất tới 1 W trong băng 902 đến 928 MHz, tầm trên 40 km với ăng-ten phù hợp."
+  },
+  "mass_g": 18,
+  "power_w": null,
+  "src": [
+   "https://store.rfdesign.com.au/rfd-900x-us-modem-fcc-approved/"
+  ],
+  "group": "telemetry",
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "radio": {
+   "level": "block",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "A 1 W 900 MHz radio needs a licence in Vietnam",
+    "vi": "Radio 900 MHz 1 W cần giấy phép tại Việt Nam"
+   },
+   "text": {
+    "en": "Vietnam exempts only 918.4 to 923 MHz at 25 mW ERP with listen before talk or a duty cycle of 1% or less. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
+    "vi": "Việt Nam chỉ miễn giấy phép cho băng 918,4 đến 923 MHz ở 25 mW ERP khi có nghe trước khi phát hoặc chu kỳ phát từ 1% trở xuống. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
+   }
+  }
+ },
+ {
+  "id": "te-rfd868",
+  "step": "r",
+  "kind": "telem",
+  "by": "RFDesign",
+  "page": "https://store.rfdesign.com.au/rfd868x-eu-hs-8517-62-00-90/",
+  "name": {
+   "en": "Telemetry modem, 868 MHz (RFDesign RFD868x-EU)",
+   "vi": "Modem telemetry 868 MHz (RFDesign RFD868x-EU)"
+  },
+  "desc": {
+   "en": "Modem with 500 mW at a low duty cycle or 5 mW at full duty cycle, EU version.",
+   "vi": "Modem 500 mW ở chu kỳ phát thấp hoặc 5 mW ở chu kỳ phát đầy đủ, bản châu Âu."
+  },
+  "mass_g": 14.5,
+  "power_w": null,
+  "src": [
+   "https://store.rfdesign.com.au/rfd868x-eu-hs-8517-62-00-90/"
+  ],
+  "group": "telemetry",
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "radio": {
+   "level": "block",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html"
+   ],
+   "title": {
+    "en": "An 868 MHz radio needs a licence in Vietnam",
+    "vi": "Radio 868 MHz cần giấy phép tại Việt Nam"
+   },
+   "text": {
+    "en": "Vietnam does not exempt 863 to 870 MHz from licensing. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
+    "vi": "Việt Nam không miễn giấy phép cho băng 863 đến 870 MHz. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
+   }
+  }
+ },
+ {
+  "id": "co-wle900",
+  "step": "r",
+  "kind": "link",
+  "by": "Compex",
+  "page": "https://compex.com.sg/shop/wifi-module/802-11ac-wave-1/wle900vx-wifi5-11ac-qca9880-qca9890/",
+  "name": {
+   "en": "Dual band Wi-Fi 5 module (Compex WLE900VX)",
+   "vi": "Mô-đun Wi-Fi 5 hai băng (Compex WLE900VX)"
+  },
+  "desc": {
+   "en": "3x3 Wi-Fi module on Mini PCIe for fast data links at 2.4 and 5 GHz. Power is 5 W at most.",
+   "vi": "Mô-đun Wi-Fi 3x3 chuẩn Mini PCIe cho đường truyền dữ liệu nhanh ở 2,4 và 5 GHz. Công suất tối đa 5 W."
+  },
+  "mass_g": null,
+  "power_w": 5,
+  "power_q": "max",
+  "src": [
+   "https://compex.com.sg/shop/wifi-module/802-11ac-wave-1/wle900vx-wifi5-11ac-qca9880-qca9890/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "radio": {
+   "level": "warn",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html",
+    "https://compex.com.sg/shop/wifi-module/802-11ac-wave-1/wle900vx-wifi5-11ac-qca9880-qca9890/"
+   ],
+   "title": {
+    "en": "Set this Wi-Fi module to the licence-exempt power",
+    "vi": "Đặt mô-đun Wi-Fi này ở mức công suất được miễn giấy phép"
+   },
+   "text": {
+    "en": "The module can send up to 21 dBm on each of its three chains, which with antenna gain is above the exempt limits in Vietnam. Set it to at most 10 mW per MHz EIRP at 2400 to 2483.5 MHz, and to 1 W EIRP and 50 mW per MHz at 5725 to 5850 MHz.",
+    "vi": "Mô-đun có thể phát tới 21 dBm trên mỗi kênh trong ba kênh, cộng độ lợi ăng-ten sẽ vượt giới hạn được miễn tại Việt Nam. Đặt tối đa 10 mW trên mỗi MHz EIRP ở băng 2400 đến 2483,5 MHz, và 1 W EIRP cùng 50 mW trên mỗi MHz ở băng 5725 đến 5850 MHz."
+   }
+  }
+ },
+ {
+  "id": "co-trb140",
+  "step": "r",
+  "kind": "mobile",
+  "by": "Teltonika",
+  "page": "https://teltonika-networks.com/products/gateways/trb140",
+  "name": {
+   "en": "4G LTE gateway (Teltonika TRB140)",
+   "vi": "Cổng 4G LTE (Teltonika TRB140)"
+  },
+  "desc": {
+   "en": "Rugged LTE gateway for a link over the mobile network, which runs under the network operator's licence.",
+   "vi": "Cổng LTE bền cho đường truyền qua mạng di động, hoạt động theo giấy phép của nhà mạng."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://teltonika-networks.com/products/gateways/trb140"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "co-trb500",
+  "step": "r",
+  "kind": "mobile",
+  "by": "Teltonika",
+  "page": "https://teltonika-networks.com/products/gateways/trb500",
+  "name": {
+   "en": "5G gateway (Teltonika TRB500)",
+   "vi": "Cổng 5G (Teltonika TRB500)"
+  },
+  "desc": {
+   "en": "Rugged 5G gateway for a fast link over the mobile network, which runs under the network operator's licence.",
+   "vi": "Cổng 5G bền cho đường truyền nhanh qua mạng di động, hoạt động theo giấy phép của nhà mạng."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://teltonika-networks.com/products/gateways/trb500"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ]
+ },
+ {
+  "id": "ba-smart22",
+  "step": "k",
+  "kind": "pack",
+  "by": "T-Drones",
+  "page": null,
+  "name": {
+   "en": "Smart flight battery, 6S 22 Ah (T-Drones)",
+   "vi": "Pin bay thông minh 6S 22 Ah (T-Drones)"
+  },
+  "desc": {
+   "en": "Smart 6S battery for heavy drones. The maker page is offline, so availability is checked before a quote.",
+   "vi": "Pin 6S thông minh cho drone tải nặng. Trang của nhà sản xuất không còn truy cập được, nên tình trạng hàng được kiểm tra trước khi báo giá."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-ares22",
+  "step": "k",
+  "kind": "pack",
+  "by": "T-Drones",
+  "page": null,
+  "name": {
+   "en": "Semi-solid flight battery, 6S 22 Ah (T-Drones Ares)",
+   "vi": "Pin bay bán rắn 6S 22 Ah (T-Drones Ares)"
+  },
+  "desc": {
+   "en": "Semi-solid lithium-ion 6S battery for long flights. The maker page is offline, so availability is checked before a quote.",
+   "vi": "Pin lithium-ion bán rắn 6S cho chuyến bay dài. Trang của nhà sản xuất không còn truy cập được, nên tình trạng hàng được kiểm tra trước khi báo giá."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-ares30",
+  "step": "k",
+  "kind": "pack",
+  "by": "T-Drones",
+  "page": null,
+  "name": {
+   "en": "Flight battery, 6S 30 Ah (T-Drones Ares)",
+   "vi": "Pin bay 6S 30 Ah (T-Drones Ares)"
+  },
+  "desc": {
+   "en": "Lithium-ion 6S battery for long flights. The maker page is offline, so availability is checked before a quote.",
+   "vi": "Pin lithium-ion 6S cho chuyến bay dài. Trang của nhà sản xuất không còn truy cập được, nên tình trạng hàng được kiểm tra trước khi báo giá."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-tattu10",
+  "step": "k",
+  "kind": "pack",
+  "by": "Tattu",
+  "page": "https://genstattu.com/ta-30c-10000-6s1p-ec5.html",
+  "name": {
+   "en": "LiPo flight pack, 6S 10000 mAh (Tattu)",
+   "vi": "Pin bay LiPo 6S 10000 mAh (Tattu)"
+  },
+  "desc": {
+   "en": "22.2 V pack rated 30C, 222 Wh, with an EC5 plug.",
+   "vi": "Pin 22,2 V, xả 30C, 222 Wh, giắc EC5."
+  },
+  "mass_g": 1350,
+  "src": [
+   "https://genstattu.com/ta-30c-10000-6s1p-ec5.html",
+   "https://www.grepow.com/uav-battery/tattu-6s-lipo-drone-battery.html"
+  ],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-tattu6",
+  "step": "k",
+  "kind": "pack",
+  "by": "Tattu",
+  "page": "https://www.grepow.com/uav-battery/tattu-4s-6750mah-14-8v-25c-lipo-drone-battery.html",
+  "name": {
+   "en": "LiPo flight pack, 4S 6750 mAh (Tattu)",
+   "vi": "Pin bay LiPo 4S 6750 mAh (Tattu)"
+  },
+  "desc": {
+   "en": "14.8 V pack rated 25C.",
+   "vi": "Pin 14,8 V, xả 25C."
+  },
+  "mass_g": 620,
+  "src": [
+   "https://www.grepow.com/uav-battery/tattu-4s-6750mah-14-8v-25c-lipo-drone-battery.html"
+  ],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-tattu8",
+  "step": "k",
+  "kind": "pack",
+  "by": "Tattu",
+  "page": "https://www.grepow.com/uav-battery/tattu-g-tech-6s-8000mah-22-2v-25c-lipo-drone-battery.html",
+  "name": {
+   "en": "LiPo flight pack, 6S 8000 mAh (Tattu G-Tech)",
+   "vi": "Pin bay LiPo 6S 8000 mAh (Tattu G-Tech)"
+  },
+  "desc": {
+   "en": "22.2 V pack rated 25C, 177.6 Wh, with an XT60 plug.",
+   "vi": "Pin 22,2 V, xả 25C, 177,6 Wh, giắc XT60."
+  },
+  "mass_g": 1140,
+  "src": [
+   "https://www.grepow.com/uav-battery/tattu-g-tech-6s-8000mah-22-2v-25c-lipo-drone-battery.html",
+   "https://www.grepow.com/uav-battery/tattu-6s-lipo-drone-battery.html"
+  ],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-rp10",
+  "step": "k",
+  "kind": "pack",
+  "by": "Racepow",
+  "page": null,
+  "name": {
+   "en": "Li-ion flight pack, 6S2P 10000 mAh (Racepow)",
+   "vi": "Pin bay Li-ion 6S2P 10000 mAh (Racepow)"
+  },
+  "desc": {
+   "en": "22.2 V pack built from 21700 cells for long, light flights.",
+   "vi": "Pin 22,2 V ghép từ cell 21700 cho chuyến bay dài và nhẹ."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-rp15",
+  "step": "k",
+  "kind": "pack",
+  "by": "Racepow",
+  "page": null,
+  "name": {
+   "en": "Li-ion flight pack, 6S3P 15000 mAh (Racepow)",
+   "vi": "Pin bay Li-ion 6S3P 15000 mAh (Racepow)"
+  },
+  "desc": {
+   "en": "22.2 V pack built from 21700 cells for long flights.",
+   "vi": "Pin 22,2 V ghép từ cell 21700 cho chuyến bay dài."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ba-rp5",
+  "step": "k",
+  "kind": "pack",
+  "by": "Racepow",
+  "page": null,
+  "name": {
+   "en": "Li-ion flight pack, 4S1P 5000 mAh (Racepow)",
+   "vi": "Pin bay Li-ion 4S1P 5000 mAh (Racepow)"
+  },
+  "desc": {
+   "en": "14.8 V pack built from 21700 cells for small drones.",
+   "vi": "Pin 14,8 V ghép từ cell 21700 cho drone nhỏ."
+  },
+  "mass_g": null,
+  "src": [],
+  "domains": [
+   "aerial"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "ax-w10",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "Silicone wire, 10 AWG, 1 m",
+   "vi": "Dây silicone 10 AWG, 1 m"
+  },
+  "desc": {
+   "en": "Red and black wire for battery and power leads.",
+   "vi": "Dây đỏ và đen cho dây pin và dây nguồn."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-w14",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "Silicone wire, 14 AWG, 1 m",
+   "vi": "Dây silicone 14 AWG, 1 m"
+  },
+  "desc": {
+   "en": "Red and black wire for power leads to motors and boards.",
+   "vi": "Dây đỏ và đen cho dây nguồn tới động cơ và bo mạch."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-ftdi",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "USB to serial adapter (FTDI FT232RL)",
+   "vi": "Bộ chuyển USB sang cổng nối tiếp (FTDI FT232RL)"
+  },
+  "desc": {
+   "en": "Adapter board for 3.3 or 5 V serial ports, for setting up radios and sensors.",
+   "vi": "Bo chuyển cho cổng nối tiếp 3,3 hoặc 5 V, để cài đặt radio và cảm biến."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-dc",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "DC cable with barrel plug, 5.5 by 2.1 mm",
+   "vi": "Cáp DC đầu tròn 5,5 x 2,1 mm"
+  },
+  "desc": {
+   "en": "28 cm power cable for computers and small devices.",
+   "vi": "Cáp nguồn 28 cm cho máy tính và thiết bị nhỏ."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-tester",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "LiPo cell checker with alarm",
+   "vi": "Bộ kiểm tra cell LiPo có còi báo"
+  },
+  "desc": {
+   "en": "Shows each cell voltage and beeps when a pack runs low.",
+   "vi": "Hiển thị điện áp từng cell và kêu báo khi pin xuống thấp."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-servo",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "Servo extension lead, 500 mm",
+   "vi": "Dây nối dài servo 500 mm"
+  },
+  "desc": {
+   "en": "Three wire lead for servos and receivers.",
+   "vi": "Dây ba sợi cho servo và bộ thu."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ },
+ {
+  "id": "ax-strap",
+  "step": "k",
+  "kind": "tool",
+  "by": "Generic",
+  "page": null,
+  "name": {
+   "en": "High grip battery strap",
+   "vi": "Dây đai pin bám chắc"
+  },
+  "desc": {
+   "en": "Holds the flight pack firmly on the frame.",
+   "vi": "Giữ pin bay chắc chắn trên khung."
+  },
+  "src": [],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "onboard": false
+ }
+]
