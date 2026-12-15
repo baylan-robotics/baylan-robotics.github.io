@@ -499,3 +499,12 @@ test('every option shows a real photo with a credit, except drone builder parts 
   }
   for (const p of PLATFORMS) assert.ok(!p.credit.exact, p.id + ' platform photo is an example, not our robot');
 });
+
+test('every stylesheet uses the home page weights, 400 and 700 only', () => {
+  for (const f of ['base', 'home', 'site', 'builder']) {
+    const css = readFileSync(new URL('../assets/css/' + f + '.css', import.meta.url), 'utf8').replace(/@font-face\s*\{[^}]*\}/g, '');
+    for (const m of css.matchAll(/font-weight:\s*([^;}]+)/g)) {
+      assert.match(m[1].trim(), /^(400|700|inherit)$/, f + '.css font-weight ' + m[1]);
+    }
+  }
+});
