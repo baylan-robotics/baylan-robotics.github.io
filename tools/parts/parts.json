@@ -21,7 +21,14 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "ZLEA",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "src": "https://commons.wikimedia.org/wiki/File:DJI_F450_FlameWheel_450_(FA3ELR94TX)_(4-1-2023).jpg",
+   "exact": true
+  }
  },
  {
   "id": "fr-x500",
@@ -89,7 +96,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Alibaba",
+   "src": "https://www.alibaba.com/product-detail/Tarot-T18-Aerial-Photography-25mm-Carbon_1601674284107.html"
+  }
  },
  {
   "id": "mo-air2216",
@@ -115,7 +126,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "T-Motor",
+   "src": "https://shop.tmotor.com/products/air-gear-450ii-multirotor-power-kit"
+  }
  },
  {
   "id": "mo-mn2212",
@@ -141,7 +156,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://www.worldronemarket.com/product/t-motor-mn2212-v2-0/"
+  }
  },
  {
   "id": "mo-mn3510",
@@ -167,7 +186,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://www.worldronemarket.com/product/t-motor-mn3510/"
+  }
  },
  {
   "id": "mo-mn4112",
@@ -219,7 +242,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://www.worldronemarket.com/product/t-motor-mn4116/"
+  }
  },
  {
   "id": "mo-mn501",
@@ -294,7 +321,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Indian Robo Store",
+   "src": "https://indianrobostore.com/product/tarot-tl100b08-02-4114-320kv-6s-multirotor-brushless-motor"
+  }
  },
  {
   "id": "esc-41a",
@@ -460,7 +491,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "T-Motor",
+   "src": "https://shop.tmotor.com/products/15-5-polished-carbon-fiber-propeller"
+  }
  },
  {
   "id": "pr-p16",
@@ -484,7 +519,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://www.worldronemarket.com/product/t-motor-p16x5-4-prop/"
+  }
  },
  {
   "id": "pr-p18",
@@ -508,7 +547,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "T-Motor",
+   "src": "https://shop.tmotor.com/products/p18-6-1-polished-carbon-fiber-propeller"
+  }
  },
  {
   "id": "pr-g30",
@@ -532,7 +575,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "T-Motor",
+   "src": "https://shop.tmotor.com/products/g30-10-5-carbon-fiber-uav-propeller"
+  }
  },
  {
   "id": "fc-6c",
@@ -613,7 +660,11 @@
    "aerial",
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "PX4 docs",
+   "src": "https://docs.px4.io/main/en/flight_controller/cubepilot_cube_orangeplus.html"
+  }
  },
  {
   "id": "rx-rxsr",
@@ -640,7 +691,11 @@
    "aerial",
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "FrSky",
+   "src": "https://www.frsky-rc.com/product/r-xsr/"
+  }
  },
  {
   "id": "rx-ep2",
@@ -666,7 +721,11 @@
    "aerial",
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/happymodel-elrs-2-4g-ep2-tcxo"
+  }
  },
  {
   "id": "rx-es900",
@@ -842,6 +901,10 @@
     "en": "Vietnam exempts remote control links in 2400 to 2483.5 MHz up to 100 mW EIRP. Many transmitters can send more, so the output is locked at or below this level before use. Its 900 MHz radio is exempt only in 918.4 to 923 MHz at 25 mW ERP with listen before talk or a 1% duty cycle, so it stays off unless set that way or licensed.",
     "vi": "Việt Nam miễn giấy phép cho điều khiển từ xa ở băng 2400 đến 2483,5 MHz tới 100 mW EIRP. Nhiều tay điều khiển có thể phát mạnh hơn, nên công suất được khóa ở mức này hoặc thấp hơn trước khi dùng. Radio 900 MHz của thiết bị chỉ được miễn ở băng 918,4 đến 923 MHz với 25 mW ERP, có nghe trước khi phát hoặc chu kỳ phát 1%, nên được tắt nếu không đặt như vậy hoặc không có giấy phép."
    }
+  },
+  "credit": {
+   "by": "FrSky",
+   "src": "https://www.frsky-rc.com/product/tandem-x20-hd/"
   }
  },
  {
@@ -883,6 +946,10 @@
     "en": "Vietnam exempts remote control links in 2400 to 2483.5 MHz up to 100 mW EIRP. Many transmitters can send more, so the output is locked at or below this level before use.",
     "vi": "Việt Nam miễn giấy phép cho điều khiển từ xa ở băng 2400 đến 2483,5 MHz tới 100 mW EIRP. Nhiều tay điều khiển có thể phát mạnh hơn, nên công suất được khóa ở mức này hoặc thấp hơn trước khi dùng."
    }
+  },
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/jumper-t12-max-hall-elrs"
   }
  },
  {
@@ -965,6 +1032,10 @@
     "en": "SIYI does not publish the band and power of this link. An engineer checks them against the licence-exempt rows in Vietnam before use.",
     "vi": "SIYI không công bố băng tần và công suất của đường truyền này. Kỹ sư sẽ đối chiếu với danh mục miễn giấy phép tại Việt Nam trước khi dùng."
    }
+  },
+  "credit": {
+   "by": "3DXR",
+   "src": "https://www.3dxr.co.uk/products/siyi-technology-siyi-mk15-enterprise"
   }
  },
  {
@@ -1063,7 +1134,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://worldronemarket.com/product/holybro-dronecan-h-rtk-f9p-rover"
+  }
  },
  {
   "id": "gn-reach",
@@ -1089,7 +1164,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "Emlid",
+   "src": "https://blog.emlid.com/reach-m2-is-here/"
+  }
  },
  {
   "id": "ca-d555",
@@ -1293,7 +1372,11 @@
    "aerial",
    "ground"
   ],
-  "nav": true
+  "nav": true,
+  "credit": {
+   "by": "Stereolabs",
+   "src": "https://www.stereolabs.com/en-ca/store/products/zed-x-stereo-camera"
+  }
  },
  {
   "id": "li-odin1",
@@ -1319,7 +1402,11 @@
    "aerial",
    "ground"
   ],
-  "nav": true
+  "nav": true,
+  "credit": {
+   "by": "Manifold Tech",
+   "src": "https://manifoldtechltd.github.io/wiki/en/odin_series/odin1/1.%20Product%20Overview_.html"
+  }
  },
  {
   "id": "li-jt128",
@@ -1344,7 +1431,11 @@
    "aerial",
    "ground"
   ],
-  "nav": true
+  "nav": true,
+  "credit": {
+   "by": "Hesai",
+   "src": "https://www.hesaitech.com/product/JT128/"
+  }
  },
  {
   "id": "li-os0",
@@ -1421,7 +1512,11 @@
    "aerial",
    "ground"
   ],
-  "nav": true
+  "nav": true,
+  "credit": {
+   "by": "Robotics Center",
+   "src": "https://www.roboticscenter.ai/store/product/robosense-airy"
+  }
  },
  {
   "id": "li-a3",
@@ -1567,7 +1662,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "UCTRONICS",
+   "src": "https://www.uctronics.com/1-58mp-imx296-color-global-shutter-camera-module-with-m12-lens-for-raspberry-pi.html"
+  }
  },
  {
   "id": "ca-ov9281",
@@ -1591,7 +1690,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "UCTRONICS",
+   "src": "https://www.uctronics.com/arducam-ov9281-mipi-camera-module-1mp-global-shutter-mono-camera-130.html"
+  }
  },
  {
   "id": "ca-bas1600",
@@ -1641,7 +1744,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "Soda Vision",
+   "src": "https://www.sodavision.com/product/basler-daa1920-160uc-s-mount/"
+  }
  },
  {
   "id": "ca-blackfly",
@@ -1691,7 +1798,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "OEMCameras",
+   "src": "https://www.oemcameras.com/products/hadron-640r-htm"
+  }
  },
  {
   "id": "ca-lepton",
@@ -1716,7 +1827,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "GroupGets",
+   "src": "https://groupgets.com/products/flir-lepton-3-5"
+  }
  },
  {
   "id": "ca-foxeer",
@@ -1740,7 +1855,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "FPV24",
+   "src": "https://fpv24.com/en/foxeer/foxeer-digisight-v3-micro-720p-digital-fpv-kamera"
+  }
  },
  {
   "id": "ca-gopro",
@@ -1844,7 +1963,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://worldronemarket.com/product/siyi-a8-mini-zoom-camera-gimbal/"
+  }
  },
  {
   "id": "ca-zr30",
@@ -1868,7 +1991,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://worldronemarket.com/product/siyi-zr30/"
+  }
  },
  {
   "id": "ca-zt30",
@@ -1892,7 +2019,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "World Drone Market",
+   "src": "https://worldronemarket.com/product/siyi-zt30-optical-pod-camera/"
+  }
  },
  {
   "id": "ac-bf-gimbal",
@@ -1940,7 +2071,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "Frontier Precision",
+   "src": "https://shop.frontierprecision.com/?p=1237"
+  }
  },
  {
   "id": "ac-mio",
@@ -1963,7 +2098,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "Gremsy",
+   "src": "https://docs.gremsy.com/gimbals/mio/getting-started/introduction"
+  }
  },
  {
   "id": "ac-mio-damp",
@@ -2008,7 +2147,11 @@
   ],
   "domains": [
    "aerial"
-  ]
+  ],
+  "credit": {
+   "by": "Drone Nerds",
+   "src": "https://enterprise.dronenerds.com/?p=8030"
+  }
  },
  {
   "id": "ac-t4",
@@ -2125,7 +2268,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "FRAMOS",
+   "src": "https://www.framos.com/en/products/bp365-25-4-16928"
+  }
  },
  {
   "id": "ac-dsl215",
@@ -2148,7 +2295,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "FRAMOS",
+   "src": "https://framos.com/products/optics/lenses-optics/m12-m10-m8-m6-mount-lens/dsl215b-nir-f2-0-11761/"
+  }
  },
  {
   "id": "lt-aputure",
@@ -2172,7 +2323,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "Filmtools",
+   "src": "https://www.filmtools.com/aputure-amaran-hr672w-daylight-led-video-light-with-remote.html"
+  }
  },
  {
   "id": "lt-strip",
@@ -2223,7 +2378,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "RCS Components",
+   "src": "https://www.rcscomponents.kiev.ua/product/pm2e-1lle.html"
+  }
  },
  {
   "id": "cc-ram",
@@ -2247,7 +2406,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "server-hardware.com",
+   "src": "https://www.server-hardware.com/crucial/ct2k8g4sfra32a_sh0r5728-196867"
+  }
  },
  {
   "id": "cc-ssd660",
@@ -2271,7 +2434,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "HACOM",
+   "src": "https://hacom.vn/o-cung-ssd-intel-660p-512gb-nvme-m.2-2280-pcie-gen-3x4-doc-1500mb-s-ghi-1000mb-s-ssdpeknw512g8x1-84186"
+  }
  },
  {
   "id": "cc-p300",
@@ -2295,7 +2462,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "AVADirect",
+   "src": "https://www.avadirect.com/1TB-P300-2280-2100-1650-MB-s-PCIe-3-0-x4-NVMe-M-2-SSD/Product/13485952"
+  }
  },
  {
   "id": "cp-nuc",
@@ -2318,7 +2489,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "ASUS",
+   "src": "https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-13-pro/"
+  }
  },
  {
   "id": "cp-xavier",
@@ -2367,7 +2542,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "IPROS",
+   "src": "https://pr.mono.ipros.com/en/vnet/product/detail/2000753594"
+  }
  },
  {
   "id": "cp-rpi5",
@@ -2520,6 +2699,10 @@
     "en": "Vietnam exempts 433.05 to 434.79 MHz only up to 10 mW ERP for remote control and telemetry. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
     "vi": "Việt Nam chỉ miễn giấy phép cho băng 433,05 đến 434,79 MHz tới 10 mW ERP với điều khiển từ xa và telemetry. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
    }
+  },
+  "credit": {
+   "by": "Moglix",
+   "src": "https://www.moglix.com/holybro-v3-433mhz-500mw-433mhz-telemetry-radio-241375/mp/msn4k6zx3pv8kq"
   }
  },
  {
@@ -2560,6 +2743,10 @@
     "en": "Vietnam exempts only 918.4 to 923 MHz at 25 mW ERP with listen before talk or a duty cycle of 1% or less. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
     "vi": "Việt Nam chỉ miễn giấy phép cho băng 918,4 đến 923 MHz ở 25 mW ERP khi có nghe trước khi phát hoặc chu kỳ phát từ 1% trở xuống. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
    }
+  },
+  "credit": {
+   "by": "IR-LOCK",
+   "src": "https://irlock.com/products/rfd900x-us-telemetry-modem-fcc-approved"
   }
  },
  {
@@ -2600,6 +2787,10 @@
     "en": "Vietnam does not exempt 863 to 870 MHz from licensing. Get a radio licence before use, or choose the 100 mW radio set to the exempt limit.",
     "vi": "Việt Nam không miễn giấy phép cho băng 863 đến 870 MHz. Cần có giấy phép sử dụng tần số trước khi dùng, hoặc chọn radio 100 mW đặt ở mức được miễn."
    }
+  },
+  "credit": {
+   "by": "BZB UAS",
+   "src": "https://bzbuas.com/shop/99290244-rfd868x-eu-modem-510"
   }
  },
  {
@@ -2665,7 +2856,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "Teltonika",
+   "src": "https://www.teltonika-networks.com/th/products/gateways/trb140"
+  }
  },
  {
   "id": "co-trb500",
@@ -2689,7 +2884,11 @@
   "domains": [
    "aerial",
    "ground"
-  ]
+  ],
+  "credit": {
+   "by": "Teltonika",
+   "src": "https://www.teltonika-networks.com/th/products/gateways/trb500"
+  }
  },
  {
   "id": "ba-smart22",
@@ -2710,7 +2909,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "BZB UAS",
+   "src": "https://www.bzbuas.com/shop/t-drones-smart-6s-22ah-li-ion-battery-1141"
+  }
  },
  {
   "id": "ba-ares22",
@@ -2731,7 +2934,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "DroneZoid",
+   "src": "https://dronezoid.com/product/t-drones-ares-semi-solid-li-ion-6s-22000mah-li-lion-battery/"
+  }
  },
  {
   "id": "ba-ares30",
@@ -2752,7 +2959,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "HLD Store",
+   "src": "https://www.hldstore.com/en/accessories/batteries/ares-6s-30ah/"
+  }
  },
  {
   "id": "ba-tattu10",
@@ -2799,7 +3010,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Tattu",
+   "src": "https://www.grepow.com/uav-battery/tattu-4s-6750mah-14-8v-25c-lipo-drone-battery.html"
+  }
  },
  {
   "id": "ba-tattu8",
@@ -2823,7 +3038,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Tattu",
+   "src": "https://www.grepow.com/uav-battery/tattu-g-tech-6s-8000mah-22-2v-25c-lipo-drone-battery.html"
+  }
  },
  {
   "id": "ba-rp10",
@@ -2844,7 +3063,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://rotorama.com/product/liion-10000mah-6s2p-samsung-50s"
+  }
  },
  {
   "id": "ba-rp15",
@@ -2865,7 +3088,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/racepow-15000mah-6s3p-rs50"
+  }
  },
  {
   "id": "ba-rp5",
@@ -2886,7 +3113,11 @@
   "domains": [
    "aerial"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/racepow-liion-5000mah-4s1p-samsung-50s"
+  }
  },
  {
   "id": "ax-w10",
@@ -2907,7 +3138,12 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/10awg-kabel-1-metr",
+   "exact": false
+  }
  },
  {
   "id": "ax-w14",
@@ -2928,7 +3164,12 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/readytosky-14awg-kabel-1-metr",
+   "exact": false
+  }
  },
  {
   "id": "ax-ftdi",
@@ -2949,7 +3190,14 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "SparkFun Electronics",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:SparkFun12731-01.jpg",
+   "exact": false
+  }
  },
  {
   "id": "ax-dc",
@@ -2970,7 +3218,14 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "src": "https://commons.wikimedia.org/wiki/File:2.1_mm_DC_Plug.jpg",
+   "exact": false
+  }
  },
  {
   "id": "ax-tester",
@@ -2991,7 +3246,12 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "Motion RC",
+   "src": "https://motionrc.com/products/gt-power-lipo-battery-voltage-checker-with-low-voltage-alarm-gtp8svoltalrm",
+   "exact": false
+  }
  },
  {
   "id": "ax-servo",
@@ -3012,7 +3272,12 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/jr-male-na-futaba-female-servo-prodluzovaci-kabel-s-hackem",
+   "exact": false
+  }
  },
  {
   "id": "ax-strap",
@@ -3033,7 +3298,12 @@
    "aerial",
    "ground"
   ],
-  "onboard": false
+  "onboard": false,
+  "credit": {
+   "by": "Rotorama",
+   "src": "https://www.rotorama.com/product/rotorama-battery-strap-pogumovany-kevlar-20x250",
+   "exact": false
+  }
  },
  {
   "id": "gr-fr-strafer-104",
@@ -3081,7 +3351,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Little Bird Electronics",
+   "src": "https://littlebirdelectronics.com.au/products/flexible-and-expandable-6x4-off-road-ugv-with-extension-rails-and-esp32-slave-computer-6-wheels-4wd-mobile-robot-chassis"
+  }
  },
  {
   "id": "gr-fr-rosbot-xl",
@@ -3129,7 +3403,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "MYBOTSHOP",
+   "src": "https://www.mybotshop.de/Clearpath-Jackal-J100_3"
+  }
  },
  {
   "id": "gr-fr-panther",
@@ -3153,7 +3431,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Husarion",
+   "src": "https://github.com/husarion/panther_ros"
+  }
  },
  {
   "id": "gr-mo-yj5203-312",
@@ -3230,7 +3512,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "RoboSavvy",
+   "src": "https://robosavvy.co.uk/dynamixel-xl430-w250-t.html"
+  }
  },
  {
   "id": "gr-mo-ddsm115",
@@ -3255,7 +3541,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Waveshare",
+   "src": "https://www.waveshare.com/wiki/DDSM115"
+  }
  },
  {
   "id": "gr-dr-pololu-g2-18v18",
@@ -3306,7 +3596,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Dimension Engineering",
+   "src": "https://wholesale.dimensionengineering.com/shop/2x32-6788"
+  }
  },
  {
   "id": "gr-dr-roboteq-sdc2160",
@@ -3426,7 +3720,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "SparkFun",
+   "src": "https://www.sparkfun.com/teensy-4-1.html"
+  }
  },
  {
   "id": "gr-mc-esp32-devkitc",
@@ -3478,7 +3776,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "Adafruit",
+   "src": "https://www.adafruit.com/product/4864"
+  }
  },
  {
   "id": "gr-es-fort-wireless",
@@ -3541,7 +3843,11 @@
   "domains": [
    "ground"
   ],
-  "airframe": true
+  "airframe": true,
+  "credit": {
+   "by": "RSP Supply",
+   "src": "https://rspsupply.com/p-502824-idec-xw1e-bv402mfr-22mm-emergency-stop-red.aspx"
+  }
  },
  {
   "id": "uw-fr-bluerov2-frame",
@@ -4132,7 +4438,11 @@
   ],
   "host": [
    "cp-rpi5"
-  ]
+  ],
+  "credit": {
+   "by": "Waveshare",
+   "src": "https://www.waveshare.com/raspberry-pi-ai-hat-plus.htm?sku=29051"
+  }
  },
  {
   "id": "ai-rpi-hat-26",
@@ -4161,7 +4471,11 @@
   ],
   "host": [
    "cp-rpi5"
-  ]
+  ],
+  "credit": {
+   "by": "Waveshare",
+   "src": "https://www.waveshare.com/raspberry-pi-ai-hat-plus.htm?sku=29050"
+  }
  },
  {
   "id": "ai-rpi-hat2",
@@ -4190,7 +4504,11 @@
   ],
   "host": [
    "cp-rpi5"
-  ]
+  ],
+  "credit": {
+   "by": "SparkFun",
+   "src": "https://www.sparkfun.com/raspberry-pi-ai-hat-2.html"
+  }
  },
  {
   "id": "ai-hailo8-m2",
@@ -4223,7 +4541,11 @@
    "cp-upx",
    "cp-agx-orin",
    "cp-nano-super"
-  ]
+  ],
+  "credit": {
+   "by": "Waveshare",
+   "src": "https://waveshare.com/product/ai/hailo-8.htm"
+  }
  },
  {
   "id": "ai-hailo10h-m2",
@@ -4287,7 +4609,11 @@
    "cp-upx",
    "cp-agx-orin",
    "cp-nano-super"
-  ]
+  ],
+  "credit": {
+   "by": "Digi-Key",
+   "src": "https://www.digikey.com/en/product-highlight/d/deepx/dx-m1-m2-ai-acceleration-module"
+  }
  },
  {
   "id": "ai-dx-m1m",
@@ -4319,7 +4645,11 @@
    "cp-upx",
    "cp-agx-orin",
    "cp-nano-super"
-  ]
+  ],
+  "credit": {
+   "by": "Endrich",
+   "src": "https://www.endrich.com/en/product-categories/embedded-systems/ai-accelerator/deepx-dx-m1m"
+  }
  },
  {
   "id": "ai-metis-m2",

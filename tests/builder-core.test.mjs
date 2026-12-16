@@ -506,6 +506,18 @@ test('every option shows a real photo with a credit, except drone builder parts 
     }
   }
   for (const p of PLATFORMS) assert.ok(!p.credit.exact, p.id + ' platform photo is an example, not our robot');
+  /* A shop image of a typical item ("Example image from <site>") is only for a generic field tool:
+     a named product shows a photo of that very product. */
+  for (const p of PARTS.filter((x) => x.img && x.credit && !x.credit.license && x.credit.exact === false)) {
+    assert.equal(p.kind, 'tool', p.id + ' example image only for a generic tool');
+  }
+});
+
+test('an example image from a shop says so in the credit, in both languages', () => {
+  assert.equal(UI.imageExample.en, 'Example image from {by}');
+  assert.ok(UI.imageExample.vi.includes('{by}'));
+  const ui = readFileSync(new URL('../assets/js/builder-ui.mjs', import.meta.url), 'utf8');
+  assert.match(ui, /c\.exact === false \? 'imageExample' : 'imageFrom'/);
 });
 
 test('every stylesheet uses the home page weights, 400 and 700 only', () => {

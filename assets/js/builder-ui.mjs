@@ -364,10 +364,12 @@ function openPhoto(key) {
   v.d.showModal();
 }
 
-/* Credit for a part photo. A maker image links to the maker's page. A Wikimedia Commons photo names
-   its author and licence, and says "Example photo" unless it shows this very product. */
+/* Credit for a part photo. A maker or shop image links to the page it came from, and says "Example image"
+   when it shows a typical item for a generic part. A Wikimedia Commons photo names its author and licence,
+   and says "Example photo" unless it shows this very product. */
 function creditEl(c) {
-  if (!c.license) return h('p', { class: 'b-credit' }, h('a', { href: c.src, rel: 'noopener' }, tr('imageFrom', { by: c.by })));
+  if (!c.license) return h('p', { class: 'b-credit' }, h('a', { href: c.src, rel: 'noopener' },
+    tr(c.exact === false ? 'imageExample' : 'imageFrom', { by: c.by })));
   return h('p', { class: 'b-credit' }, tr(c.exact ? 'photoBy' : 'photoExample'), ' ',
     h('a', { href: c.src, rel: 'noopener' }, c.by), ', ',
     c.licenseUrl ? h('a', { href: c.licenseUrl, rel: 'license noopener' }, c.license) : c.license);

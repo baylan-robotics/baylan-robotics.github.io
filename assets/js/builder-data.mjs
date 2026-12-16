@@ -684,6 +684,7 @@ export const UI = {
   sources: { en: 'Sources', vi: 'Nguồn' },
   sitePage: { en: 'our platforms page', vi: 'trang nền tảng của chúng tôi' },
   imageFrom: { en: 'Image from {by}', vi: 'Ảnh từ {by}' },
+  imageExample: { en: 'Example image from {by}', vi: 'Ảnh minh họa từ {by}' },
   photoBy: { en: 'Photo by', vi: 'Ảnh của' },
   photoExample: { en: 'Example photo by', vi: 'Ảnh minh họa của' },
   viewPhoto: { en: 'View a larger photo of {name}', vi: 'Xem ảnh lớn của {name}' },

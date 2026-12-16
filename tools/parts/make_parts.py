@@ -3,7 +3,9 @@ Usage  python3 -I tools/parts/make_parts.py tools/parts/parts.json .
 parts.json is a list of parts with the ITEMS fields of builder-data.mjs, plus
   power_q  typ | avg | max | nom | tx | mode | load  (label of the power figure)
   by, page maker name and maker page of the photo (credit "Image from <maker>")
-  credit   optional full credit {by, license, licenseUrl, src, exact} for a free-licence photo
+  credit   optional credit for a photo from another page: {by, src} for a shop or other maker page
+           (add exact false for a typical item of a generic part, shown as "Example image from <site>"),
+           or {by, license, licenseUrl, src, exact} for a free-licence photo
 A part shows its photo once assets/img/parts/<id>.webp and large/<id>.webp exist. Until then it
 shows as text only."""
 import json
