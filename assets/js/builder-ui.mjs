@@ -8,7 +8,7 @@
    builder-data.mjs. */
 
 import {
-  KINDS, DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
+  DOMAIN_INFO, HOUSINGS, TETHERS, TETHER_LENGTHS, BASE_WETTED, BRAND, CONTACT
 } from './builder-data.mjs';
 import * as core from './builder-core.mjs';
 
@@ -29,10 +29,12 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 const RULE_STEP = {
   'mass-guide': 'p', 'water-guide': 'p', 'power-indoor': 'p', 'uw-pilot': 'p', 'regulator-6s': 'c',
   'X4-nav': 's', 'dvl-surge': 's', 'R1-spray': 'm', 'R2-washdown': 'm', 'R4-pesticide': 'm',
-  'R23-satellite': 'r', 'tether-range': 'r', 'tether-reel': 'k'
+  'R23-satellite': 'r', 'tether-range': 'r', 'tether-reel': 'k', 'kit-changed': 'f', 'parts-changed': 'f'
 };
-/* A radio check (R18-<part>) shows on the step of its part, a radio link in 5 or the radar in 3. */
-const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? (core.item(id.slice(4)) || { step: 'r' }).step : '');
+/* A radio check (R18-<part>) shows on the step of its part, a radio link in 5 or the radar in 3,
+   and an accelerator check (accel-host-<part>) on the accelerator step. */
+const stepOfRule = (id) => RULE_STEP[id] || (id.indexOf('R18-') === 0 ? (core.item(id.slice(4)) || { step: 'r' }).step
+  : id.indexOf('accel-host-') === 0 ? 'a' : '');
 const stepOf = (key) => steps.find((s) => s.key === key) || null;
 
 /* Small element builder. Text children are added as text nodes, never parsed as HTML. */
@@ -260,9 +262,9 @@ function stepEl(step) {
   const card = (o) => optionEl(step.key, type, o, step.key === 'p' ? platformInfo(o) : itemInfo(o));
   /* Most steps come in groups (frame, motors, cameras, LiDAR, ...), like the part categories of a
      drone shop. A group with nothing for this robot type is left out. */
-  const opts = KINDS[step.key]
-    ? KINDS[step.key].map((k) => [k, list.filter((o) => o.kind === k.key)]).filter(([, l]) => l.length)
-      .map(([k, l]) => subGroup([txt(k.name), optionalTag(k)], l.map(card)))
+  const kinds = core.kindsFor(state.d, step.key);
+  const opts = kinds
+    ? kinds.map((k) => subGroup([txt(k.name), optionalTag(k)], k.options.map(card)))
     : h('div', { class: 'b-opts' }, list.map(card));
   return h('section', { class: 'b-view b-view--step', id, 'data-view': step.key, 'aria-labelledby': id + '-title' },
     h('fieldset', { class: 'b-step', 'aria-describedby': id + '-hint' },
@@ -408,6 +410,7 @@ function itemInfo(it) {
   if (isNum('power_w')) facts.push({ label: tr('power'), value: num(it.power_w, 2) + ' W', note: txt(it.power_q) });
   else if (has('power_w')) facts.push({ label: tr('power'), value: tr('notPublished') });
   if (isNum('depth_m')) facts.push({ label: tr('depth'), value: num(it.depth_m, 0) + ' m' });
+  else if (it.wetted) facts.push({ label: tr('depth'), value: tr('notPublished') });
   if (isNum('energy_wh')) facts.push({ label: tr('energy'), value: num(it.energy_wh) + ' Wh' });
   if (it.onboard === false && isNum('mass_g')) notes.push(tr('topside'));
   const specified = tr('specified');
@@ -558,7 +561,8 @@ function renderReview() {
           key ? h('button', { class: 'b-review__go', type: 'button', 'data-go': key }, tr('openStep', { step: viewName(key) })) : null);
       }))
       : h('p', { class: 'b-review__none' }, tr('noChecks')),
-    counts.block ? h('p', { class: 'b-checks__note' }, tr('blockNote')) : null);
+    /* replaceChildren would print a null as the text "null", so leave the note out instead */
+    ...(counts.block ? [h('p', { class: 'b-checks__note' }, tr('blockNote'))] : []));
 }
 
 async function copyLink(statusEl) {

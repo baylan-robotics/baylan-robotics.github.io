@@ -108,12 +108,24 @@ export const STEPS = [
   { key: 'p', multi: false, name: { en: 'Platform', vi: 'Nền tảng' },
     hint: { en: 'Choose one. Guide figures come from reference machines and are confirmed for each build.',
             vi: 'Chọn một. Số liệu tham khảo lấy từ máy tham chiếu và được xác nhận cho từng cấu hình.' } },
-  { key: 'f', multi: true, domains: ['aerial'], name: { en: 'Drone parts', vi: 'Bộ phận drone' },
+  { key: 'f', multi: true, name: { en: 'Drone parts', vi: 'Bộ phận drone' },
     hint: { en: 'The platform comes with its kit parts. Choose others here to change them, and an engineer checks that they match. These parts are the drone itself, so they stay out of the module totals.',
-            vi: 'Nền tảng đi kèm các bộ phận của bộ kit. Chọn bộ phận khác ở đây để thay đổi, kỹ sư sẽ kiểm tra độ tương thích. Đây là phần thân drone nên không tính vào tổng của các mô-đun.' } },
+            vi: 'Nền tảng đi kèm các bộ phận của bộ kit. Chọn bộ phận khác ở đây để thay đổi, kỹ sư sẽ kiểm tra độ tương thích. Đây là phần thân drone nên không tính vào tổng của các mô-đun.' },
+    /* the same step for the other robot types, under their own name (stepsFor in builder-core.mjs) */
+    byDomain: {
+      ground: { name: { en: 'Robot parts', vi: 'Bộ phận robot' },
+        hint: { en: 'Choose the parts of the robot body, such as the chassis, motors and wheels, and an engineer checks that they match. These parts are the robot itself, so they stay out of the module totals.',
+                vi: 'Chọn các bộ phận của thân robot như khung gầm, động cơ và bánh xe, kỹ sư sẽ kiểm tra độ tương thích. Đây là phần thân robot nên không tính vào tổng của các mô-đun.' } },
+      underwater: { name: { en: 'Robot parts', vi: 'Bộ phận robot' },
+        hint: { en: 'Choose the parts of the vehicle body, such as the frame, thrusters and sensors, and an engineer checks that they match. These parts are the vehicle itself, so they stay out of the module totals. Parts in the water still count for the depth rating.',
+                vi: 'Chọn các bộ phận của thân robot như khung, chân vịt và cảm biến, kỹ sư sẽ kiểm tra độ tương thích. Đây là phần thân robot nên không tính vào tổng của các mô-đun. Các bộ phận nằm trong nước vẫn được tính vào định mức độ sâu.' } }
+    } },
   { key: 'c', multi: false, name: { en: 'Onboard computer', vi: 'Máy tính trên robot' },
     hint: { en: 'Runs mapping, localization and your mission software on the robot.',
             vi: 'Chạy lập bản đồ, định vị và phần mềm nhiệm vụ ngay trên robot.' } },
+  { key: 'a', multi: true, optional: true, name: { en: 'AI accelerator', vi: 'Bộ tăng tốc AI' },
+    hint: { en: 'Choose any. An add-on chip that runs camera AI, such as object detection, beside the onboard computer. A Jetson already has a GPU for this.',
+            vi: 'Chọn tùy ý. Chip gắn thêm để chạy AI trên camera, ví dụ nhận diện vật thể, bên cạnh máy tính trên robot. Máy tính Jetson đã có sẵn GPU cho việc này.' } },
   { key: 's', multi: true, name: { en: 'Navigation sensors', vi: 'Cảm biến định vị' },
     hint: { en: 'Choose any. The robot localizes against what these sensors map.',
             vi: 'Chọn tùy ý. Robot tự định vị dựa trên bản đồ do các cảm biến này tạo ra.' } },
@@ -133,16 +145,30 @@ export const STEPS = [
 
 /* Groups inside a step, in display order. Every item of these steps names one in kind. */
 export const KINDS = {
+  /* One list for every robot type; a group with no part for a type is left out, and byDomain
+     gives a group the name it has on that type (kindsFor in builder-core.mjs). */
   f: [
-    { key: 'frame', name: { en: 'Frame', vi: 'Khung' } },
-    { key: 'motor', name: { en: 'Motors', vi: 'Động cơ' } },
+    { key: 'frame', name: { en: 'Frame', vi: 'Khung' },
+      byDomain: { ground: { name: { en: 'Chassis', vi: 'Khung gầm' } } } },
+    { key: 'motor', name: { en: 'Motors', vi: 'Động cơ' },
+      byDomain: { ground: { name: { en: 'Drive motors', vi: 'Động cơ dẫn động' } } } },
+    { key: 'thruster', name: { en: 'Thrusters', vi: 'Động cơ đẩy' } },
     { key: 'esc', name: { en: 'Speed controllers (ESC)', vi: 'Bộ điều tốc (ESC)' } },
+    { key: 'driver', name: { en: 'Motor drivers', vi: 'Mạch điều khiển động cơ' } },
     { key: 'prop', name: { en: 'Propellers', vi: 'Cánh quạt' } },
-    { key: 'fc', name: { en: 'Flight controller', vi: 'Bộ điều khiển bay' } },
+    { key: 'wheel', name: { en: 'Wheels and tracks', vi: 'Bánh xe và bánh xích' } },
+    { key: 'fc', name: { en: 'Flight controller', vi: 'Bộ điều khiển bay' },
+      byDomain: { ground: { name: { en: 'Drive controller', vi: 'Bộ điều khiển chuyển động' } } } },
+    { key: 'sensor', name: { en: 'Depth, temperature and leak sensors', vi: 'Cảm biến độ sâu, nhiệt độ và rò nước' } },
     { key: 'rx', name: { en: 'Remote control receiver', vi: 'Bộ thu điều khiển từ xa' } },
     { key: 'tx', name: { en: 'Remote control transmitter', vi: 'Tay điều khiển từ xa' } },
-    { key: 'power', optional: true, name: { en: 'Power regulator', vi: 'Bộ ổn áp' } },
-    { key: 'safety', optional: true, name: { en: 'Parachute', vi: 'Dù an toàn' } }
+    { key: 'gamepad', name: { en: 'Topside controller', vi: 'Tay điều khiển trên bờ' } },
+    { key: 'power', optional: true, name: { en: 'Power regulator', vi: 'Bộ ổn áp' },
+      byDomain: { underwater: { name: { en: 'Power parts', vi: 'Linh kiện nguồn' } } } },
+    { key: 'buoy', name: { en: 'Buoyancy and ballast', vi: 'Phao nổi và vật dằn' } },
+    { key: 'seal', name: { en: 'Penetrators and connectors', vi: 'Đầu xuyên vỏ và đầu nối' } },
+    { key: 'safety', optional: true, name: { en: 'Parachute', vi: 'Dù an toàn' } },
+    { key: 'estop', name: { en: 'Emergency stop', vi: 'Dừng khẩn cấp' } }
   ],
   s: [
     { key: 'cam', name: { en: 'Depth cameras', vi: 'Camera chiều sâu' } },
@@ -299,7 +325,9 @@ const AG = ['aerial', 'ground'];
    image     camera that produces video or images (rule R23)
    video     link that can carry video (rule R23)
    kind      group inside the step (KINDS)
-   airframe  part of the flying platform itself (frame, motors, flight pack), left out of the totals
+   airframe  part of the robot body itself (frame, motors, wheels, thrusters, flight pack), left out of
+             the totals. A wetted body part still counts for the depth rating
+   host      computers an AI accelerator plugs into (rule accelHost)
    nav       sensor that lets the robot localize without GNSS (rule X4)
    group     items in one group exclude each other
    noLoad    carried on the robot but draws no power (a battery)
@@ -587,9 +615,9 @@ export const PRESETS = [
 
 /* Starting parts when a robot type is picked without a job. */
 export const DEFAULTS = {
-  aerial: { p: 'quad-500', f: [], c: 'nx16', s: ['d435i', 'gnss'], m: [], r: ['sik100'], k: [], w: ['slam'] },
-  ground: { p: 'base-indoor', f: [], c: 'rpi4', s: ['oakdpro', 'rplidar'], m: [], r: ['ip24'], k: [], w: ['slam'] },
-  underwater: { p: 'rov-tether', f: [], c: 'rpi4nav', s: ['dvl', 'ping2'], m: ['lowlight'], r: ['fxti'], k: [], w: ['slam'],
+  aerial: { p: 'quad-500', f: [], c: 'nx16', a: [], s: ['d435i', 'gnss'], m: [], r: ['sik100'], k: [], w: ['slam'] },
+  ground: { p: 'base-indoor', f: [], c: 'rpi4', a: [], s: ['oakdpro', 'rplidar'], m: [], r: ['ip24'], k: [], w: ['slam'] },
+  underwater: { p: 'rov-tether', f: [], c: 'rpi4nav', a: [], s: ['dvl', 'ping2'], m: ['lowlight'], r: ['fxti'], k: [], w: ['slam'],
                 h: 'aluminium', t: 'std', tl: 100 }
 };
 
@@ -802,6 +830,16 @@ export const RULES = {
     title: { en: 'Voltage regulator for the computer', vi: 'Bộ hạ áp cho máy tính' },
     text: { en: 'The 650 class flies on a 6S pack, about 22.2 V, above the 7 to 21 V input of the Jetson baseboard. The build adds a regulator (UBEC) for the computer. Its mass is not published, so it is not counted.',
             vi: 'Loại 650 dùng pin 6S, khoảng 22,2 V, cao hơn điện áp vào 7 đến 21 V của bo mạch Jetson. Cấu hình sẽ thêm bộ hạ áp (UBEC) cho máy tính. Khối lượng bộ hạ áp chưa được công bố nên chưa được tính.' } },
+  /* Ground and underwater builds with another body than the reference machine */
+  partsChanged: { level: 'info', src: [S.tb4Features, S.jackal, S.bluerov2],
+    title: { en: 'Robot parts differ from the reference machine', vi: 'Bộ phận robot khác máy tham khảo' },
+    text: { en: 'The payload guide comes from the reference machine of the platform. With another chassis, frame, motors, wheels or thrusters, an engineer works out the payload again for your quote.',
+            vi: 'Mức tải tham khảo lấy từ máy tham khảo của nền tảng. Khi dùng khung gầm, khung, động cơ, bánh xe hoặc động cơ đẩy khác, kỹ sư sẽ tính lại tải trọng trong báo giá.' } },
+  /* An accelerator that plugs only into some computers (a HAT, an M.2 slot) */
+  accelHost: { level: 'warn',
+    title: { en: 'The {part} does not fit this computer', vi: '{part} không lắp được vào máy tính này' },
+    text: { en: 'It fits {hosts}. Choose one of them in the onboard computer step, or an engineer finds another way to connect it.',
+            vi: 'Thiết bị lắp được vào {hosts}. Hãy chọn một trong số đó ở bước máy tính trên robot, hoặc kỹ sư sẽ tìm cách kết nối khác.' } },
   /* Company status, see the platforms page */
   underwaterPilot: { level: 'info', src: ['platforms.html#underwater'],
     title: { en: 'Underwater line, in development', vi: 'Dòng robot dưới nước đang được phát triển' },

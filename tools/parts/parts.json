@@ -551,11 +551,13 @@
   "mass_g": 59.3,
   "power_w": null,
   "src": [
-   "https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification"
+   "https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification",
+   "https://ardupilot.org/rover/docs/common-autopilots.html"
   ],
   "group": "fc",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -576,11 +578,13 @@
   "mass_g": null,
   "power_w": null,
   "src": [
-   "https://docs.holybro.com/autopilot/pixhawk-6x/technical-specification"
+   "https://docs.holybro.com/autopilot/pixhawk-6x/technical-specification",
+   "https://ardupilot.org/rover/docs/common-autopilots.html"
   ],
   "group": "fc",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -601,11 +605,13 @@
   "mass_g": null,
   "power_w": null,
   "src": [
-   "https://docs.cubepilot.org"
+   "https://docs.cubepilot.org",
+   "https://ardupilot.org/rover/docs/common-autopilots.html"
   ],
   "group": "fc",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -631,7 +637,8 @@
   ],
   "group": "rx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -656,7 +663,8 @@
   ],
   "group": "rx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -697,7 +705,8 @@
    }
   },
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -722,7 +731,8 @@
   ],
   "group": "rx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -747,7 +757,8 @@
   ],
   "group": "rx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "airframe": true
  },
@@ -772,7 +783,8 @@
    "https://www.team-blacksheep.com/products/prod:crossfire_micro_tx"
   ],
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "onboard": false,
   "radio": {
@@ -812,7 +824,8 @@
   ],
   "group": "tx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "onboard": false,
   "radio": {
@@ -852,7 +865,8 @@
   ],
   "group": "tx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "onboard": false,
   "radio": {
@@ -892,7 +906,8 @@
   ],
   "group": "tx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "onboard": false,
   "radio": {
@@ -932,7 +947,8 @@
   ],
   "group": "tx",
   "domains": [
-   "aerial"
+   "aerial",
+   "ground"
   ],
   "onboard": false,
   "radio": {
@@ -3018,5 +3034,1364 @@
    "ground"
   ],
   "onboard": false
+ },
+ {
+  "id": "gr-fr-strafer-104",
+  "step": "f",
+  "kind": "frame",
+  "by": "goBILDA",
+  "page": "https://www.gobilda.com/strafer-chassis-kit-104mm-gripforce-mecanum-wheels/",
+  "name": {
+   "en": "goBILDA Strafer chassis kit, 104 mm GripForce mecanum",
+   "vi": "Bộ khung goBILDA Strafer, bánh mecanum GripForce 104 mm"
+  },
+  "desc": {
+   "en": "Four-wheel mecanum chassis kit for indoor lab robots that move in any direction. Comes with four 312 RPM Yellow Jacket motors and weighs 4269 g assembled.",
+   "vi": "Bộ khung bốn bánh mecanum cho robot phòng thí nghiệm trong nhà, di chuyển được theo mọi hướng. Đi kèm bốn động cơ Yellow Jacket 312 vòng/phút, nặng 4269 g khi lắp xong."
+  },
+  "mass_g": 4269,
+  "src": [
+   "https://www.gobilda.com/strafer-chassis-kit-104mm-gripforce-mecanum-wheels/"
+  ],
+  "group": "frame",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-fr-ugv02",
+  "step": "f",
+  "kind": "frame",
+  "by": "Waveshare",
+  "page": "https://www.waveshare.com/ugv02.htm",
+  "name": {
+   "en": "Waveshare UGV02 6x4 off-road chassis",
+   "vi": "Khung gầm địa hình Waveshare UGV02 6x4"
+  },
+  "desc": {
+   "en": "Small six-wheel off-road chassis with a built-in ESP32 driver board, for outdoor test robots. Carries a 4 kg driving payload at 0.05 to 1.3 m/s.",
+   "vi": "Khung gầm địa hình sáu bánh cỡ nhỏ có sẵn bo điều khiển ESP32, dùng cho robot thử nghiệm ngoài trời. Chở tải 4 kg khi chạy, tốc độ 0,05 đến 1,3 m/s."
+  },
+  "mass_g": 2000,
+  "src": [
+   "https://www.waveshare.com/ugv02.htm"
+  ],
+  "group": "frame",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-fr-rosbot-xl",
+  "step": "f",
+  "kind": "frame",
+  "by": "Husarion",
+  "page": "https://husarion.com/manuals/rosbot-xl/",
+  "name": {
+   "en": "Husarion ROSbot XL drive base",
+   "vi": "Đế di chuyển Husarion ROSbot XL"
+  },
+  "desc": {
+   "en": "Four-wheel ROS 2 robot base with mecanum or regular wheels and an STM32 real-time controller. Carries up to 10 kg at up to 0.8 m/s. Mass includes mecanum wheels and a Raspberry Pi 5.",
+   "vi": "Đế robot ROS 2 bốn bánh, dùng bánh mecanum hoặc bánh thường, có bộ điều khiển thời gian thực STM32. Chở tới 10 kg, tốc độ tới 0,8 m/s. Khối lượng gồm bánh mecanum và một Raspberry Pi 5."
+  },
+  "mass_g": 5380,
+  "src": [
+   "https://husarion.com/manuals/rosbot-xl/"
+  ],
+  "group": "frame",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-fr-jackal",
+  "step": "f",
+  "kind": "frame",
+  "by": "Clearpath Robotics",
+  "page": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/",
+  "name": {
+   "en": "Clearpath Jackal UGV",
+   "vi": "Robot mặt đất Clearpath Jackal"
+  },
+  "desc": {
+   "en": "Rugged 4x4 outdoor research robot with an IP62 casing and ROS 2 drivers. Carries 20 kg at up to 2.0 m/s.",
+   "vi": "Robot nghiên cứu ngoài trời 4x4 bền chắc, vỏ chuẩn IP62, có driver ROS 2. Chở 20 kg, tốc độ tới 2,0 m/s."
+  },
+  "mass_g": 17000,
+  "src": [
+   "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/"
+  ],
+  "group": "frame",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-fr-panther",
+  "step": "f",
+  "kind": "frame",
+  "by": "Husarion",
+  "page": "https://husarion.com/manuals/panther/",
+  "name": {
+   "en": "Husarion Panther UGV",
+   "vi": "Robot mặt đất Husarion Panther"
+  },
+  "desc": {
+   "en": "Large four-wheel outdoor robot base for farms and inspection sites, IP54 or IP66, with ROS 2 support. Carries up to 120 kg at up to 2 m/s.",
+   "vi": "Đế robot bốn bánh cỡ lớn cho nông trại và khu vực kiểm tra, chuẩn IP54 hoặc IP66, hỗ trợ ROS 2. Chở tới 120 kg, tốc độ tới 2 m/s."
+  },
+  "mass_g": 55000,
+  "src": [
+   "https://husarion.com/manuals/panther/"
+  ],
+  "group": "frame",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mo-yj5203-312",
+  "step": "f",
+  "kind": "motor",
+  "by": "goBILDA",
+  "page": "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-19-2-1-ratio-24mm-length-8mm-rex-shaft-312-rpm-3-3-5v-encoder/",
+  "name": {
+   "en": "goBILDA 5203 Yellow Jacket gearmotor, 312 RPM",
+   "vi": "Động cơ giảm tốc goBILDA 5203 Yellow Jacket, 312 vòng/phút"
+  },
+  "desc": {
+   "en": "12 V planetary gearmotor with encoder, the drive motor of the goBILDA Strafer base. Stall torque 24.3 kg.cm, stall current 9.2 A.",
+   "vi": "Động cơ giảm tốc hành tinh 12 V có encoder, là động cơ dẫn động của khung goBILDA Strafer. Mô-men xoắn khi kẹt 24,3 kg.cm, dòng khi kẹt 9,2 A."
+  },
+  "mass_g": 437,
+  "power_w": null,
+  "src": [
+   "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-19-2-1-ratio-24mm-length-8mm-rex-shaft-312-rpm-3-3-5v-encoder/"
+  ],
+  "group": "motor",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mo-pololu-37d-50",
+  "step": "f",
+  "kind": "motor",
+  "by": "Pololu",
+  "page": "https://www.pololu.com/product/4753",
+  "name": {
+   "en": "Pololu 37D metal gearmotor 12 V with encoder, 200 RPM",
+   "vi": "Động cơ giảm tốc kim loại Pololu 37D 12 V có encoder, 200 vòng/phút"
+  },
+  "desc": {
+   "en": "12 V metal gearmotor with a 64 CPR encoder for small differential-drive robots. 200 RPM with no load and 10 W maximum output power at 12 V.",
+   "vi": "Động cơ giảm tốc kim loại 12 V có encoder 64 CPR cho robot vi sai cỡ nhỏ. Không tải 200 vòng/phút, công suất ra tối đa 10 W ở 12 V."
+  },
+  "mass_g": 205,
+  "power_w": 10,
+  "power_q": "max",
+  "src": [
+   "https://www.pololu.com/product/4753",
+   "https://www.pololu.com/product/4753/specs"
+  ],
+  "group": "motor",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mo-xl430-w250",
+  "step": "f",
+  "kind": "motor",
+  "by": "ROBOTIS",
+  "page": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+  "name": {
+   "en": "ROBOTIS DYNAMIXEL XL430-W250-T",
+   "vi": "ROBOTIS DYNAMIXEL XL430-W250-T"
+  },
+  "desc": {
+   "en": "Smart servo actuator with a built-in controller and TTL serial bus, for small ROS robots. Stall torque 1.4 N.m at 11.1 V.",
+   "vi": "Servo thông minh tích hợp bộ điều khiển và bus nối tiếp TTL, dùng cho robot ROS cỡ nhỏ. Mô-men xoắn khi kẹt 1,4 N.m ở 11,1 V."
+  },
+  "mass_g": 57.2,
+  "power_w": null,
+  "src": [
+   "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/"
+  ],
+  "group": "motor",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mo-ddsm115",
+  "step": "f",
+  "kind": "motor",
+  "by": "Waveshare",
+  "page": "https://www.waveshare.com/ddsm115.htm",
+  "name": {
+   "en": "Waveshare DDSM115 direct-drive hub motor",
+   "vi": "Động cơ trong bánh truyền động trực tiếp Waveshare DDSM115"
+  },
+  "desc": {
+   "en": "All-in-one in-wheel servo motor with RS485 control, for small direct-drive robots. Rated 0.96 Nm at 115 RPM on 18 V.",
+   "vi": "Động cơ servo tích hợp trong bánh xe, điều khiển qua RS485, cho robot truyền động trực tiếp cỡ nhỏ. Mô-men định mức 0,96 Nm ở 115 vòng/phút, điện áp 18 V."
+  },
+  "mass_g": 765,
+  "power_w": null,
+  "src": [
+   "https://www.waveshare.com/ddsm115.htm"
+  ],
+  "group": "motor",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-dr-pololu-g2-18v18",
+  "step": "f",
+  "kind": "driver",
+  "by": "Pololu",
+  "page": "https://www.pololu.com/product/2515",
+  "name": {
+   "en": "Pololu Dual G2 18v18 motor driver shield",
+   "vi": "Mạch điều khiển động cơ kép Pololu Dual G2 18v18"
+  },
+  "desc": {
+   "en": "Two-channel brushed DC motor driver in Arduino shield form, for 12 V drive motors. 18 A continuous per channel, not meant for 24 V batteries.",
+   "vi": "Mạch điều khiển hai kênh cho động cơ DC chổi than, dạng shield Arduino, dùng cho động cơ dẫn động 12 V. Dòng liên tục 18 A mỗi kênh, không dùng cho pin 24 V."
+  },
+  "mass_g": 18,
+  "power_w": null,
+  "src": [
+   "https://www.pololu.com/product/2515",
+   "https://www.pololu.com/product/2515/specs"
+  ],
+  "group": "driver",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-dr-sabertooth-2x32",
+  "step": "f",
+  "kind": "driver",
+  "by": "Dimension Engineering",
+  "page": "https://www.dimensionengineering.com/products/sabertooth2x32",
+  "name": {
+   "en": "Dimension Engineering Sabertooth 2x32",
+   "vi": "Dimension Engineering Sabertooth 2x32"
+  },
+  "desc": {
+   "en": "Dual brushed motor driver with USB, serial and R/C inputs, for mid-size robots. 32 A continuous and 64 A peak per channel, 6 to 30 V.",
+   "vi": "Mạch điều khiển hai động cơ chổi than, nhận lệnh qua USB, cổng nối tiếp và R/C, cho robot cỡ trung. Dòng liên tục 32 A, đỉnh 64 A mỗi kênh, điện áp 6 đến 30 V."
+  },
+  "mass_g": 125,
+  "power_w": null,
+  "src": [
+   "https://www.dimensionengineering.com/products/sabertooth2x32"
+  ],
+  "group": "driver",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-dr-roboteq-sdc2160",
+  "step": "f",
+  "kind": "driver",
+  "by": "Roboteq",
+  "page": "https://www.roboteq.com/products/products-brushed-dc-motor-controllers/sdc2160-detail",
+  "name": {
+   "en": "Roboteq SDC2160 dual motor controller",
+   "vi": "Bộ điều khiển động cơ kép Roboteq SDC2160"
+  },
+  "desc": {
+   "en": "Two-channel brushed DC controller with encoder input and USB, for heavier robots. 15 A continuous and 20 A peak per channel, up to 60 V.",
+   "vi": "Bộ điều khiển hai kênh cho động cơ DC chổi than, có ngõ vào encoder và USB, cho robot tải nặng hơn. Dòng liên tục 15 A, đỉnh 20 A mỗi kênh, tới 60 V."
+  },
+  "mass_g": 120,
+  "power_w": null,
+  "src": [
+   "https://www.roboteq.com/products/products-brushed-dc-motor-controllers/sdc2160-detail"
+  ],
+  "group": "driver",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-wh-gripforce-104",
+  "step": "f",
+  "kind": "wheel",
+  "by": "goBILDA",
+  "page": "https://www.gobilda.com/gripforce-mecanum-wheel-set-o104mm-40a-durometer-rollers/",
+  "name": {
+   "en": "goBILDA GripForce mecanum wheel set, 104 mm",
+   "vi": "Bộ bánh mecanum goBILDA GripForce 104 mm"
+  },
+  "desc": {
+   "en": "Mecanum wheels with 11 soft 40A silicone rollers each, for sideways driving on indoor floors. 104 mm diameter, 236 g per wheel.",
+   "vi": "Bánh mecanum, mỗi bánh có 11 con lăn silicon mềm độ cứng 40A, giúp robot chạy ngang trên sàn trong nhà. Đường kính 104 mm, mỗi bánh nặng 236 g."
+  },
+  "mass_g": 236,
+  "src": [
+   "https://www.gobilda.com/gripforce-mecanum-wheel-set-o104mm-40a-durometer-rollers/"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-wh-omni-96",
+  "step": "f",
+  "kind": "wheel",
+  "by": "goBILDA",
+  "page": "https://gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer",
+  "name": {
+   "en": "goBILDA 96 mm omni wheel",
+   "vi": "Bánh omni goBILDA 96 mm"
+  },
+  "desc": {
+   "en": "Omni wheel with two rows of 50A rollers, for holonomic bases or as a free-rolling caster. 96 mm diameter, 14 mm bore.",
+   "vi": "Bánh omni có hai hàng con lăn độ cứng 50A, dùng cho robot đa hướng hoặc làm bánh tự do. Đường kính 96 mm, lỗ trục 14 mm."
+  },
+  "mass_g": 119,
+  "src": [
+   "https://gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-wh-wasteland-192",
+  "step": "f",
+  "kind": "wheel",
+  "by": "goBILDA",
+  "page": "https://www.gobilda.com/wasteland-wheel-192mm-diameter-72mm-width/",
+  "name": {
+   "en": "goBILDA Wasteland off-road wheel, 192 mm",
+   "vi": "Bánh địa hình goBILDA Wasteland 192 mm"
+  },
+  "desc": {
+   "en": "Airless off-road wheel with rubber tread molded on a plastic core, for rough outdoor ground. 192 mm diameter, 72 mm wide.",
+   "vi": "Bánh địa hình không săm, gai cao su đúc liền trên lõi nhựa, cho nền đất gồ ghề ngoài trời. Đường kính 192 mm, rộng 72 mm."
+  },
+  "mass_g": 788,
+  "src": [
+   "https://www.gobilda.com/wasteland-wheel-192mm-diameter-72mm-width/"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mc-teensy41",
+  "step": "f",
+  "kind": "fc",
+  "by": "PJRC",
+  "page": "https://www.pjrc.com/store/teensy41.html",
+  "name": {
+   "en": "PJRC Teensy 4.1",
+   "vi": "PJRC Teensy 4.1"
+  },
+  "desc": {
+   "en": "600 MHz Cortex-M7 board that runs micro-ROS and the wheel control loop. Has 10/100 Ethernet and 1024K RAM.",
+   "vi": "Bo mạch Cortex-M7 600 MHz chạy micro-ROS và vòng điều khiển bánh xe. Có cổng Ethernet 10/100 và RAM 1024K."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.pjrc.com/store/teensy41.html",
+   "https://github.com/micro-ROS/micro_ros_arduino"
+  ],
+  "group": "fc",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mc-esp32-devkitc",
+  "step": "f",
+  "kind": "fc",
+  "by": "Espressif",
+  "page": "https://www.espressif.com/en/products/devkits/esp32-devkitc",
+  "name": {
+   "en": "Espressif ESP32-DevKitC",
+   "vi": "Espressif ESP32-DevKitC"
+  },
+  "desc": {
+   "en": "Entry-level ESP32 board with Wi-Fi and Bluetooth that runs micro-ROS for simple drive control. 4 MB flash on the 32E version.",
+   "vi": "Bo ESP32 phổ thông có Wi-Fi và Bluetooth, chạy micro-ROS cho điều khiển di chuyển đơn giản. Bản 32E có 4 MB flash."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.espressif.com/en/products/devkits/esp32-devkitc",
+   "https://github.com/micro-ROS/micro_ros_arduino"
+  ],
+  "group": "fc",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-mc-pico",
+  "step": "f",
+  "kind": "fc",
+  "by": "Raspberry Pi",
+  "page": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+  "name": {
+   "en": "Raspberry Pi Pico",
+   "vi": "Raspberry Pi Pico"
+  },
+  "desc": {
+   "en": "Low-cost RP2040 board for motor control, with a micro-ROS port for the Pico SDK from the micro-ROS project. Dual-core Cortex-M0+ up to 133 MHz.",
+   "vi": "Bo RP2040 giá rẻ cho điều khiển động cơ, có bản micro-ROS cho Pico SDK do dự án micro-ROS phát triển. Lõi kép Cortex-M0+ tới 133 MHz."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+   "https://github.com/micro-ROS/micro_ros_raspberrypi_pico_sdk"
+  ],
+  "group": "fc",
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "gr-es-fort-wireless",
+  "step": "f",
+  "kind": "estop",
+  "by": "FORT Robotics",
+  "page": "https://www.fortrobotics.com/wireless-e-stop",
+  "name": {
+   "en": "FORT Robotics Wireless E-Stop",
+   "vi": "Nút dừng khẩn cấp không dây FORT Robotics"
+  },
+  "desc": {
+   "en": "Handheld wireless e-stop that stops the robot through a safety receiver on the machine, designed to ISO 13849 PLd Cat 3. Range is up to 200 m with the 2.4 GHz radio and up to 2 km with the 900 MHz radio.",
+   "vi": "Nút dừng khẩn cấp cầm tay không dây, dừng robot qua bộ thu an toàn gắn trên máy, thiết kế theo ISO 13849 PLd Cat 3. Tầm xa tới 200 m với radio 2,4 GHz và tới 2 km với radio 900 MHz."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.fortrobotics.com/wireless-e-stop"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "airframe": true,
+  "radio": {
+   "level": "warn",
+   "src": [
+    "https://hethongphapluat.com/circular-no-08-2021-tt-btttt-dated-october-14-2021-on-prescribing-list-of-license-exempt-radio-devices-and-accompanying-technical-and-operational-conditions.html",
+    "https://hethongphapluat.com/thong-tu-01-2025-tt-bkhcn-573e457e1a9cf4e7914df3fb97840619.html",
+    "https://www.fortrobotics.com/wireless-e-stop"
+   ],
+   "title": {
+    "en": "Choose the radio band of the wireless e-stop",
+    "vi": "Chọn băng tần radio cho nút dừng khẩn cấp không dây"
+   },
+   "text": {
+    "en": "Vietnam does not exempt 900 MHz radios at this range from licensing. The 2.4 GHz version is set within the licence-exempt power, or the 900 MHz version gets a radio licence before use.",
+    "vi": "Việt Nam không miễn giấy phép cho radio 900 MHz ở tầm xa này. Bản 2,4 GHz được đặt trong mức công suất miễn giấy phép, hoặc bản 900 MHz phải có giấy phép tần số trước khi dùng."
+   }
+  }
+ },
+ {
+  "id": "gr-es-idec-xw1e",
+  "step": "f",
+  "kind": "estop",
+  "by": "IDEC",
+  "page": "https://www.idec.com/en-us/switches-indicator-lights/switches-pushbuttons/emergency-stop-switches/xw-22mm-estop/xw1e-bv402mfr",
+  "name": {
+   "en": "IDEC XW1E 22 mm emergency stop switch",
+   "vi": "Nút dừng khẩn cấp IDEC XW1E 22 mm"
+  },
+  "desc": {
+   "en": "Red 40 mm mushroom e-stop for the robot body panel, push to lock and pull or turn to reset. Two normally closed contacts, IP67.",
+   "vi": "Nút dừng khẩn cấp đầu nấm đỏ 40 mm gắn trên thân robot, nhấn để khóa, kéo hoặc xoay để nhả. Hai tiếp điểm thường đóng, đạt IP67."
+  },
+  "mass_g": null,
+  "src": [
+   "https://www.idec.com/en-us/switches-indicator-lights/switches-pushbuttons/emergency-stop-switches/xw-22mm-estop/xw1e-bv402mfr"
+  ],
+  "domains": [
+   "ground"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-fr-bluerov2-frame",
+  "step": "f",
+  "kind": "frame",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/rov/bluerov2-components-spares/brov2-asm-frame/",
+  "name": {
+   "en": "Blue Robotics BlueROV2 frame",
+   "vi": "Khung Blue Robotics BlueROV2"
+  },
+  "desc": {
+   "en": "Bare BlueROV2 frame with black HDPE panels and aluminium cradles that hold the housings. Front, rear and bottom panels are 1/2 inch thick, side panels 3/8 inch.",
+   "vi": "Khung BlueROV2 trần gồm các tấm nhựa HDPE đen và giá đỡ nhôm giữ các ống kín nước. Tấm trước, tấm sau và tấm đáy dày 1/2 inch, tấm bên dày 3/8 inch."
+  },
+  "src": [
+   "https://bluerobotics.com/store/rov/bluerov2-components-spares/brov2-asm-frame/"
+  ],
+  "group": "frame",
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-fr-bluerov2-heavy-kit",
+  "step": "f",
+  "kind": "frame",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/rov/bluerov2-upgrade-kits/brov2-heavy-retrofit/",
+  "name": {
+   "en": "Blue Robotics BlueROV2 Heavy kit",
+   "vi": "Bộ nâng cấp Blue Robotics BlueROV2 Heavy"
+  },
+  "desc": {
+   "en": "Retrofit kit that adds two vertical T200 thrusters, guards, foam and ballast to a BlueROV2 for 6 degree of freedom control. The finished ROV gives 14 kgf of vertical bollard thrust.",
+   "vi": "Bộ cải tiến bổ sung hai động cơ đẩy T200 thẳng đứng, khung bảo vệ, xốp nổi và vật dằn cho BlueROV2 để điều khiển đủ 6 bậc tự do. ROV hoàn chỉnh đạt lực đẩy thẳng đứng 14 kgf."
+  },
+  "src": [
+   "https://bluerobotics.com/store/rov/bluerov2-upgrade-kits/brov2-heavy-retrofit/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-fr-payload-skid",
+  "step": "f",
+  "kind": "frame",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/rov/bluerov2-accessories/brov-payload-skid/",
+  "name": {
+   "en": "Blue Robotics BlueROV2 payload skid",
+   "vi": "Khung tải phụ Blue Robotics BlueROV2"
+  },
+  "desc": {
+   "en": "HDPE skid that mounts under the BlueROV2 to carry extra enclosures, lights and ballast. It weighs 1200 g and holds two 4 inch or three 3 inch enclosures.",
+   "vi": "Khung phụ bằng nhựa HDPE lắp dưới BlueROV2 để mang thêm ống kín nước, đèn và vật dằn. Nặng 1200 g, chứa được hai ống 4 inch hoặc ba ống 3 inch."
+  },
+  "mass_g": 1200,
+  "src": [
+   "https://bluerobotics.com/store/rov/bluerov2-accessories/brov-payload-skid/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-th-t200",
+  "step": "f",
+  "kind": "thruster",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster-r2-rp/",
+  "name": {
+   "en": "Blue Robotics T200 thruster",
+   "vi": "Động cơ đẩy Blue Robotics T200"
+  },
+  "desc": {
+   "en": "Brushless underwater thruster used on the BlueROV2, tested to 300 m. At 20 V full throttle it gives 6.7 kgf forward and draws 645 W.",
+   "vi": "Động cơ đẩy không chổi than dùng trên BlueROV2, đã thử đến độ sâu 300 m. Ở 20 V hết ga, lực đẩy tiến 6,7 kgf và công suất 645 W."
+  },
+  "mass_g": 427,
+  "power_w": 645,
+  "power_q": "max",
+  "src": [
+   "https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster-r2-rp/"
+  ],
+  "group": "thruster",
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": 239,
+  "depth_m": 300,
+  "airframe": true
+ },
+ {
+  "id": "uw-th-t500",
+  "step": "f",
+  "kind": "thruster",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/thrusters/t500-thruster/",
+  "name": {
+   "en": "Blue Robotics T500 thruster",
+   "vi": "Động cơ đẩy Blue Robotics T500"
+  },
+  "desc": {
+   "en": "Large brushless thruster for heavier ROVs and boats, rated to 300 m. At 24 V full throttle it gives 16.1 kgf forward and draws 1044 W.",
+   "vi": "Động cơ đẩy không chổi than cỡ lớn cho ROV và tàu nặng hơn, chịu được độ sâu 300 m. Ở 24 V hết ga, lực đẩy tiến 16,1 kgf và công suất 1044 W."
+  },
+  "mass_g": 1157,
+  "power_w": 1044,
+  "power_q": "max",
+  "src": [
+   "https://bluerobotics.com/store/thrusters/t500-thruster/"
+  ],
+  "group": "thruster",
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": 730,
+  "depth_m": 300,
+  "airframe": true
+ },
+ {
+  "id": "uw-th-cubemars-w30",
+  "step": "f",
+  "kind": "thruster",
+  "by": "CubeMars",
+  "page": "https://www.cubemars.com/goods.php?id=1139",
+  "name": {
+   "en": "CubeMars W30 underwater thruster",
+   "vi": "Động cơ đẩy dưới nước CubeMars W30"
+  },
+  "desc": {
+   "en": "Brushless thruster for seawater use, sold as a set with its own ESC, propeller and nozzle, rated to 200 m. It is rated at 480 W with a 720 W peak for 180 s.",
+   "vi": "Động cơ đẩy không chổi than dùng được trong nước biển, bán theo bộ gồm bộ điều tốc, cánh quạt và ống dẫn dòng, chịu được độ sâu 200 m. Công suất định mức 480 W, đỉnh 720 W trong 180 giây."
+  },
+  "mass_g": 420,
+  "power_w": 720,
+  "power_q": "max",
+  "src": [
+   "https://www.cubemars.com/goods.php?id=1139"
+  ],
+  "group": "thruster",
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": 200,
+  "depth_m": 200,
+  "airframe": true
+ },
+ {
+  "id": "uw-esc-basic-esc",
+  "step": "f",
+  "kind": "esc",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/thrusters/speed-controllers/besc30-r3/",
+  "name": {
+   "en": "Blue Robotics Basic ESC",
+   "vi": "Bộ điều tốc Blue Robotics Basic ESC"
+  },
+  "desc": {
+   "en": "Bidirectional speed controller for one T200 thruster. It takes 7 to 26 V and handles 30 A constant.",
+   "vi": "Bộ điều tốc hai chiều cho một động cơ đẩy T200. Điện áp vào 7 đến 26 V, dòng liên tục 30 A."
+  },
+  "mass_g": 16.3,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/thrusters/speed-controllers/besc30-r3/",
+   "https://bluerobotics.com/product-category/thrusters/speed-controllers/"
+  ],
+  "group": "uesc",
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-esc-basic-esc-500",
+  "step": "f",
+  "kind": "esc",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/thrusters/speed-controllers/besc500/",
+  "name": {
+   "en": "Blue Robotics Basic ESC 500",
+   "vi": "Bộ điều tốc Blue Robotics Basic ESC 500"
+  },
+  "desc": {
+   "en": "50 A speed controller for the T500 and T200 thrusters, made for poorly cooled spots such as an ROV enclosure. It takes 7 to 26 V and weighs 80 g.",
+   "vi": "Bộ điều tốc 50 A cho động cơ đẩy T500 và T200, thiết kế cho chỗ tản nhiệt kém như trong ống kín của ROV. Điện áp vào 7 đến 26 V, nặng 80 g."
+  },
+  "mass_g": 80,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/thrusters/speed-controllers/besc500/"
+  ],
+  "group": "uesc",
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-esc-cubemars-w30",
+  "step": "f",
+  "kind": "esc",
+  "by": "CubeMars",
+  "page": "https://www.cubemars.com/product/w30-underwater-thruster-esc.html",
+  "name": {
+   "en": "CubeMars W30 thruster ESC",
+   "vi": "Bộ điều tốc CubeMars cho động cơ đẩy W30"
+  },
+  "desc": {
+   "en": "Matching speed controller for the CubeMars W30 thruster, also sold on its own. It runs on 4S to 6S packs and gives 45 A continuous.",
+   "vi": "Bộ điều tốc đi kèm động cơ đẩy CubeMars W30, cũng bán riêng lẻ. Dùng pin 4S đến 6S, dòng liên tục 45 A."
+  },
+  "mass_g": 32.5,
+  "power_w": null,
+  "src": [
+   "https://www.cubemars.com/product/w30-underwater-thruster-esc.html",
+   "https://www.cubemars.com/goods.php?id=1139"
+  ],
+  "group": "uesc",
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-se-bar30",
+  "step": "f",
+  "kind": "sensor",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/",
+  "name": {
+   "en": "Blue Robotics Bar30 depth and pressure sensor",
+   "vi": "Cảm biến độ sâu và áp suất Blue Robotics Bar30"
+  },
+  "desc": {
+   "en": "Pressure sensor that gives the ROV its depth reading for depth hold, measuring 0 to 30 bar. It works down to 295.6 m with 2 mm resolution in fresh water.",
+   "vi": "Cảm biến áp suất cho ROV biết độ sâu để giữ độ sâu, đo từ 0 đến 30 bar. Hoạt động đến 295,6 m, độ phân giải 2 mm trong nước ngọt."
+  },
+  "mass_g": 14,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/",
+   "https://bluerobotics.com/store/sensors-cameras/sensors/bar30-sensor-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": null,
+  "depth_m": 295.6,
+  "airframe": true
+ },
+ {
+  "id": "uw-se-bar02",
+  "step": "f",
+  "kind": "sensor",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/",
+  "name": {
+   "en": "Blue Robotics Bar02 depth and pressure sensor",
+   "vi": "Cảm biến độ sâu và áp suất Blue Robotics Bar02"
+  },
+  "desc": {
+   "en": "Very fine pressure sensor for shallow water down to 10 m. Its resolution is 0.16 mm of fresh water.",
+   "vi": "Cảm biến áp suất rất nhạy cho vùng nước nông đến 10 m. Độ phân giải 0,16 mm cột nước ngọt."
+  },
+  "mass_g": 14,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/",
+   "https://bluerobotics.com/store/sensors-cameras/sensors/bar02-sensor-r1-rp/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": null,
+  "depth_m": 10,
+  "airframe": true
+ },
+ {
+  "id": "uw-se-celsius",
+  "step": "f",
+  "kind": "sensor",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/sensors-cameras/sensors/celsius-sensor-r1/",
+  "name": {
+   "en": "Blue Robotics Celsius temperature sensor",
+   "vi": "Cảm biến nhiệt độ Blue Robotics Celsius"
+  },
+  "desc": {
+   "en": "Fast-response water temperature sensor that mounts through an end cap, with ±0.03 °C typical accuracy. It is rated to 6000 m.",
+   "vi": "Cảm biến nhiệt độ nước phản hồi nhanh, lắp xuyên qua nắp ống, độ chính xác điển hình ±0,03 °C. Chịu được độ sâu 6000 m."
+  },
+  "mass_g": 11,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/sensors-cameras/sensors/celsius-sensor-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": null,
+  "depth_m": 6000,
+  "airframe": true
+ },
+ {
+  "id": "uw-se-sos-leak",
+  "step": "f",
+  "kind": "sensor",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/sensors-cameras/leak-sensor/sos-leak-sensor/",
+  "name": {
+   "en": "Blue Robotics SOS leak sensor",
+   "vi": "Cảm biến rò nước Blue Robotics SOS"
+  },
+  "desc": {
+   "en": "Leak detector with four sponge-tipped probes placed around the inside of a housing. On a leak it sends a signal and lights a red LED, drawing at most 20 mA.",
+   "vi": "Bộ phát hiện rò rỉ với bốn đầu dò có đầu bọt biển đặt quanh bên trong ống kín. Khi có rò rỉ, nó phát tín hiệu và bật đèn LED đỏ, dòng tiêu thụ tối đa 20 mA."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/sensors-cameras/leak-sensor/sos-leak-sensor/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-bu-foam-r3312",
+  "step": "f",
+  "kind": "buoy",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/watertight-enclosures/buoyancy/float-r1/",
+  "name": {
+   "en": "Blue Robotics R-3312 buoyancy foam, 305 x 152 x 25 mm",
+   "vi": "Xốp nổi Blue Robotics R-3312, 305 x 152 x 25 mm"
+  },
+  "desc": {
+   "en": "Subsea foam sheet cut to shape to trim the ROV, tested to 91 m bare and 182 m coated. This size lifts 953 g.",
+   "vi": "Tấm xốp chịu áp dưới nước, cắt theo hình để cân bằng ROV, đã thử đến 91 m khi để trần và 182 m khi có phủ. Cỡ này nâng được 953 g."
+  },
+  "mass_g": 227,
+  "src": [
+   "https://bluerobotics.com/store/watertight-enclosures/buoyancy/float-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "depth_m": 91,
+  "airframe": true
+ },
+ {
+  "id": "uw-bu-foam-r3318",
+  "step": "f",
+  "kind": "buoy",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/watertight-enclosures/buoyancy/float-r3318-r1/",
+  "name": {
+   "en": "Blue Robotics R-3318 buoyancy foam, 610 x 203 x 64 mm",
+   "vi": "Xốp nổi Blue Robotics R-3318, 610 x 203 x 64 mm"
+  },
+  "desc": {
+   "en": "Denser subsea foam block for deeper dives, tested to 300 m bare and 488 m coated. This block lifts 5598 g.",
+   "vi": "Khối xốp chịu áp tỉ trọng cao hơn cho lặn sâu hơn, đã thử đến 300 m khi để trần và 488 m khi có phủ. Khối này nâng được 5598 g."
+  },
+  "mass_g": 2268,
+  "src": [
+   "https://bluerobotics.com/store/watertight-enclosures/buoyancy/float-r3318-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "depth_m": 300,
+  "airframe": true
+ },
+ {
+  "id": "uw-bu-ballast-200g",
+  "step": "f",
+  "kind": "buoy",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/watertight-enclosures/ballast/ballast-200g-r2-rp/",
+  "name": {
+   "en": "Blue Robotics stainless steel ballast weight, 200 g",
+   "vi": "Quả dằn thép không gỉ Blue Robotics 200 g"
+  },
+  "desc": {
+   "en": "Stainless steel weight that bolts to the frame to trim the ROV to neutral buoyancy. It weighs 191 g in air and 165 g in water.",
+   "vi": "Quả dằn thép không gỉ bắt vào khung để chỉnh ROV về trạng thái nổi trung tính. Nặng 191 g trong không khí và 165 g trong nước."
+  },
+  "mass_g": 191,
+  "src": [
+   "https://bluerobotics.com/store/watertight-enclosures/ballast/ballast-200g-r2-rp/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "mass_water_g": 165,
+  "airframe": true
+ },
+ {
+  "id": "uw-sl-wetlink-m10",
+  "step": "f",
+  "kind": "seal",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/cables-connectors/penetrators/wlp-vp/",
+  "name": {
+   "en": "Blue Robotics WetLink penetrator, M10",
+   "vi": "Đầu xuyên cáp Blue Robotics WetLink M10"
+  },
+  "desc": {
+   "en": "Compression gland that seals a cable where it passes through an end cap, tested to 1000 m. It weighs 13.9 to 15.6 g, depending on the seal.",
+   "vi": "Đầu xuyên cáp kiểu nén, bịt kín chỗ cáp đi qua nắp ống, đã thử đến 1000 m. Nặng 13,9 đến 15,6 g tùy gioăng."
+  },
+  "src": [
+   "https://bluerobotics.com/store/cables-connectors/penetrators/wlp-vp/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "depth_m": 1000,
+  "airframe": true
+ },
+ {
+  "id": "uw-sl-vent-plug",
+  "step": "f",
+  "kind": "seal",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/watertight-enclosures/enclosure-tools-supplies/vent-asm-r1/",
+  "name": {
+   "en": "Blue Robotics M10 enclosure vent and plug",
+   "vi": "Van thông hơi và nút bịt M10 Blue Robotics cho ống kín"
+  },
+  "desc": {
+   "en": "Vent for an end cap that lets trapped pressure out after the housing is closed and allows a vacuum leak check. It is rated to 1000 m.",
+   "vi": "Van thông hơi trên nắp ống, xả áp suất bị kẹt sau khi đóng ống và cho phép kiểm tra rò rỉ bằng hút chân không. Chịu được độ sâu 1000 m."
+  },
+  "mass_g": 14.3,
+  "src": [
+   "https://bluerobotics.com/store/watertight-enclosures/enclosure-tools-supplies/vent-asm-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": 8.5,
+  "depth_m": 1000,
+  "airframe": true
+ },
+ {
+  "id": "uw-pw-psm",
+  "step": "f",
+  "kind": "power",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/comm-control-power/control/psm-asm-r2-rp/",
+  "name": {
+   "en": "Blue Robotics power sense module",
+   "vi": "Mô-đun đo nguồn Blue Robotics"
+  },
+  "desc": {
+   "en": "Current and voltage sensor that lets the autopilot track the battery. It senses up to 100 A, not continuous, at up to 25.2 V.",
+   "vi": "Cảm biến dòng và áp giúp bộ lái tự động theo dõi pin. Đo được đến 100 A (không liên tục) ở điện áp tối đa 25,2 V."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/comm-control-power/control/psm-asm-r2-rp/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-pw-5v-6a",
+  "step": "f",
+  "kind": "power",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/comm-control-power/control/bec-5v6a-r1/",
+  "name": {
+   "en": "Blue Robotics 5 V 6 A power supply",
+   "vi": "Bộ nguồn 5 V 6 A Blue Robotics"
+  },
+  "desc": {
+   "en": "Small 5 V supply for the Navigator or Pixhawk servo rail, the Raspberry Pi or other 5 V devices. It takes 7 to 26 V in and gives up to 6 A.",
+   "vi": "Bộ nguồn 5 V nhỏ gọn cấp điện cho Navigator hoặc đường servo của Pixhawk, Raspberry Pi và các thiết bị 5 V khác. Điện áp vào 7 đến 26 V, dòng ra tối đa 6 A."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://bluerobotics.com/store/comm-control-power/control/bec-5v6a-r1/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "airframe": true
+ },
+ {
+  "id": "uw-gp-xbox",
+  "step": "f",
+  "kind": "gamepad",
+  "by": "Microsoft (sold by Blue Robotics)",
+  "page": "https://bluerobotics.com/store/rov/bluerov2-accessories/xbox-controller/",
+  "name": {
+   "en": "Xbox Wireless Controller, from the Blue Robotics store",
+   "vi": "Tay cầm Xbox không dây, bán tại Blue Robotics"
+  },
+  "desc": {
+   "en": "Gamepad that Blue Robotics recommends for flying the BlueROV2, linked by Bluetooth or USB-C. It runs up to 40 hours on two AA batteries.",
+   "vi": "Tay cầm được Blue Robotics khuyên dùng để lái BlueROV2, kết nối qua Bluetooth hoặc cáp USB-C. Dùng được đến 40 giờ với hai pin AA."
+  },
+  "mass_g": 242,
+  "src": [
+   "https://bluerobotics.com/store/rov/bluerov2-accessories/xbox-controller/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "onboard": false,
+  "airframe": true
+ },
+ {
+  "id": "uw-li-lumen",
+  "step": "m",
+  "kind": "light",
+  "by": "Blue Robotics",
+  "page": "https://bluerobotics.com/store/thrusters/lights/lumen-r2-rp/",
+  "name": {
+   "en": "Extra Blue Robotics Lumen subsea light",
+   "vi": "Đèn dưới nước Blue Robotics Lumen bổ sung"
+  },
+  "desc": {
+   "en": "One more LED light beside the four of the reference vehicle, rated to 500 m. It gives over 1500 lumens at 15 W.",
+   "vi": "Thêm một đèn LED bên cạnh bốn đèn của xe tham khảo, chịu được độ sâu 500 m. Cho hơn 1500 lumen ở 15 W."
+  },
+  "mass_g": 118,
+  "power_w": 15,
+  "power_q": "nom",
+  "src": [
+   "https://bluerobotics.com/store/thrusters/lights/lumen-r2-rp/"
+  ],
+  "domains": [
+   "underwater"
+  ],
+  "wetted": true,
+  "mass_water_g": 50,
+  "depth_m": 500
+ },
+ {
+  "id": "ai-rpi-hat-13",
+  "step": "a",
+  "kind": "npu",
+  "by": "Raspberry Pi",
+  "page": "https://www.raspberrypi.com/products/ai-hat/",
+  "name": {
+   "en": "Raspberry Pi AI HAT+ 13 TOPS",
+   "vi": "Raspberry Pi AI HAT+ 13 TOPS"
+  },
+  "desc": {
+   "en": "Hailo-8L board for onboard vision AI such as object detection, rated 13 TOPS. It stacks on a Raspberry Pi 5 and connects over PCIe Gen 3.",
+   "vi": "Bo mạch Hailo-8L chạy AI thị giác ngay trên robot, như phát hiện vật thể, đạt 13 TOPS. Gắn chồng lên Raspberry Pi 5, kết nối qua PCIe Gen 3."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.raspberrypi.com/products/ai-hat/",
+   "https://pip-assets.raspberrypi.com/categories/1081-raspberry-pi-ai-hat/documents/RP-008133-DS-1-raspberry-pi-ai-hat-plus-product-brief.pdf",
+   "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-rpi5"
+  ]
+ },
+ {
+  "id": "ai-rpi-hat-26",
+  "step": "a",
+  "kind": "npu",
+  "by": "Raspberry Pi",
+  "page": "https://www.raspberrypi.com/products/ai-hat/",
+  "name": {
+   "en": "Raspberry Pi AI HAT+ 26 TOPS",
+   "vi": "Raspberry Pi AI HAT+ 26 TOPS"
+  },
+  "desc": {
+   "en": "Hailo-8 board for larger vision models or several models at once, rated 26 TOPS. It stacks on a Raspberry Pi 5 and connects over PCIe Gen 3.",
+   "vi": "Bo mạch Hailo-8 cho các mô hình thị giác lớn hơn hoặc chạy nhiều mô hình cùng lúc, đạt 26 TOPS. Gắn chồng lên Raspberry Pi 5, kết nối qua PCIe Gen 3."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.raspberrypi.com/products/ai-hat/",
+   "https://pip-assets.raspberrypi.com/categories/1081-raspberry-pi-ai-hat/documents/RP-008133-DS-1-raspberry-pi-ai-hat-plus-product-brief.pdf",
+   "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-rpi5"
+  ]
+ },
+ {
+  "id": "ai-rpi-hat2",
+  "step": "a",
+  "kind": "npu",
+  "by": "Raspberry Pi",
+  "page": "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+  "name": {
+   "en": "Raspberry Pi AI HAT+ 2",
+   "vi": "Raspberry Pi AI HAT+ 2"
+  },
+  "desc": {
+   "en": "Hailo-10H board with 8 GB of its own memory for vision and small language models, rated 40 TOPS at INT4. It stacks on a Raspberry Pi 5 and connects over PCIe.",
+   "vi": "Bo mạch Hailo-10H có 8 GB bộ nhớ riêng, chạy AI thị giác và mô hình ngôn ngữ cỡ nhỏ, đạt 40 TOPS ở INT4. Gắn chồng lên Raspberry Pi 5, kết nối qua PCIe."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.raspberrypi.com/products/ai-hat-plus-2/",
+   "https://pip-assets.raspberrypi.com/categories/1319-raspberry-pi-ai-hat-2/documents/RP-009655-MM-6-raspberry-pi-ai-hat-plus-2-product-brief.pdf",
+   "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-rpi5"
+  ]
+ },
+ {
+  "id": "ai-hailo8-m2",
+  "step": "a",
+  "kind": "npu",
+  "by": "Hailo",
+  "page": "https://hailo.ai/products/ai-accelerators/hailo-8-m2-ai-acceleration-module/",
+  "name": {
+   "en": "Hailo-8 M.2 AI module",
+   "vi": "Mô-đun AI Hailo-8 M.2"
+  },
+  "desc": {
+   "en": "Vision AI accelerator rated 26 TOPS at INT8, drawing up to 8.25 W at full load. It fits an M.2 M-key PCIe slot, size 2242 or 2280.",
+   "vi": "Bộ tăng tốc AI thị giác đạt 26 TOPS ở INT8, tiêu thụ tối đa 8,25 W khi chạy hết tải. Cắm vào khe M.2 M-key PCIe, cỡ 2242 hoặc 2280."
+  },
+  "mass_g": null,
+  "power_w": 8.25,
+  "power_q": "max",
+  "src": [
+   "https://hailo.ai/products/ai-accelerators/hailo-8-m2-ai-acceleration-module/",
+   "https://hailo.ai/hailo-files/hailo-8-m-2-key-m-et-datasheet-en/",
+   "https://hailo.ai/files/hailo-8-m-2-et-product-brief-en/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-xavier",
+   "cp-upx",
+   "cp-agx-orin",
+   "cp-nano-super"
+  ]
+ },
+ {
+  "id": "ai-hailo10h-m2",
+  "step": "a",
+  "kind": "npu",
+  "by": "Hailo",
+  "page": "https://hailo.ai/products/ai-accelerators/hailo-10h-m-2-ai-acceleration-module/",
+  "name": {
+   "en": "Hailo-10H M.2 AI module",
+   "vi": "Mô-đun AI Hailo-10H M.2"
+  },
+  "desc": {
+   "en": "Accelerator for vision and small generative AI models with 4 or 8 GB of its own memory, rated 40 TOPS at INT4 or 20 TOPS at INT8 and 2.5 W typical. It fits an M.2 M-key PCIe slot, size 2242 or 2280.",
+   "vi": "Bộ tăng tốc cho AI thị giác và mô hình AI tạo sinh cỡ nhỏ, có 4 hoặc 8 GB bộ nhớ riêng, đạt 40 TOPS ở INT4 hoặc 20 TOPS ở INT8, công suất điển hình 2,5 W. Cắm vào khe M.2 M-key PCIe, cỡ 2242 hoặc 2280."
+  },
+  "mass_g": null,
+  "power_w": 2.5,
+  "power_q": "typ",
+  "src": [
+   "https://hailo.ai/products/ai-accelerators/hailo-10h-m-2-ai-acceleration-module/",
+   "https://hailo.ai/files/hailo-10h-m-2-et-product-brief-en/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-xavier",
+   "cp-upx",
+   "cp-agx-orin",
+   "cp-nano-super"
+  ]
+ },
+ {
+  "id": "ai-dx-m1",
+  "step": "a",
+  "kind": "npu",
+  "by": "DEEPX",
+  "page": "https://deepx.ai/products/dx-m1/",
+  "name": {
+   "en": "DEEPX DX-M1 M.2 module",
+   "vi": "Mô-đun DEEPX DX-M1 M.2"
+  },
+  "desc": {
+   "en": "Accelerator for vision and small language models with 4 GB LPDDR5, rated 25 TOPS at INT8 and 5 W typical. It fits an M.2 2280 M-key PCIe slot.",
+   "vi": "Bộ tăng tốc cho AI thị giác và mô hình ngôn ngữ cỡ nhỏ, có 4 GB LPDDR5, đạt 25 TOPS ở INT8, công suất điển hình 5 W. Cắm vào khe M.2 2280 M-key PCIe."
+  },
+  "mass_g": null,
+  "power_w": 5,
+  "power_q": "typ",
+  "src": [
+   "https://deepx.ai/products/dx-m1/",
+   "https://cdn.deepx.ai/wp-content/uploads/2026/12/01173045/DEEPX-DX-M1-M.2-Module-AI-Accelerator-E-Brochure_English.pdf"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-xavier",
+   "cp-upx",
+   "cp-agx-orin",
+   "cp-nano-super"
+  ]
+ },
+ {
+  "id": "ai-dx-m1m",
+  "step": "a",
+  "kind": "npu",
+  "by": "DEEPX",
+  "page": "https://deepx.ai/products/dx-m1m-2/",
+  "name": {
+   "en": "DEEPX DX-M1M M.2 module",
+   "vi": "Mô-đun DEEPX DX-M1M M.2"
+  },
+  "desc": {
+   "en": "Compact vision AI accelerator rated 25 TOPS at INT8 and 3 W typical. It fits an M.2 2242 PCIe slot with B+M key.",
+   "vi": "Bộ tăng tốc AI thị giác nhỏ gọn, đạt 25 TOPS ở INT8, công suất điển hình 3 W. Cắm vào khe M.2 2242 PCIe khóa B+M."
+  },
+  "mass_g": null,
+  "power_w": 3,
+  "power_q": "typ",
+  "src": [
+   "https://deepx.ai/products/dx-m1m-2/",
+   "https://cdn.deepx.ai/wp-content/uploads/2026/09/04110624/DEEPX-DX-M1M-M.2-AI-Accelerator-E-Brochure.pdf"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-xavier",
+   "cp-upx",
+   "cp-agx-orin",
+   "cp-nano-super"
+  ]
+ },
+ {
+  "id": "ai-metis-m2",
+  "step": "a",
+  "kind": "npu",
+  "by": "Axelera AI",
+  "page": "https://axelera.ai/axelera-products/embedded",
+  "name": {
+   "en": "Axelera Metis M.2 card (Embedded 110m)",
+   "vi": "Card Axelera Metis M.2 (Embedded 110m)"
+  },
+  "desc": {
+   "en": "High-throughput vision AI card with one Metis chip, rated 214 TOPS at INT8. It draws 3.5 to 9 W in typical use, and the totals use 9 W. Mass is the card with its fan.",
+   "vi": "Card AI thị giác hiệu năng cao dùng một chip Metis, đạt 214 TOPS ở INT8. Công suất điển hình từ 3,5 đến 9 W, phần tổng dùng mức 9 W. Khối lượng là card kèm quạt."
+  },
+  "mass_g": 67,
+  "power_w": 9,
+  "power_q": "typ",
+  "src": [
+   "https://axelera.ai/axelera-products/embedded",
+   "https://axelera.ai/hubfs/Product%20Brochure/Axelera%20Embedded%20110m.pdf?hsLang=en",
+   "https://docs.axelera.ai/assets/files/axelera-ai-metis-m.2-ai-accelerator-card-datasheet-0f0d0d6c4d4c547b8400fccaa6831802.pdf",
+   "https://axelera.ai/systems/arm-host",
+   "https://docs.axelera.ai/sdk/user-guides/sdk-install/"
+  ],
+  "domains": [
+   "aerial",
+   "ground"
+  ],
+  "host": [
+   "cp-upx",
+   "cp-agx-orin",
+   "cp-nano-super"
+  ]
+ },
+ {
+  "id": "ai-coral-usb",
+  "step": "a",
+  "kind": "npu",
+  "by": "ASUS",
+  "page": "https://www.asus.com/networking-iot-servers/aiot-industrial-solutions/gpu-edge-ai-accelerators/coral-usb-accelerator/",
+  "name": {
+   "en": "Coral USB Accelerator",
+   "vi": "Bộ tăng tốc Coral USB"
+  },
+  "desc": {
+   "en": "Edge TPU stick for small TensorFlow Lite vision models, rated 4 TOPS. It plugs into a USB 3 port of a Linux computer.",
+   "vi": "Thiết bị Edge TPU chạy các mô hình thị giác TensorFlow Lite cỡ nhỏ, đạt 4 TOPS. Cắm vào cổng USB 3 của máy tính chạy Linux."
+  },
+  "mass_g": null,
+  "power_w": null,
+  "src": [
+   "https://www.asus.com/networking-iot-servers/aiot-industrial-solutions/gpu-edge-ai-accelerators/coral-usb-accelerator/",
+   "https://dlcdnwebimgs.asus.com/files/media/6dd0bb60-207c-4ddf-bb34-934447605ce9/coral-usb-accelerator-datasheet.pdf"
+  ],
+  "domains": [
+   "aerial",
+   "ground",
+   "underwater"
+  ],
+  "host": [
+   "nx16",
+   "nx8",
+   "nano4",
+   "cp-xavier",
+   "cp-upx",
+   "cp-rpi5",
+   "cp-nano-super",
+   "rpi4",
+   "cp-agx-orin",
+   "rpi4nav",
+   "nx16u"
+  ]
  }
 ]

@@ -5,26 +5,28 @@
      d   robot type, aerial | ground | underwater
      j   job preset the build started from (optional)
      p   platform id            c   onboard computer id
-     f   drone parts (aerial)   s   navigation sensors
-     m   mission payload        r   communication
-     k   power and field kit    w   software and support   (f s m r k w are comma lists, may be empty)
+     f   robot parts (drone parts on aerial builds)        a   AI accelerators
+     s   navigation sensors     m   mission payload        r   communication
+     k   power and field kit    w   software and support   (f a s m r k w are comma lists, may be empty)
      h   housing id, t tether id, tl tether length in metres (underwater only)
    Example  #v=1&d=aerial&p=quad-500&c=nx16&s=d435i,gnss&m=&r=sik100&k=&w=slam
    Short forms  #preset=<job id> loads a job, #d=<robot type> loads that type's suggested parts.
    Anything unknown, invalid or from another robot type is dropped, never thrown. */
 
 import {
-  DOMAINS, DOMAIN_INFO, STEPS, PLATFORMS, ITEMS, HOUSINGS, TETHERS, TETHER_LENGTHS,
+  DOMAINS, DOMAIN_INFO, STEPS, KINDS, PLATFORMS, ITEMS, HOUSINGS, TETHERS, TETHER_LENGTHS,
   BASE_WETTED, PRESETS, DEFAULTS, UI, RULES, BRAND, CONTACT
 } from './builder-data.mjs';
 
-export const LIST_KEYS = ['f', 's', 'm', 'r', 'k', 'w'];
+export const LIST_KEYS = ['f', 'a', 's', 'm', 'r', 'k', 'w'];
 const ONE_KEYS = ['p', 'c'];
 const LEVEL_ORDER = { block: 0, warn: 1, info: 2 };
-const HASH_KEYS = new Set(['v', 'd', 'j', 'p', 'c', 'f', 's', 'm', 'r', 'k', 'w', 'h', 't', 'tl', 'preset']);
+const HASH_KEYS = new Set(['v', 'd', 'j', 'p', 'c', 'f', 'a', 's', 'm', 'r', 'k', 'w', 'h', 't', 'tl', 'preset']);
 export const MAIL_CAP = 1800;
 /* Nominal pack voltage at 3.7 V per cell (assumption B6 in ref-gap-3-builder-data). */
 const PACK_V = { '4S': 14.8, '6S': 22.2 };
+/* Robot parts that change what the reference machine of a ground or underwater platform carries */
+const BODY_KINDS = new Set(['frame', 'motor', 'wheel', 'thruster']);
 
 const ITEM = new Map(ITEMS.map((it) => [it.id, it]));
 const ORDER = new Map(ITEMS.map((it, i) => [it.id, i]));
@@ -74,12 +76,21 @@ export function optionsFor(domain, key) {
   return ITEMS.filter((it) => it.step === key && !it.hidden && it.domains.includes(domain));
 }
 
-/* The steps of one robot type, numbered from 1. A step limited to other types, or with nothing
-   to offer yet (all its parts wait for a photo), is left out. */
+/* The steps of one robot type, numbered from 1, with the name and hint of that type. A step
+   limited to other types, or with nothing to offer, is left out. */
 export function stepsFor(domain) {
   const d = DOMAINS.includes(domain) ? domain : 'aerial';
   return STEPS.filter((s) => (!s.domains || s.domains.includes(d)) && (s.key === 'p' || optionsFor(d, s.key).length))
-    .map((s, i) => ({ ...s, n: i + 1 }));
+    .map(({ byDomain, ...s }, i) => ({ ...s, ...((byDomain || {})[d] || {}), n: i + 1 }));
+}
+
+/* Groups of a step for one robot type, with that type's group name, each with its options.
+   A group with nothing for this type is left out. null for a step without groups. */
+export function kindsFor(domain, key) {
+  if (!KINDS[key]) return null;
+  const list = optionsFor(domain, key);
+  return KINDS[key].map(({ byDomain, ...k }) => ({ ...k, ...((byDomain || {})[domain] || {}), options: list.filter((o) => o.kind === k.key) }))
+    .filter((k) => k.options.length);
 }
 
 function validFor(domain, key, id) {
@@ -187,7 +198,7 @@ export function toggleItem(state, key, id, on) {
 
 export function selectedItems(state) {
   const st = normalize(state);
-  return [...st.f, st.c, ...st.s, ...st.m, ...st.r, ...st.k, ...st.w].map(item).filter(Boolean);
+  return [...st.f, st.c, ...st.a, ...st.s, ...st.m, ...st.r, ...st.k, ...st.w].map(item).filter(Boolean);
 }
 
 /* Platform, items, and housing plus tether for underwater builds. */
@@ -310,6 +321,7 @@ export function evaluateRules(state, opts = {}) {
     const pack = sel.some((it) => it.airframe && it.step === 'k');
     if (pack || st.f.length !== kit.length || st.f.some((id) => !kit.includes(id))) out.push(make('kit-changed', RULES.kitChanged));
   }
+  if (st.d !== 'aerial' && sel.some((it) => it.airframe && BODY_KINDS.has(it.kind))) out.push(make('parts-changed', RULES.partsChanged));
   if (tot.overPower) {
     const lim = tot.powerLimit;
     out.push(make('power-indoor', RULES.powerIndoor,
@@ -350,6 +362,13 @@ export function evaluateRules(state, opts = {}) {
   }
 
   if (needsRegulator(st)) out.push(make('regulator-6s', RULES.regulator));
+
+  for (const it of sel) {
+    if (!it.host || it.host.includes(st.c)) continue;
+    const hosts = it.host.filter((id) => validFor(st.d, 'c', id)).map(item);
+    out.push(make('accel-host-' + it.id, RULES.accelHost,
+      (lang) => ({ part: nameOf(it, lang), hosts: listText(hosts.map((h) => nameOf(h, lang)), lang) }), null, it.src));
+  }
 
   const navSensor = st.s.some((id) => item(id).nav);
   if (!navSensor) out.push(make('X4-nav', water ? RULES.navWater : RULES.navAir));

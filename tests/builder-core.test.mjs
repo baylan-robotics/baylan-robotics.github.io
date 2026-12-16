@@ -79,8 +79,8 @@ test('each preset gives a valid state that keeps every listed part', () => {
     assert.equal(st.j, p.id);
     assert.equal(st.p, p.p);
     assert.equal(st.c, p.c);
-    /* a job lists no drone parts of its own, it takes the platform's kit */
-    const want = (k) => (k === 'f' && !p.f ? core.kitFor(p.d, p.p) : p[k]);
+    /* a job lists no drone parts of its own, it takes the platform's kit, and no accelerator */
+    const want = (k) => (k === 'f' && !p.f ? core.kitFor(p.d, p.p) : k === 'a' && !p.a ? [] : p[k]);
     for (const k of core.LIST_KEYS) assert.deepEqual([...st[k]].sort(), [...want(k)].sort(), p.id + ' ' + k);
   }
 });
@@ -333,7 +333,9 @@ test('rules come out must-fix first, then warnings, then notes', () => {
 
 const allStates = () => [...DOMAINS.map((d) => core.defaultState(d)), ...PRESETS.map((p) => core.applyPreset(p.id)),
   core.normalize(air({ m: ['spray', 'rgb'], r: ['sik1w', 'satmsg'], s: ['gnss'] })),
-  core.normalize(water({ t: 'slim', tl: 300, s: ['ping2'], m: ['sonde'], c: 'nx16u' }))];
+  core.normalize(water({ t: 'slim', tl: 300, s: ['ping2'], m: ['sonde'], c: 'nx16u' })),
+  core.normalize(ground({ f: ['gr-fr-jackal', 'gr-mo-ddsm115', 'gr-es-fort-wireless', 'fc-6c', 'tx-tx16s'], a: ['ai-rpi-hat-26', 'ai-coral-usb'] })),
+  core.normalize(water({ f: ['uw-th-t500', 'uw-se-bar02', 'uw-bu-foam-r3318', 'uw-gp-xbox'], a: ['ai-coral-usb'], m: ['uw-li-lumen'] }))];
 
 test('en and vi summary text has no undefined, null, NaN, placeholders or colons', () => {
   for (const st of allStates()) {
@@ -375,6 +377,7 @@ test('every number in the catalog has a source and every rule names one', () => 
   for (const x of [...HOUSINGS, ...TETHERS]) assert.ok(x.src.length, x.id);
   for (const [k, r] of Object.entries(RULES)) {
     if (k === 'massGuide' || k === 'waterGuide') continue; /* these take the platform guide source */
+    if (k === 'accelHost') continue; /* this takes the accelerator's own sources */
     assert.ok(r.src && r.src.length, k);
   }
   for (const st of allStates()) for (const r of core.evaluateRules(st)) assert.ok(r.src.length, r.id);
@@ -420,15 +423,20 @@ test('item ids survive a share link, which lowercases them', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('steps are numbered per robot type and drone parts show only for aerial builds with parts to show', () => {
+test('steps are numbered per robot type and the parts step shows, under its own name, for each type with parts', () => {
   for (const d of DOMAINS) {
     const st = core.stepsFor(d);
     assert.deepEqual(st.map((s) => s.n), st.map((_, i) => i + 1), d);
     assert.equal(st[0].key, 'p');
-    if (d !== 'aerial') assert.ok(!st.some((s) => s.key === 'f'), d + ' has no drone parts step');
+    const f = st.find((s) => s.key === 'f');
+    assert.equal(!!f, core.optionsFor(d, 'f').length > 0, d);
+    if (f) assert.equal(f.name.en, d === 'aerial' ? 'Drone parts' : 'Robot parts', d);
+    assert.ok(st.every((s) => !s.byDomain), d + ' steps carry only their own names');
+    /* every group shown has a name in both languages and at least one option */
+    for (const s of st) for (const k of core.kindsFor(d, s.key) || []) {
+      assert.ok(k.name.en && k.name.vi && k.options.length, d + ' ' + s.key + ' ' + k.key);
+    }
   }
-  const visibleParts = core.optionsFor('aerial', 'f').length;
-  assert.equal(core.stepsFor('aerial').some((s) => s.key === 'f'), visibleParts > 0);
 });
 
 test('British spelling in English text', () => {
@@ -507,4 +515,70 @@ test('every stylesheet uses the home page weights, 400 and 700 only', () => {
       assert.match(m[1].trim(), /^(400|700|inherit)$/, f + '.css font-weight ' + m[1]);
     }
   }
+});
+
+/* ---------- Robot parts for ground and underwater builds, AI accelerators ---------- */
+
+test('ground and underwater builds offer robot parts and every robot type offers an accelerator', () => {
+  for (const d of DOMAINS) {
+    assert.ok(core.optionsFor(d, 'f').length >= 10, d + ' parts');
+    assert.ok(core.optionsFor(d, 'a').length >= 1, d + ' accelerators');
+  }
+  const groups = (d) => core.kindsFor(d, 'f').map((k) => k.name.en);
+  assert.deepEqual(groups('ground').slice(0, 4), ['Chassis', 'Drive motors', 'Motor drivers', 'Wheels and tracks']);
+  assert.ok(groups('ground').includes('Drive controller') && groups('ground').includes('Emergency stop'));
+  assert.ok(groups('underwater').includes('Thrusters') && groups('underwater').includes('Buoyancy and ballast'));
+  assert.ok(groups('aerial').includes('Flight controller') && !groups('aerial').includes('Chassis'));
+  /* body parts and the hand transmitters stay out of the totals, like drone parts */
+  for (const d of ['ground', 'underwater']) for (const it of core.optionsFor(d, 'f')) assert.ok(it.airframe || it.onboard === false, it.id);
+});
+
+test('an accelerator names only real computers, and warns when the chosen computer has not its port', () => {
+  for (const it of core.optionsFor('aerial', 'a').concat(core.optionsFor('ground', 'a'), core.optionsFor('underwater', 'a'))) {
+    assert.ok(it.host.length, it.id);
+    for (const h of it.host) assert.equal(core.item(h).step, 'c', it.id + ' ' + h);
+    /* offered exactly for the robot types where one of its computers is offered */
+    for (const d of DOMAINS) assert.equal(it.domains.includes(d), it.host.some((h) => core.item(h).domains.includes(d)), it.id + ' ' + d);
+  }
+  const warn = (st) => ids(core.evaluateRules(st)).filter((id) => id.startsWith('accel-host'));
+  assert.deepEqual(warn(ground({ c: 'rpi4', a: ['ai-rpi-hat-13'] })), ['accel-host-ai-rpi-hat-13']);
+  assert.deepEqual(warn(ground({ c: 'cp-rpi5', a: ['ai-rpi-hat-13'] })), []);
+  assert.deepEqual(warn(water({ a: ['ai-coral-usb'] })), []);
+  const r = core.evaluateRules(ground({ c: 'rpi4', a: ['ai-rpi-hat-13'] })).find((x) => x.id === 'accel-host-ai-rpi-hat-13');
+  assert.match(r.text.en, /^It fits Raspberry Pi 5/);
+  assert.ok(r.src.length);
+});
+
+test('a new chassis or thruster on a ground or underwater build asks for the payload again', () => {
+  const has = (st) => ids(core.evaluateRules(st)).includes('parts-changed');
+  assert.equal(has(ground({})), false);
+  assert.equal(has(ground({ f: ['gr-fr-ugv02'] })), true);
+  assert.equal(has(ground({ f: ['gr-es-idec-xw1e'] })), false);
+  assert.equal(has(water({ f: ['uw-th-t200'] })), true);
+  assert.equal(has(air({ f: ['fr-f450'] })), false);
+  /* body parts and the topside gamepad add nothing to the module totals, an extra light does */
+  const base = core.totals(water({}));
+  const body = core.totals(water({ f: ['uw-th-t500', 'uw-bu-ballast-200g', 'uw-gp-xbox'] }));
+  assert.equal(body.mass_water_g, base.mass_water_g);
+  assert.equal(body.power_w, base.power_w);
+  const light = core.totals(water({ m: ['lowlight', 'uw-li-lumen'] }));
+  assert.equal(light.mass_water_g, base.mass_water_g + 50);
+  assert.equal(light.power_w, base.power_w + 15);
+});
+
+test('a shallow sensor or thruster in the water sets the depth rating', () => {
+  assert.equal(core.depthRating(water({})).depth_m, 300);
+  const bar02 = core.depthRating(water({ f: ['uw-se-bar02'] }));
+  assert.equal(bar02.depth_m, 10);
+  assert.deepEqual(bar02.limiting.map((p) => p.id), ['uw-se-bar02']);
+  assert.equal(core.depthRating(water({ f: ['uw-th-cubemars-w30'] })).depth_m, 200);
+  assert.equal(core.depthRating(water({ f: ['uw-se-celsius', 'uw-sl-wetlink-m10'] })).depth_m, 300);
+});
+
+test('accelerators and robot parts survive a share link', () => {
+  const st = core.normalize(ground({ f: ['gr-fr-strafer-104', 'gr-wh-gripforce-104'], c: 'cp-rpi5', a: ['ai-rpi-hat2'] }));
+  assert.deepEqual(core.decodeHash(core.encodeHash(st)), st);
+  assert.match(core.encodeHash(st), /&a=ai-rpi-hat2&/);
+  /* an old link without a keeps working */
+  assert.deepEqual(core.decodeHash('#v=1&d=ground&p=base-indoor&c=rpi4').a, []);
 });
